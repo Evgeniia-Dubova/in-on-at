@@ -5,102 +5,202 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#b4d0ff">
   <title>English Notes</title>
-  <meta name="description" content="Мої уроки англійської: складне простими словами, наочно й інтерактивно.">
+  <meta name="description" content="Складне простими словами: наочно, з картинками й практикою.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared/base.css">
   <style>
-    .hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:48px 0 24px}
+    /* шапка */
+    .sitebar{position:sticky;top:12px;z-index:10;margin:12px 16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 14px;background:rgba(255,255,255,.62)}
+    @media (min-width:1112px){.sitebar{margin-inline:auto;max-width:1080px}}
+    .brand{font-weight:900;font-size:1.15rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+    .brand b{color:var(--in)}.brand span{color:var(--on)}.brand i{font-style:normal;color:var(--at)}
+    .views{display:flex;gap:4px;background:rgba(255,255,255,.6);padding:4px;border-radius:999px;border:1px solid var(--stroke)}
+    .views button{font:inherit;font-weight:800;font-size:.88rem;border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+    .views button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(110,90,150,.18)}
+    .search{margin-left:auto;display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 14px;border:1px solid var(--line);min-width:0;flex:0 1 260px}
+    .search input{border:0;outline:0;font:inherit;font-size:.92rem;width:100%;background:transparent;color:var(--ink)}
+
+    /* вступ */
+    .hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:40px 0 20px}
     .hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.05}
     .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--on),var(--at) 50%,var(--in));-webkit-background-clip:text;background-clip:text;color:transparent}
     .hero p{font-size:1.1rem;max-width:52ch;margin-top:10px}
     .heroes{width:260px;max-width:40vw}
-    .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 16px}
-    .tools input{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-width:0;flex:1 1 220px;max-width:320px}
-    .tools button{font:inherit;cursor:pointer}
-    .tools button[aria-pressed="true"]{background:color-mix(in srgb,var(--c,#7a6fd0) 30%,#fff)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;align-items:start}
-    .lesson{position:relative;display:grid;grid-template-rows:auto 1fr;text-decoration:none;color:inherit;overflow:hidden;transition:transform .15s}
-    .lesson:hover{transform:translateY(-4px)}
-    .cover{height:110px;display:grid;place-items:center;font-weight:900;font-size:1.6rem;letter-spacing:.02em;color:#fff;
-      background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c))}
-    .body{padding:14px 16px 16px;display:grid;gap:8px;align-content:start}
-    .body h2{font-size:1.2rem;font-weight:900}
-    .meta{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+
+    .tagf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+    .tagf button{font-family:inherit;cursor:pointer;font-size:.8rem;padding:4px 12px}
+    .tagf button[aria-pressed="true"]{background:color-mix(in srgb,var(--c,#7a6fd0) 30%,#fff)}
+
+    /* картки */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;align-items:start}
+    .card{display:grid;gap:8px;padding:14px;border-radius:20px;background:var(--glass2);border:1px solid var(--stroke);box-shadow:var(--shadow);
+      text-decoration:none;color:inherit;transition:transform .15s}
+    a.card:hover{transform:translateY(-4px)}
+    .card .row{display:flex;align-items:center;gap:10px}
+    .glyph{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:1rem;color:#fff;flex:none;
+      background:linear-gradient(135deg,color-mix(in srgb,var(--c) 65%,#fff),var(--c));box-shadow:0 6px 14px color-mix(in srgb,var(--c) 35%,transparent)}
+    .crumb{font-size:.75rem;font-weight:800;color:var(--muted)}
+    .card h2{font-size:1.15rem;font-weight:900;line-height:1.2}
+    .card p{font-size:.9rem;color:var(--muted);line-height:1.4}
     .tags{display:flex;gap:4px;flex-wrap:wrap}
-    .has{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8rem;color:var(--muted)}
-    .has li::before{content:"✓ ";color:var(--mint);font-weight:900}
-    .next{border:2px dashed rgba(110,90,150,.3);background:rgba(255,255,255,.3);box-shadow:none;display:grid;place-items:center;text-align:center;padding:24px;min-height:220px;color:var(--muted)}
-    .next b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
+    .next{border:2px dashed rgba(110,90,150,.3);background:rgba(255,255,255,.3);box-shadow:none;text-align:center;padding:26px 14px;color:var(--muted)}
+    .next b{color:var(--ink)}
+
+    /* книжка */
+    .book{display:grid;grid-template-columns:270px 1fr;gap:14px;align-items:start}
+    .tree{background:var(--glass2);border-radius:20px;border:1px solid var(--stroke);box-shadow:var(--shadow);padding:10px;display:grid;gap:2px}
+    .tree .sec{font-weight:900;font-size:.95rem;padding:8px 8px 4px;display:flex;justify-content:space-between}
+    .tree .sub{font-weight:800;font-size:.8rem;color:var(--muted);padding:6px 8px 2px 16px;display:flex;justify-content:space-between}
+    .tree button{font:inherit;text-align:left;border:0;background:transparent;cursor:pointer;padding:6px 8px 6px 26px;border-radius:10px;font-size:.9rem;color:var(--ink);display:flex;gap:8px;align-items:center}
+    .tree button:hover{background:rgba(255,255,255,.85)}
+    .tree button[aria-current="true"]{background:#fff;font-weight:800;box-shadow:0 2px 8px rgba(110,90,150,.12)}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+    .count{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+    .page{background:var(--glass2);border-radius:20px;border:1px solid var(--stroke);box-shadow:var(--shadow);padding:18px;display:grid;gap:14px;min-width:0}
+    .page h2{font-size:1.5rem;font-weight:900}
+    .blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+    .blk{border-radius:14px;padding:10px 12px;font-size:.88rem;font-weight:800;background:color-mix(in srgb,var(--c) 10%,#fff);border:1px dashed color-mix(in srgb,var(--c) 45%,transparent)}
+    .open{justify-self:start;text-decoration:none;font-weight:900;color:#fff;padding:10px 22px;border-radius:999px;
+      background:linear-gradient(135deg,var(--on),var(--at) 55%,var(--in));box-shadow:0 8px 22px rgba(120,90,200,.3)}
+
+    /* мапа */
+    .mapbox{background:var(--glass2);border-radius:20px;border:1px solid var(--stroke);box-shadow:var(--shadow);padding:14px;overflow-x:auto}
+    .mapbox svg{display:block;width:100%;min-width:560px;height:auto}
+    .mapbox a text{cursor:pointer}
+
     .empty{padding:30px;text-align:center;color:var(--muted);font-weight:700}
-    @media (max-width:640px){.hero{grid-template-columns:1fr}.heroes{max-width:220px;justify-self:center}}
+    @media (max-width:760px){
+      .hero{grid-template-columns:1fr}.heroes{max-width:220px;justify-self:center}
+      .book{grid-template-columns:1fr}
+      .search{margin-left:0;flex:1 1 100%}
+    }
   </style>
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
+
+  <header class="sitebar glass">
+    <a class="brand" href="./"><b>english</b>·<span>notes</span></a>
+    <div class="views" role="group" aria-label="Вигляд">
+      <button type="button" data-v="cards" aria-pressed="true">Картки</button>
+      <button type="button" data-v="book" aria-pressed="false">Книжка</button>
+      <button type="button" data-v="map" aria-pressed="false">Мапа</button>
+    </div>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Пошук уроку…" aria-label="Пошук уроку"></label>
+  </header>
+
   <main class="wrap">
-    <header class="hero">
+    <section class="hero">
       <div>
         <h1>English <em>Notes</em></h1>
         <p class="muted">Складне простими словами: наочно, з картинками й практикою.</p>
       </div>
       <svg class="heroes ill" id="heroes" viewBox="-130 -82 260 92" aria-hidden="true"></svg>
-    </header>
-
-    <div class="tools" id="tools" hidden>
-      <input id="q" type="search" placeholder="Пошук уроку…" aria-label="Пошук уроку">
-      <div id="tagf" style="display:flex;gap:6px;flex-wrap:wrap"></div>
-    </div>
-    <div class="grid" id="grid"></div>
+    </section>
+    <div id="stage"></div>
   </main>
 
   <script src="shared/heroes.js"></script>
   <script src="lessons.js"></script>
   <script>
-    // герої на головній
     const hs = document.getElementById("heroes");
     hs.setAttribute("stroke", L); hs.setAttribute("stroke-width", "1.6"); hs.setAttribute("stroke-linejoin", "round"); hs.setAttribute("stroke-linecap", "round"); hs.setAttribute("fill", "none");
-    hs.innerHTML = [["in", -80, "wave"], ["on", 0, "up"], ["at", 80, "wave"]].map(([a, x, arms]) =>
-      `<g style="--c:var(--${a})">${B(x, 0, a, { arms, s: 1.3 })}</g>`).join("");
+    hs.innerHTML = [["in", -80, "wave"], ["on", 0, "up"], ["at", 80, "wave"]].map(([a, x, arms]) => `<g style="--c:var(--${a})">${B(x, 0, a, { arms, s: 1.3 })}</g>`).join("");
 
-    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const fmt = (d) => new Date(d).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" });
-    const all = (window.LESSONS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
-    let q = "", tag = null;
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const ALL = (window.LESSONS || []).map((l, i) => ({ section: "Інше", topic: "", tags: [], has: [], color: "#9B6FD6", ...l, i }));
+    const KEY = "en-notes-view";
+    let view = (() => { try { return localStorage.getItem(KEY) || "cards"; } catch { return "cards"; } })();
+    let q = "", tag = null, cur = 0;
+    const stage = document.getElementById("stage");
+    const href = (l) => `lessons/${encodeURIComponent(l.slug)}/`;
+    const glyph = (l) => `<span class="glyph" style="--c:${esc(l.color)}">${esc(l.glyph || l.title.slice(0, 2))}</span>`;
+    const tags = (l) => l.tags.length ? `<div class="tags">${l.tags.map((t) => `<span class="chip" style="--c:${esc(l.color)}">${esc(t)}</span>`).join("")}</div>` : "";
+    const crumb = (l) => esc(l.section + (l.topic ? " › " + l.topic : ""));
 
-    // пошук і позначки з'являються, коли уроків стане більше
-    if (all.length >= 6) {
-      document.getElementById("tools").hidden = false;
-      const tags = [...new Set(all.flatMap((l) => l.tags || []))];
-      document.getElementById("tagf").innerHTML = `<button type="button" class="chip" data-t="" aria-pressed="true">усі</button>` +
-        tags.map((t) => `<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("");
-      document.getElementById("tagf").addEventListener("click", (e) => {
-        const b = e.target.closest("button"); if (!b) return;
-        tag = b.dataset.t || null;
-        document.querySelectorAll("#tagf button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-        render();
+    function filtered() {
+      return ALL.filter((l) => (!tag || l.tags.includes(tag)) &&
+        (!q || [l.title, l.sub, l.section, l.topic, ...l.tags].join(" ").toLowerCase().includes(q)));
+    }
+    function sections(list) {
+      const out = new Map();
+      list.forEach((l) => { if (!out.has(l.section)) out.set(l.section, new Map()); const t = out.get(l.section); (t.get(l.topic) || t.set(l.topic, []).get(l.topic)).push(l); });
+      return out;
+    }
+
+    function cards(list) {
+      const allTags = [...new Set(ALL.flatMap((l) => l.tags))];
+      const tf = allTags.length > 1 ? `<div class="tagf" role="group" aria-label="Фільтр за позначкою">
+        <button type="button" class="chip" data-tag="" aria-pressed="${!tag}">усі</button>
+        ${allTags.map((t) => `<button type="button" class="chip" data-tag="${esc(t)}" aria-pressed="${tag === t}">${esc(t)}</button>`).join("")}</div>` : "";
+      return tf + `<div class="grid">${list.map((l) => `
+        <a class="card" href="${href(l)}">
+          <div class="row">${glyph(l)}<span class="crumb">${crumb(l)}</span></div>
+          <h2>${esc(l.title)}</h2><p>${esc(l.sub)}</p>${tags(l)}
+        </a>`).join("")}
+        ${!q && !tag ? `<div class="card next"><b>Наступний урок</b><br>Тут з'явиться нова тема</div>` : ""}</div>`;
+    }
+
+    function book(list) {
+      if (!list.some((l) => l.i === cur)) cur = list[0].i;
+      let tree = "";
+      sections(list).forEach((topics, sec) => {
+        const n = [...topics.values()].flat().length;
+        tree += `<div class="sec"><span>${esc(sec)}</span><span class="count">${n}</span></div>`;
+        topics.forEach((ls, t) => {
+          if (t) tree += `<div class="sub"><span>${esc(t)}</span><span class="count">${ls.length}</span></div>`;
+          tree += ls.map((l) => `<button type="button" data-i="${l.i}" aria-current="${l.i === cur}"><span class="dot" style="--c:${esc(l.color)}"></span>${esc(l.title)}</button>`).join("");
+        });
       });
-      document.getElementById("q").addEventListener("input", (e) => { q = e.target.value.toLowerCase(); render(); });
+      const l = ALL[cur];
+      return `<div class="book"><nav class="tree" aria-label="Розділи">${tree}</nav>
+        <article class="page">
+          <span class="crumb">${crumb(l)}</span>
+          <div class="row" style="display:flex;gap:12px;align-items:center">${glyph(l)}<div><h2>${esc(l.title)}</h2><p class="muted">${esc(l.sub)}</p></div></div>
+          ${tags(l)}
+          ${l.has.length ? `<div class="blocks">${l.has.map((h) => `<div class="blk" style="--c:${esc(l.color)}">${esc(h)}</div>`).join("")}</div>` : ""}
+          <a class="open" href="${href(l)}">Відкрити урок →</a>
+        </article></div>`;
+    }
+
+    function map(list) {
+      const secs = [...sections(list)];
+      const W = 900, rowH = 130, H = Math.max(1, secs.length) * rowH + 20;
+      let svg = "";
+      secs.forEach(([sec, topics], r) => {
+        const ls = [...topics.values()].flat();
+        const y = 70 + r * rowH;
+        const step = ls.length > 1 ? (W - 300) / (ls.length - 1) : 0;
+        const pts = ls.map((l, j) => [220 + j * step, y + (j % 2 ? 22 : -22) * (ls.length > 1)]);
+        svg += `<text x="16" y="${y + 6}" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="18" fill="#2b2140">${esc(sec)}</text>`;
+        if (pts.length > 1) svg += `<path d="M${pts.map((p) => p.join(" ")).join(" L")}" fill="none" stroke="rgba(110,90,150,.3)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+        ls.forEach((l, j) => {
+          const [x, yy] = pts[j];
+          svg += `<a href="${href(l)}"><circle cx="${x}" cy="${yy}" r="24" fill="${esc(l.color)}" stroke="#fff" stroke-width="3"/>
+            <text x="${x}" y="${yy + 5}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="13" fill="#fff">${esc(l.glyph || j + 1)}</text>
+            <text x="${x}" y="${yy + 44}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="800" font-size="13" fill="#2b2140">${esc(l.title)}</text></a>`;
+        });
+        svg += `<circle cx="${(pts.at(-1)?.[0] ?? 220) + 90}" cy="${y}" r="18" fill="rgba(255,255,255,.6)" stroke="rgba(110,90,150,.35)" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="${(pts.at(-1)?.[0] ?? 220) + 90}" y="${y + 5}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="16" fill="#9a8fae">+</text>`;
+      });
+      return `<div class="mapbox"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Мапа уроків за розділами">${svg}</svg></div>`;
     }
 
     function render() {
-      const list = all.filter((l) => (!tag || (l.tags || []).includes(tag)) &&
-        (!q || (l.title + " " + l.sub + " " + (l.tags || []).join(" ")).toLowerCase().includes(q)));
-      const cards = list.map((l) => `
-        <a class="lesson glass" href="lessons/${esc(l.slug)}/" style="--c:${esc(l.color || "#9B6FD6")}">
-          <div class="cover">${esc(l.glyph || l.title)}</div>
-          <div class="body">
-            <div class="meta"><span>${fmt(l.date)}</span></div>
-            <h2>${esc(l.title)}</h2>
-            <p class="muted">${esc(l.sub || "")}</p>
-            ${l.tags ? `<div class="tags">${l.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
-            ${l.has ? `<ul class="has">${l.has.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
-          </div>
-        </a>`).join("");
-      document.getElementById("grid").innerHTML = (cards || `<div class="empty">Нічого не знайдено</div>`) +
-        (!q && !tag ? `<div class="lesson glass next"><div><b>Наступний урок</b>Тут з'явиться нова тема</div></div>` : "");
+      const list = filtered();
+      document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === view));
+      stage.innerHTML = !list.length ? `<div class="empty">Нічого не знайдено</div>` : view === "book" ? book(list) : view === "map" ? map(list) : cards(list);
     }
+    document.querySelectorAll(".views button").forEach((b) => b.addEventListener("click", () => {
+      view = b.dataset.v; try { localStorage.setItem(KEY, view); } catch {} render();
+    }));
+    document.getElementById("q").addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); render(); });
+    stage.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-tag]"); if (t) { tag = t.dataset.tag || null; render(); return; }
+      const b = e.target.closest(".tree button"); if (b) { cur = +b.dataset.i; render(); }
+    });
     render();
   </script>
 </body>

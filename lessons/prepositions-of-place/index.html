@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b4d0ff">
+  <title>Under, behind, between… — прийменники місця</title>
+  <meta name="description" content="Під, над, перед, позаду, між, поруч, навпроти: прийменники місця простими словами, з живою сценою.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <nav class="topbar glass">
+    <a class="home-link" href="../../">← Уроки</a>
+    <span class="tb-title">Under · behind · between</span>
+    <span class="tb-links">
+      <a href="#explore">Сцена</a><a href="#words">Слова</a><a href="#mistakes">Помилки</a>
+    </span>
+    <label class="toggle" title="Сховати прийменники в прикладах">
+      <input type="checkbox" id="quizMode"><span class="track"><span class="thumb"></span></span><span class="toggle-label">Перевір себе</span>
+    </label>
+  </nav>
+
+  <main class="wrap">
+    <header class="l-hero">
+      <span class="eyebrow">Граматика · Прийменники місця</span>
+      <h1>Де стоїть герой?</h1>
+      <p class="big-idea">Ці слова показують, де щось знаходиться <b>відносно іншого предмета</b>: над ним, під ним, поруч, позаду…</p>
+      <p class="muted">Головне правило: прийменник завжди «прив'язаний» до предмета. Не просто <i>behind</i>, а <b>behind the box</b> — за коробкою.</p>
+    </header>
+
+    <!-- ЖИВА СЦЕНА -->
+    <section id="explore" class="glass l-block">
+      <div class="ex-head">
+        <h2>Пересунь героя</h2>
+        <div class="modes" role="group" aria-label="Режим">
+          <button type="button" data-m="explore" aria-pressed="true">Досліджуй</button>
+          <button type="button" data-m="task" aria-pressed="false">Завдання</button>
+        </div>
+      </div>
+      <p class="muted ex-tip" id="exTip">Перетягни героя або торкнись будь-якого кружечка. Сцена підпише, де він стоїть.</p>
+      <div class="ex-task" id="exTask" hidden></div>
+      <div class="scene-box"><svg class="ill ex-svg" id="exSvg" viewBox="0 0 640 340" aria-label="Сцена: вазон, коробка на підставці і герой"></svg></div>
+      <div class="ex-out" id="exOut" aria-live="polite"></div>
+    </section>
+
+    <!-- СЛОВА -->
+    <section id="words">
+      <h2 class="s-title">Слова й різниця між ними</h2>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- ПОМИЛКИ -->
+    <section id="mistakes" class="glass l-block">
+      <h2>Типові помилки початківців</h2>
+      <div class="mist" id="mist"></div>
+    </section>
+
+    <!-- ШПАРГАЛКА -->
+    <section class="glass l-block">
+      <h2>Шпаргалка</h2>
+      <div class="cheat" id="cheat"></div>
+    </section>
+  </main>
+
+  <script src="../../shared/heroes.js"></script>
+  <script src="lesson.js"></script>
+</body>
+</html>

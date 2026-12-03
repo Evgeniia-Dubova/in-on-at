@@ -1,0 +1,101 @@
+/* Урок «Under · behind · between». Свій стиль поверх shared/base.css */
+:root{--hero:#2fa37a;--w1:#2fa37a;--w2:#9B6FD6}
+.topbar{margin-inline:16px;flex-wrap:wrap}
+@media (min-width:1112px){.topbar{margin-inline:auto}}
+.tb-title{font-weight:900}
+.tb-links{display:flex;gap:6px;flex-wrap:wrap}
+.tb-links a{text-decoration:none;font-weight:800;font-size:.82rem;color:var(--muted);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.55)}
+.tb-links a:hover{color:var(--ink);background:#fff}
+.toggle{margin-left:auto;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:.88rem;user-select:none}
+.toggle input{position:absolute;opacity:0;pointer-events:none}
+.track{width:42px;height:24px;border-radius:999px;background:rgba(60,40,80,.15);position:relative;transition:background .2s}
+.thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:left .2s}
+.toggle input:checked + .track{background:var(--hero)}
+.toggle input:checked + .track .thumb{left:21px}
+.toggle input:focus-visible + .track{outline:2px solid var(--at);outline-offset:2px}
+
+.l-hero{padding:36px 0 18px;display:grid;gap:10px;max-width:760px}
+.eyebrow{font-size:.75rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--hero)}
+.l-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:900}
+.big-idea{font-size:1.25rem;font-weight:700}
+.l-block{padding:20px;margin-top:18px;display:grid;gap:12px}
+.l-block h2,.s-title{font-size:1.4rem;font-weight:900}
+.s-title{margin:34px 0 14px}
+
+/* сцена */
+.ex-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.modes{display:flex;gap:4px;background:rgba(255,255,255,.6);padding:4px;border-radius:999px;border:1px solid var(--stroke)}
+.modes button{font:inherit;font-weight:800;font-size:.88rem;border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+.modes button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(110,90,150,.18)}
+.ex-task{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.8);border:1px solid var(--stroke)}
+.ex-task .t{font-size:1.4rem;font-weight:900}
+.ex-task .t b{color:var(--hero)}
+.ex-task small{display:block;font-weight:700;color:var(--muted);font-size:.85rem}
+.ex-task .prog{margin-left:auto;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.scene-box{border-radius:18px;overflow:hidden;background:#fbf8ff;border:1px solid var(--stroke)}
+.ex-svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.ex-svg .pad{fill:rgba(47,163,122,.08);stroke:rgba(47,163,122,.45);stroke-width:1.6;stroke-dasharray:5 4;cursor:pointer;transition:fill .15s}
+.ex-svg .pad:hover,.ex-svg .pad.hov{fill:rgba(47,163,122,.25)}
+.ex-svg .pad.cur{fill:rgba(47,163,122,.3);stroke:var(--hero);stroke-dasharray:none}
+.ex-svg .hero{cursor:grab;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.ex-svg .hero.dragging{transition:none;cursor:grabbing}
+.ex-svg .hero .bd{animation:bob 1.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2px)}}
+.ex-svg .hero.float .bd{animation:float 1.2s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-7px)}}
+.ex-svg .top-hl{stroke:var(--hero);stroke-width:4;opacity:0;transition:opacity .2s}
+.ex-svg.on-top .top-hl{opacity:1}
+.ex-out{display:grid;gap:8px;min-height:92px}
+.ex-out .phrases{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.ph{font-size:1.25rem;font-weight:900;padding:4px 14px;border-radius:999px;background:#fff;border:1.5px solid color-mix(in srgb,var(--hero) 45%,transparent)}
+.ph b{color:var(--hero)}
+.eq{font-weight:900;color:var(--muted)}
+.ex-out .ua{font-weight:700}
+.ex-out .say{color:var(--muted)}
+.fb{padding:8px 14px;border-radius:14px;font-weight:800;animation:pop .25s ease}
+.fb.good{background:#ddf5e6;color:#2f7d52}
+.fb.bad{background:#ffe4e4;color:var(--ink)}
+.fb small{display:block;font-weight:700;color:var(--muted)}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.go{font:inherit;font-weight:900;cursor:pointer;color:#fff;border:none;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,var(--on),var(--at) 55%,var(--in));box-shadow:0 8px 22px rgba(120,90,200,.3)}
+
+/* картки слів */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
+.card{padding:16px;display:grid;gap:10px}
+.card .pic{border-radius:14px;background:#fbf8ff;border:1px solid var(--stroke);overflow:hidden}
+.card .pic svg{display:block;width:100%;height:auto}
+.words{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.word{font-size:1.3rem;font-weight:900;color:var(--c)}
+.word-ua{font-weight:800;color:var(--muted)}
+.card .diff{line-height:1.5}
+.card .diff b{color:var(--ink)}
+.exs{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.exs li{background:rgba(255,255,255,.7);border-radius:12px;padding:6px 10px}
+.exs .en{font-weight:700}
+.exs .tr{display:block;font-size:.85rem;color:var(--muted)}
+.prep{display:inline-block;padding:0 .3em;border-radius:7px;font-weight:900;color:var(--hero);background:color-mix(in srgb,var(--hero) 14%,#fff);cursor:default;position:relative;min-width:2em;text-align:center}
+body.quiz .prep:not(.shown){color:transparent;background:#fff;outline:1.5px dashed #b39ab8;cursor:pointer}
+body.quiz .prep:not(.shown)::after{content:"?";position:absolute;inset:0;color:#b39ab8}
+
+/* помилки */
+.mist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.m{background:rgba(255,255,255,.75);border-radius:14px;padding:10px 14px;display:grid;gap:4px}
+.m .no{color:#b0475a;font-weight:700}
+.m .no s{text-decoration-thickness:2px}
+.m .yes{font-weight:900}
+.m .yes b{color:var(--hero)}
+.m .why{font-size:.85rem;color:var(--muted)}
+
+/* шпаргалка */
+.cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.ch{display:flex;justify-content:space-between;gap:10px;background:rgba(255,255,255,.75);border-radius:12px;padding:8px 12px}
+.ch b{color:var(--hero)}
+.ch span{color:var(--muted);text-align:right}
+
+@media (max-width:640px){
+  .toggle-label{display:none}
+  .tb-links{display:none}
+  .cards{grid-template-columns:1fr}
+  .ph{font-size:1.05rem}
+}
+@media (prefers-reduced-motion:reduce){.ex-svg .hero,.ex-svg .hero .bd{transition:none;animation:none}}

@@ -238,8 +238,8 @@
       ex: [["The table is [in the middle of] the room.", "Стіл посередині кімнати."]] },
   ];
   // кольори карток: [колір першого слова, колір другого]
-  const PAL = [["#ff7a59", "#4f8ff0"], ["#8b5cf6", "#f59e0b"], ["#12b3a6", "#ff6b6b"], ["#e0559b", "#3b9be0"], ["#3b9be0", "#7c6cf0"],
-    ["#3b9be0", "#ff7a59"], ["#22b07d", "#e0559b"], ["#ff6b6b", "#12b3a6"], ["#7c6cf0", "#22b07d"], ["#f97316", "#4f8ff0"], ["#e0559b", "#f59e0b"]];
+  // два кольори на весь урок: головний герой (бірюзовий) і другий (фіолетовий)
+  const PAL = [["#12b3a6", "#9B6FD6"]];
   const sent = (s, words) => esc(s).replace(/\[(.+?)\]/g, (_, w) => {
     const i = words.findIndex(([x]) => w.toLowerCase().startsWith(x.toLowerCase()));
     const col = words[Math.max(i, 0)][1];

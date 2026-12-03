@@ -74,8 +74,8 @@
 .exs{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .exs li{background:rgba(255,255,255,.7);border-radius:12px;padding:6px 10px;cursor:pointer;transition:background .15s}
 .exs li:hover{background:#fff}
-.pic .hop .bd{animation:hop .85s ease}
-@keyframes hop{0%{transform:translateY(0)}12%{transform:translateY(2px) scale(1.06,.9)}35%{transform:translateY(-26px) rotate(-6deg) scale(.96,1.06)}60%{transform:translateY(0) scale(1.08,.9)}78%{transform:translateY(-8px) rotate(4deg)}100%{transform:translateY(0)}}
+.pic .hop .bd{animation:hop .7s ease}
+@keyframes hop{25%{transform:translateY(-8px) rotate(-4deg)}50%{transform:translateY(0) scale(1.06,.94)}75%{transform:translateY(-3px) rotate(3deg)}}
 .card .pic{position:relative}
 .card{border-top:4px solid transparent}
 .swatches{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}

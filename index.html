@@ -4,105 +4,104 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#b4d0ff">
-  <title>IN · ON · AT — тренажер</title>
-  <meta name="description" content="Наочні правила вживання прийменників in, on, at з прикладами.">
+  <title>English Notes</title>
+  <meta name="description" content="Мої уроки англійської: складне простими словами, наочно й інтерактивно.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shared/base.css">
+  <style>
+    .hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:48px 0 24px}
+    .hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.05}
+    .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--on),var(--at) 50%,var(--in));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{font-size:1.1rem;max-width:52ch;margin-top:10px}
+    .heroes{width:260px;max-width:40vw}
+    .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 16px}
+    .tools input{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-width:0;flex:1 1 220px;max-width:320px}
+    .tools button{font:inherit;cursor:pointer}
+    .tools button[aria-pressed="true"]{background:color-mix(in srgb,var(--c,#7a6fd0) 30%,#fff)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;align-items:start}
+    .lesson{position:relative;display:grid;grid-template-rows:auto 1fr;text-decoration:none;color:inherit;overflow:hidden;transition:transform .15s}
+    .lesson:hover{transform:translateY(-4px)}
+    .cover{height:110px;display:grid;place-items:center;font-weight:900;font-size:1.6rem;letter-spacing:.02em;color:#fff;
+      background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c))}
+    .body{padding:14px 16px 16px;display:grid;gap:8px;align-content:start}
+    .body h2{font-size:1.2rem;font-weight:900}
+    .meta{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+    .tags{display:flex;gap:4px;flex-wrap:wrap}
+    .has{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8rem;color:var(--muted)}
+    .has li::before{content:"✓ ";color:var(--mint);font-weight:900}
+    .next{border:2px dashed rgba(110,90,150,.3);background:rgba(255,255,255,.3);box-shadow:none;display:grid;place-items:center;text-align:center;padding:24px;min-height:220px;color:var(--muted)}
+    .next b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
+    .empty{padding:30px;text-align:center;color:var(--muted);font-weight:700}
+    @media (max-width:640px){.hero{grid-template-columns:1fr}.heroes{max-width:220px;justify-self:center}}
+  </style>
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
-  <header class="top glass">
-    <a class="brand" href="#cheat">in<span>·</span>on<span>·</span>at</a>
-    <nav>
-      <a href="#cheat" class="pill pill-vs">Правила</a>
-      <a href="#in" class="pill pill-in">IN</a>
-      <a href="#on" class="pill pill-on">ON</a>
-      <a href="#at" class="pill pill-at">AT</a>
-      <a href="#vs" class="pill pill-vs">AT vs IN</a>
-      <a href="#game" class="pill pill-game">Гра</a>
-      <a href="#place" class="pill pill-run">Постав героя</a>
-    </nav>
-    <label class="toggle" title="Сховати прийменники і перевірити себе">
-      <input type="checkbox" id="quizMode">
-      <span class="track"><span class="thumb"></span></span>
-      <span class="toggle-label">Перевір себе</span>
-    </label>
-  </header>
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <h1>English <em>Notes</em></h1>
+        <p class="muted">Мої уроки з репетитором: складне простими словами, наочно, з картинками й практикою.</p>
+      </div>
+      <svg class="heroes ill" id="heroes" viewBox="-130 -82 260 92" aria-hidden="true"></svg>
+    </header>
 
-  <main>
-    <section id="cheat" class="cheat-wrap">
-      <h2 class="cheat-title">Study <em class="t-in">IN</em>, <em class="t-on">ON</em> and <em class="t-at">AT</em></h2>
-      <div id="cheatTable" class="cheat glass"></div>
-    </section>
-
-    <section id="hero" class="hero">
-      <h1>Де саме? <em>IN</em>, <em>ON</em> чи <em>AT</em></h1>
-      <p class="lead">Одна картинка, щоб запам'ятати різницю:</p>
-      <div class="big3">
-        <figure class="glass big in">
-          <div class="cube"><i class="dot"></i></div>
-          <figcaption><b>IN</b> — всередині</figcaption>
-        </figure>
-        <figure class="glass big on">
-          <div class="cube"><i class="dot"></i></div>
-          <figcaption><b>ON</b> — на поверхні</figcaption>
-        </figure>
-        <figure class="glass big at">
-          <div class="cube"><i class="dot"></i></div>
-          <figcaption><b>AT</b> — у точці, поруч</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <div id="rules"></div>
-
-    <section id="vs" class="block">
-      <div class="block-head">
-        <span class="badge badge-vs">AT vs IN</span>
-        <p>Одне й те саме місце, але різний сенс</p>
-      </div>
-      <div id="vsGrid" class="vs-grid"></div>
-    </section>
-    <section id="game" class="block">
-      <div class="block-head">
-        <span class="badge badge-game">Гра</span>
-        <p>Розсели героїв: кому належить фраза?</p>
-      </div>
-      <div class="arena glass" id="arena" tabindex="-1">
-        <div class="hud"><span class="hud-score" id="hudScore">0</span><span class="hud-streak" id="hudStreak"></span><span class="hud-lives" id="hudLives"></span></div>
-        <div class="lane" id="lane"></div>
-        <div class="feedback" id="fb" hidden></div>
-        <div class="homes" id="homes"></div>
-        <div class="overlay" id="ov" hidden></div>
-      </div>
-    </section>
-    <section id="place" class="block">
-      <div class="block-head">
-        <span class="badge badge-run">Постав героя</span>
-        <p>Прийменник відомий — покажи місце в сцені</p>
-      </div>
-      <div class="arena pl-arena glass" id="plArena" tabindex="-1">
-        <div class="hud"><span class="hud-score" id="plScore">0</span><span class="pl-scene-name" id="plSceneName"></span><span class="pl-prog" id="plProg"></span></div>
-        <div class="pl-task">
-          <div class="pl-dock" id="plDock" aria-label="Герой, якого треба поставити"></div>
-          <div class="pl-text" id="plText"></div>
-          <span class="pl-tip">перетягни героя або торкнись місця</span>
-        </div>
-        <div class="pl-scene" id="plScene"></div>
-        <div class="feedback" id="plFb" hidden></div>
-        <div class="overlay" id="plOv" hidden></div>
-      </div>
-    </section>
+    <div class="tools" id="tools" hidden>
+      <input id="q" type="search" placeholder="Пошук уроку…" aria-label="Пошук уроку">
+      <div id="tagf" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    </div>
+    <div class="grid" id="grid"></div>
   </main>
 
-  <footer>Натисни <b>«Перевір себе»</b> вгорі — прийменники сховаються. Торкнись пропуску, щоб побачити відповідь.</footer>
+  <script src="shared/heroes.js"></script>
+  <script src="lessons.js"></script>
+  <script>
+    // герої на головній
+    const hs = document.getElementById("heroes");
+    hs.setAttribute("stroke", L); hs.setAttribute("stroke-width", "1.6"); hs.setAttribute("stroke-linejoin", "round"); hs.setAttribute("stroke-linecap", "round"); hs.setAttribute("fill", "none");
+    hs.innerHTML = [["in", -80, "wave"], ["on", 0, "up"], ["at", 80, "wave"]].map(([a, x, arms]) =>
+      `<g style="--c:var(--${a})">${B(x, 0, a, { arms, s: 1.3 })}</g>`).join("");
 
-  <script src="icons.js"></script>
-  <script src="scenes.js"></script>
-  <script src="app.js"></script>
-  <script src="game.js"></script>
-  <script src="place.js"></script>
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const fmt = (d) => new Date(d).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" });
+    const all = (window.LESSONS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+    let q = "", tag = null;
+
+    // пошук і позначки з'являються, коли уроків стане більше
+    if (all.length >= 6) {
+      document.getElementById("tools").hidden = false;
+      const tags = [...new Set(all.flatMap((l) => l.tags || []))];
+      document.getElementById("tagf").innerHTML = `<button type="button" class="chip" data-t="" aria-pressed="true">усі</button>` +
+        tags.map((t) => `<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("");
+      document.getElementById("tagf").addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        tag = b.dataset.t || null;
+        document.querySelectorAll("#tagf button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+        render();
+      });
+      document.getElementById("q").addEventListener("input", (e) => { q = e.target.value.toLowerCase(); render(); });
+    }
+
+    function render() {
+      const list = all.filter((l) => (!tag || (l.tags || []).includes(tag)) &&
+        (!q || (l.title + " " + l.sub + " " + (l.tags || []).join(" ")).toLowerCase().includes(q)));
+      const cards = list.map((l) => `
+        <a class="lesson glass" href="lessons/${esc(l.slug)}/" style="--c:${esc(l.color || "#9B6FD6")}">
+          <div class="cover">${esc(l.glyph || l.title)}</div>
+          <div class="body">
+            <div class="meta"><span>${fmt(l.date)}</span></div>
+            <h2>${esc(l.title)}</h2>
+            <p class="muted">${esc(l.sub || "")}</p>
+            ${l.tags ? `<div class="tags">${l.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
+            ${l.has ? `<ul class="has">${l.has.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+          </div>
+        </a>`).join("");
+      document.getElementById("grid").innerHTML = (cards || `<div class="empty">Нічого не знайдено</div>`) +
+        (!q && !tag ? `<div class="lesson glass next"><div><b>Наступний урок</b>Тут з'явиться нова тема</div></div>` : "");
+    }
+    render();
+  </script>
 </body>
 </html>

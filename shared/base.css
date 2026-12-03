@@ -1,0 +1,43 @@
+/* Спільна основа стилю: градієнт, скло, шрифт, кольори.
+   Урок може підключити цей файл і додати свій style.css поверх,
+   або не підключати зовсім і мати повністю власний вигляд. */
+:root{
+  --in:#FF6B6B; --on:#58A6FF; --at:#9B6FD6; --mint:#2fa37a; --gold:#e0a100;
+  --ink:#2b2140; --muted:#6a5c78; --line:rgba(110,90,150,.18);
+  --glass:rgba(255,255,255,.55); --glass2:rgba(255,255,255,.8); --stroke:rgba(255,255,255,.9);
+  --shadow:0 10px 34px rgba(110,90,150,.13); --r:24px;
+  --font:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:linear-gradient(#FFEDD5,#FFEDD5) bottom/100% 50% no-repeat,linear-gradient(90deg,#a9cbff,#c4d3fb 60%,#d3dcfb) top/100% 50% no-repeat;background-color:#b4d0ff}
+body{margin:0;position:relative;display:flow-root;isolation:isolate;font-family:var(--font);color:var(--ink);background:#b4d0ff;min-height:100vh}
+.bg{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(900px 650px at 8% 0%,rgba(88,166,255,.45),rgba(88,166,255,0) 70%),
+  radial-gradient(800px 600px at 96% 10%,rgba(120,150,255,.30),rgba(120,150,255,0) 70%),
+  radial-gradient(950px 700px at 60% 30%,rgba(255,107,107,.22),rgba(255,107,107,0) 70%),
+  radial-gradient(850px 650px at 0% 55%,rgba(155,111,214,.2),rgba(155,111,214,0) 70%),
+  radial-gradient(950px 600px at 82% 96%,rgba(255,190,150,.32),rgba(255,190,150,0) 70%),
+  linear-gradient(180deg,#dceaff 0%,#eee3f6 25%,#fde3e6 55%,#ffe6dc 82%,#FFEDD5 100%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
+.glass{background:var(--glass);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  border:1px solid var(--stroke);border-radius:var(--r);box-shadow:var(--shadow)}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{line-height:1.55;margin:0}
+.muted{color:var(--muted)}
+.chip{display:inline-flex;align-items:center;font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap;
+  color:color-mix(in srgb,var(--c,#7a6fd0) 80%,#2b1638);background:color-mix(in srgb,var(--c,#7a6fd0) 13%,#fff);border:1px solid color-mix(in srgb,var(--c,#7a6fd0) 35%,transparent)}
+.topbar{position:sticky;top:12px;z-index:10;margin:12px auto 0;max-width:1080px;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.6)}
+.home-link{text-decoration:none;font-weight:800;font-size:.85rem;color:var(--ink);background:rgba(255,255,255,.75);border:1px solid var(--line);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.home-link:hover{background:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid var(--at);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* герої (shared/heroes.js) */
+.ill .wd{fill:var(--c)}
+.ill .wd.apple{fill:#7fcb92}
+.ill .wd-q{display:none}
+.ill .bd{transform-box:fill-box;transform-origin:center bottom}
+.ill .a{fill:var(--c)}
+.ill .as{fill:color-mix(in srgb,var(--c) 20%,transparent)}
+.ill .al{stroke:var(--c)}

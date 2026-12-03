@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b4d0ff">
+  <title>Назва уроку</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Спільна основа. Для уроку з повністю іншим стилем просто прибери цей рядок і напиши свій style.css -->
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <nav class="topbar glass">
+    <a class="home-link" href="../../">← Уроки</a>
+    <b>Назва уроку</b>
+  </nav>
+
+  <main class="wrap">
+    <!-- Шаблон уроку. Блоки можна прибирати, переставляти й додавати свої. -->
+    <header class="l-hero">
+      <span class="eyebrow">Граматика · дата уроку</span>
+      <h1>Назва уроку</h1>
+      <p class="big-idea">Головна думка одним простим реченням.</p>
+    </header>
+
+    <section class="glass l-block">
+      <h2>Простими словами</h2>
+      <p>Пояснення так, ніби розповідаєш другу. Без термінів, або з термінами, але з перекладом.</p>
+    </section>
+
+    <section class="glass l-block">
+      <h2>Картинка, яка все пояснює</h2>
+      <svg class="ill pic" id="pic" viewBox="-130 -80 260 90" aria-hidden="true"></svg>
+    </section>
+
+    <section class="glass l-block">
+      <h2>Правило</h2>
+      <div class="rule"><b>Коли</b><span>Як</span><em>Приклад</em></div>
+    </section>
+
+    <section class="glass l-block">
+      <h2>Типові помилки</h2>
+      <p><s>Неправильно</s> → <b>Правильно</b>, бо…</p>
+    </section>
+  </main>
+
+  <script src="../../shared/heroes.js"></script>
+  <script>
+    const pic = document.getElementById("pic");
+    pic.setAttribute("stroke", L); pic.setAttribute("stroke-width", "1.6"); pic.setAttribute("fill", "none");
+    pic.innerHTML = `<g style="--c:var(--at)">${B(0, 0, "?", { arms: "wave", s: 1.4 })}</g>`;
+  </script>
+</body>
+</html>

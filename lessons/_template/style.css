@@ -1,0 +1,11 @@
+/* Стиль саме цього уроку. Змінюй сміливо — інші уроки це не зачепить. */
+.topbar{margin-inline:16px}
+.l-hero{padding:40px 0 20px;display:grid;gap:8px}
+.eyebrow{font-size:.75rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--at)}
+.l-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:900}
+.big-idea{font-size:1.25rem;font-weight:700}
+.l-block{padding:20px;margin-top:16px;display:grid;gap:12px}
+.l-block h2{font-size:1.3rem;font-weight:900}
+.pic{width:100%;max-width:360px;justify-self:center}
+.rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rule em{font-style:normal;color:var(--muted)}

@@ -235,7 +235,7 @@
       ex: [["The table is [in the middle of] the room.", "Стіл посередині кімнати."]] },
   ];
   // кольори карток: [колір першого слова, колір другого]
-  const PAL = [["#ff7a59", "#4f8ff0"], ["#8b5cf6", "#f59e0b"], ["#12b3a6", "#ff6b6b"], ["#e0559b", "#3b9be0"], ["#f59e0b", "#7c6cf0"],
+  const PAL = [["#ff7a59", "#4f8ff0"], ["#8b5cf6", "#f59e0b"], ["#12b3a6", "#ff6b6b"], ["#e0559b", "#3b9be0"], ["#3b9be0", "#7c6cf0"],
     ["#3b9be0", "#ff7a59"], ["#22b07d", "#e0559b"], ["#ff6b6b", "#12b3a6"], ["#7c6cf0", "#22b07d"], ["#f97316", "#4f8ff0"], ["#e0559b", "#f59e0b"]];
   const sent = (s, words) => esc(s).replace(/\[(.+?)\]/g, (_, w) => {
     const i = words.findIndex(([x]) => w.toLowerCase().startsWith(x.toLowerCase()));
@@ -248,34 +248,29 @@
     const html = `
     <article class="card glass">
       <div class="pic">${c.pic}</div>
-      <div class="words">${c.words.map(([w, col]) => `<span class="word" style="--c:${col}">${esc(w)}</span>`).join(c.eq ? '<span class="eq">=</span>' : '<span class="eq">/</span>')}<span class="word-ua">— ${esc(c.ua)}</span></div>
+      <div class="words">${c.words.map(([w, col]) => `<span class="word" data-w="${col === W2 ? 1 : 0}" style="--c:${col}">${esc(w)}</span>`).join(c.eq ? '<span class="eq">=</span>' : '<span class="eq">/</span>')}<span class="word-ua">— ${esc(c.ua)}</span></div>
       <p class="diff">${c.diff}</p>
       <ul class="exs">${c.ex.map(([en, ua]) => `<li data-w="${exW(en, c.words)}"><span class="en">${sent(en, c.words)}</span><span class="tr">${esc(ua)}</span></li>`).join("")}</ul>
     </article>`;
     return html.replaceAll(W1, c1).replaceAll(W2, c2);
   }).join("");
 
-  // герой підстрибує, коли торкаєшся прикладу
-  function hop(li) {
-    const g = li.closest(".card")?.querySelector(`.pic .hw${li.dataset.w}`) || li.closest(".card")?.querySelector(".pic .hw0");
-    if (!g) return;
-    g.classList.remove("hop"); void g.getBBox(); g.classList.add("hop");
-  }
-  document.getElementById("cards").addEventListener("pointerover", (e) => { const li = e.target.closest(".exs li"); if (li && !li.contains(e.relatedTarget)) hop(li); });
-  document.getElementById("cards").addEventListener("click", (e) => { const li = e.target.closest(".exs li"); if (li) hop(li); });
-
-  // ---------- колір героя (експеримент) ----------
-  const SW = [["#12b3a6", "Бірюзовий"], ["#2fa37a", "Зелений"], ["#ff7a59", "Корал"], ["#f5a524", "Сонячний"], ["#e0559b", "Ягідний"], ["#3b9be0", "Небесний"], ["#8b6cf0", "Лавандовий"]];
-  const swBox = document.getElementById("swatches");
-  const setHero = (c) => {
-    document.documentElement.style.setProperty("--hero", c);
-    swBox.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === c));
-    try { localStorage.setItem("pp-hero", c); } catch {}
-  };
-  swBox.insertAdjacentHTML("beforeend", SW.map(([c, n]) => `<button type="button" data-c="${c}" title="${n}" aria-label="${n}" style="--c:${c}"></button>`).join(""));
-  swBox.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setHero(b.dataset.c); });
-  let saved = null; try { saved = localStorage.getItem("pp-hero"); } catch {}
-  setHero(SW.some(([c]) => c === saved) ? saved : SW[0][0]);
+  // герої підстрибують: наведення на картку — всі; дотик до прикладу чи слова — свій герой; дотик до малюнка — всі
+  const jump = (g) => { g.classList.remove("hop"); void g.getBBox(); g.classList.add("hop"); };
+  const heroesOf = (card, w) => [...card.querySelectorAll(w == null ? ".pic .hw0, .pic .hw1" : `.pic .hw${w}`)];
+  const cardsEl = document.getElementById("cards");
+  cardsEl.addEventListener("animationend", (e) => e.target.closest(".hop")?.classList.remove("hop"));
+  cardsEl.addEventListener("pointerover", (e) => {
+    const card = e.target.closest(".card");
+    if (!card || card.contains(e.relatedTarget) || e.pointerType === "touch") return;
+    heroesOf(card).forEach(jump);
+  });
+  cardsEl.addEventListener("click", (e) => {
+    const card = e.target.closest(".card"); if (!card) return;
+    const el = e.target.closest(".exs li, .word");
+    const hs = el ? heroesOf(card, el.dataset.w) : heroesOf(card);
+    (hs.length ? hs : heroesOf(card)).forEach(jump);
+  });
 
   // ---------- ПОМИЛКИ ----------
   const MIST = [

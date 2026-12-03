@@ -45,6 +45,7 @@
       ${PART.room}${PART.plant}${at("behind")}${PART.legs}${at("under")}${PART.boxBack}${at("inside")}${PART.boxFront}${at("front")}</svg>`;
   }
 
+  try {
   // ---------- ЖИВА СЦЕНА ----------
   const svg = document.getElementById("exSvg");
   svg.setAttribute("stroke", L); svg.setAttribute("stroke-width", "1.6"); svg.setAttribute("stroke-linejoin", "round"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("fill", "none");
@@ -165,7 +166,9 @@
 
   drawHero(cur, false);
   out.innerHTML = describe(cur);
+  } catch (e) { console.error(e); }
 
+  try {
   // ---------- КАРТКИ СЛІВ ----------
   const W1 = "#W1#", W2 = "#W2#"; // замінюються кольорами конкретної картки
   const custom = {
@@ -271,7 +274,9 @@
     const hs = el ? heroesOf(card, el.dataset.w) : heroesOf(card);
     (hs.length ? hs : heroesOf(card)).forEach(jump);
   });
+  } catch (e) { console.error(e); }
 
+  try {
   // ---------- ПОМИЛКИ ----------
   const MIST = [
     ["The cat is next <s>the</s> box.", "The cat is <b>next to</b> the box.", "next завжди з to"],
@@ -283,14 +288,18 @@
   ];
   document.getElementById("mist").innerHTML = MIST.map(([no, yes, why]) =>
     `<div class="m"><span class="no">✗ ${no}</span><span class="yes">✓ ${yes}</span><span class="why">${why}</span></div>`).join("");
+  } catch (e) { console.error(e); }
 
+  try {
   // ---------- ШПАРГАЛКА ----------
   const CHEAT = [["on", "на (торкається)"], ["above / over", "над"], ["under / below", "під"], ["inside / in", "всередині"], ["outside", "ззовні, надворі"],
     ["in front of", "перед"], ["behind", "позаду, за"], ["next to = beside = by", "поруч, впритул"], ["near", "неподалік"], ["far from", "далеко від"],
     ["between", "між (двома)"], ["among", "серед (багатьох)"], ["on the left / right", "ліворуч / праворуч"], ["to the left / right of", "ліворуч / праворуч від"],
     ["opposite", "навпроти"], ["in the middle of", "посередині"]];
   document.getElementById("cheat").innerHTML = CHEAT.map(([en, ua]) => `<div class="ch"><b>${esc(en)}</b><span>${esc(ua)}</span></div>`).join("");
+  } catch (e) { console.error(e); }
 
+  try {
   // ---------- Перевір себе ----------
   const qm = document.getElementById("quizMode");
   qm.addEventListener("change", () => {
@@ -300,4 +309,6 @@
   const reveal = (t) => { if (document.body.classList.contains("quiz") && t.classList?.contains("prep")) t.classList.add("shown"); };
   document.addEventListener("click", (e) => reveal(e.target));
   document.addEventListener("keydown", (e) => { if (e.key === "Enter") reveal(e.target); });
+  } catch (e) { console.error(e); }
+
 })();

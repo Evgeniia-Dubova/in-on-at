@@ -19,7 +19,7 @@
     <a class="home-link" href="../../">← Уроки</a>
     <span class="tb-title">Under · behind · between</span>
     <span class="tb-links">
-      <a href="#explore">Сцена</a><a href="#words">Слова</a><a href="#mistakes">Помилки</a>
+      <a href="#words">Слова</a><a href="#mistakes">Помилки</a><a href="#explore">Гра</a>
     </span>
     <label class="toggle" title="Сховати прийменники в прикладах">
       <input type="checkbox" id="quizMode"><span class="track"><span class="thumb"></span></span><span class="toggle-label">Перевір себе</span>
@@ -32,22 +32,9 @@
       <h1>Де стоїть герой?</h1>
       <p class="big-idea">Ці слова показують, де щось знаходиться <b>відносно іншого предмета</b>: над ним, під ним, поруч, позаду…</p>
       <p class="muted">Головне правило: прийменник завжди «прив'язаний» до предмета. Не просто <i>behind</i>, а <b>behind the box</b> — за коробкою.</p>
+      <p class="muted">Спершу слова з картинками, а в кінці — гра, де можна самій переставляти героя.</p>
+      <div class="swatches" id="swatches" role="group" aria-label="Колір героя"><span>Колір героя:</span></div>
     </header>
-
-    <!-- ЖИВА СЦЕНА -->
-    <section id="explore" class="glass l-block">
-      <div class="ex-head">
-        <h2>Пересунь героя</h2>
-        <div class="modes" role="group" aria-label="Режим">
-          <button type="button" data-m="explore" aria-pressed="true">Досліджуй</button>
-          <button type="button" data-m="task" aria-pressed="false">Завдання</button>
-        </div>
-      </div>
-      <p class="muted ex-tip" id="exTip">Перетягни героя або торкнись будь-якого кружечка. Сцена підпише, де він стоїть.</p>
-      <div class="ex-task" id="exTask" hidden></div>
-      <div class="scene-box"><svg class="ill ex-svg" id="exSvg" viewBox="0 0 640 340" aria-label="Сцена: вазон, коробка на підставці і герой"></svg></div>
-      <div class="ex-out" id="exOut" aria-live="polite"></div>
-    </section>
 
     <!-- СЛОВА -->
     <section id="words">
@@ -66,6 +53,21 @@
       <h2>Шпаргалка</h2>
       <div class="cheat" id="cheat"></div>
     </section>
+    <!-- ЖИВА СЦЕНА -->
+    <section id="explore" class="glass l-block">
+      <div class="ex-head">
+        <h2>Гра: пересунь героя</h2>
+        <div class="modes" role="group" aria-label="Режим">
+          <button type="button" data-m="explore" aria-pressed="true">Досліджуй</button>
+          <button type="button" data-m="task" aria-pressed="false">Завдання</button>
+        </div>
+      </div>
+      <p class="muted ex-tip" id="exTip">Перетягни героя або торкнись будь-якого кружечка. Сцена підпише, де він стоїть.</p>
+      <div class="ex-task" id="exTask" hidden></div>
+      <div class="scene-box"><svg class="ill ex-svg" id="exSvg" viewBox="0 0 640 340" aria-label="Сцена: вазон, коробка на підставці і герой"></svg></div>
+      <div class="ex-out" id="exOut" aria-live="polite"></div>
+    </section>
+
   </main>
 
   <script src="../../shared/heroes.js"></script>

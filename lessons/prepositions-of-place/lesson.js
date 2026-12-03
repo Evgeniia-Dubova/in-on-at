@@ -20,7 +20,7 @@
   };
 
   const hero = (x, y, s, arms, color = "var(--hero)", extra = "") =>
-    `<g style="--c:${color}" transform="translate(${x} ${y}) scale(${s})">${B(0, 0, "", { arms, extra })}</g>`;
+    `<g class="${color === "#W1#" ? "hw0" : color === "#W2#" ? "hw1" : ""}" style="--c:${color}" transform="translate(${x} ${y}) scale(${s})">${B(0, 0, "", { arms, extra })}</g>`;
 
   // частини сцени (щоб героя можна було класти «за», «всередину», «під»)
   const PART = {
@@ -167,36 +167,36 @@
   out.innerHTML = describe(cur);
 
   // ---------- КАРТКИ СЛІВ ----------
-  const W1 = "var(--w1)", W2 = "var(--w2)";
+  const W1 = "#W1#", W2 = "#W2#"; // замінюються кольорами конкретної картки
   const custom = {
     pair: () => `<svg class="ill" viewBox="0 0 640 230" stroke="${L}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true">
       <rect width="640" height="230" fill="#fbf6ff" stroke="none"/><rect y="200" width="640" height="30" fill="${C.pap}" stroke="none"/>
       ${P(70, 200, C.peach, { s: 1.05 })}${hero(145, 200, 1.05, "up", W1)}${P(220, 200, C.blue, { s: 1.05, hair: C.hair2 })}
-      ${txt(145, 46, "between", 36, "#2fa37a")}${txt(145, 80, "між двома", 24, "#6a5c78")}
+      ${txt(145, 46, "between", 36, "#W1#")}${txt(145, 80, "між двома", 24, "#6a5c78")}
       <path d="M318 30 V200" stroke-dasharray="4 6" opacity=".3"/>
       ${P(380, 200, C.lav, { s: .95 })}${P(430, 188, C.yellow, { s: .9, hair: C.hair2 })}${hero(486, 200, 1.0, "wave", W2)}${P(540, 188, C.pink, { s: .9 })}${P(592, 200, C.green, { s: .95, hair: C.hair2 })}${P(452, 214, C.blue, { s: .8 })}
-      ${txt(486, 46, "among", 36, "#9B6FD6")}${txt(486, 80, "серед багатьох", 24, "#6a5c78")}</svg>`,
+      ${txt(486, 46, "among", 36, "#W2#")}${txt(486, 80, "серед багатьох", 24, "#6a5c78")}</svg>`,
     left: () => `<svg class="ill" viewBox="0 0 640 240" stroke="${L}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true">
       <rect width="640" height="240" fill="#fbf6ff" stroke="none"/><rect y="200" width="640" height="40" fill="${C.pap}" stroke="none"/>
-      <path d="M70 200 V70" stroke-width="3"/><rect x="18" y="64" width="134" height="36" rx="8" fill="#fff"/>${txt(84, 88, "← on the left", 17, "#2fa37a")}
+      <path d="M70 200 V70" stroke-width="3"/><rect x="18" y="64" width="134" height="36" rx="8" fill="#fff"/>${txt(84, 88, "← on the left", 17, "#W1#")}
       <rect x="380" y="120" width="100" height="80" rx="3" fill="${C.wood}"/><path d="M380 140 h100" opacity=".25"/>
       ${hero(320, 200, 1.0, "wave", W2)}
-      <path d="M352 120 h22" stroke="#9B6FD6" stroke-width="2.4"/><path d="M352 120 l7 -5 M352 120 l7 5" stroke="#9B6FD6" stroke-width="2.4"/>
-      ${txt(430, 108, "the box", 22)}${txt(330, 34, "to the left of the box", 26, "#9B6FD6")}</svg>`,
+      <path d="M352 120 h22" stroke="#W2#" stroke-width="2.4"/><path d="M352 120 l7 -5 M352 120 l7 5" stroke="#W2#" stroke-width="2.4"/>
+      ${txt(430, 108, "the box", 22)}${txt(330, 34, "to the left of the box", 26, "#W2#")}</svg>`,
     opposite: () => `<svg class="ill" viewBox="0 0 640 240" stroke="${L}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true">
       <rect width="640" height="240" fill="#eaf3ff" stroke="none"/>
       <rect x="0" y="150" width="640" height="90" fill="#d6d9e6" stroke="none"/><path d="M20 196 h40 M100 196 h40 M180 196 h40 M260 196 h40 M340 196 h40 M420 196 h40 M500 196 h40 M580 196 h40" stroke="#fff" stroke-width="3"/>
       <rect x="20" y="60" width="130" height="90" fill="${C.peach}"/><path d="M14 60 h142 l-8 -16 h-126z" fill="${C.pink}"/>${txt(85, 92, "BANK", 22)}<rect x="70" y="104" width="30" height="46" fill="${C.sky}"/>
       <rect x="490" y="60" width="130" height="90" fill="${C.lav}"/><path d="M484 60 h142 l-8 -16 h-126z" fill="${C.green}"/>${txt(555, 92, "CAFÉ", 22)}<rect x="540" y="104" width="30" height="46" fill="${C.sky}"/>
       ${hero(555, 236, .95, "wave", W1)}
-      <path d="M150 120 C 260 80 380 80 490 120" stroke="#2fa37a" stroke-width="2.4" stroke-dasharray="6 6"/>
-      ${txt(320, 40, "opposite", 32, "#2fa37a")}</svg>`,
+      <path d="M150 120 C 260 80 380 80 490 120" stroke="#W1#" stroke-width="2.4" stroke-dasharray="6 6"/>
+      ${txt(320, 40, "opposite", 32, "#W1#")}</svg>`,
     middle: () => `<svg class="ill" viewBox="0 0 640 240" stroke="${L}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true">
       <rect width="640" height="240" fill="#fbf6ff" stroke="none"/><rect y="110" width="640" height="130" fill="${C.pap}" stroke="none"/>
       <ellipse cx="320" cy="180" rx="230" ry="48" fill="${C.lav}"/><ellipse cx="320" cy="180" rx="200" ry="38" stroke-dasharray="6 6" opacity=".4"/>
       ${[[120, 172], [520, 172], [210, 210], [430, 210], [210, 150], [430, 150]].map(([x, y]) => `<path d="M${x - 10} ${y} l3 -18 h14 l3 18z" fill="${C.peach}"/><circle cx="${x}" cy="${y - 26}" r="9" fill="${C.green}"/>`).join("")}
       ${hero(320, 192, 1.05, "up", W1)}
-      ${txt(320, 50, "in the middle of the room", 30, "#2fa37a")}</svg>`,
+      ${txt(320, 50, "in the middle of the room", 30, "#W1#")}</svg>`,
   };
 
   const CARDS = [
@@ -234,14 +234,48 @@
       diff: "У самому центрі чогось: кімнати, площі, кола.",
       ex: [["The table is [in the middle of] the room.", "Стіл посередині кімнати."]] },
   ];
-  const sent = (s) => esc(s).replace(/\[(.+?)\]/g, '<span class="prep" tabindex="0">$1</span>');
-  document.getElementById("cards").innerHTML = CARDS.map((c) => `
+  // кольори карток: [колір першого слова, колір другого]
+  const PAL = [["#ff7a59", "#4f8ff0"], ["#8b5cf6", "#f59e0b"], ["#12b3a6", "#ff6b6b"], ["#e0559b", "#3b9be0"], ["#f59e0b", "#7c6cf0"],
+    ["#3b9be0", "#ff7a59"], ["#22b07d", "#e0559b"], ["#ff6b6b", "#12b3a6"], ["#7c6cf0", "#22b07d"], ["#f97316", "#4f8ff0"], ["#e0559b", "#f59e0b"]];
+  const sent = (s, words) => esc(s).replace(/\[(.+?)\]/g, (_, w) => {
+    const i = words.findIndex(([x]) => w.toLowerCase().startsWith(x.toLowerCase()));
+    const col = words[Math.max(i, 0)][1];
+    return `<span class="prep" tabindex="0" style="--c:${col}">${w}</span>`;
+  });
+  const exW = (en, words) => { const m = en.match(/\[(.+?)\]/); const i = m ? words.findIndex(([x]) => m[1].toLowerCase().startsWith(x.toLowerCase())) : 0; return words[Math.max(i, 0)][1] === W2 ? 1 : 0; };
+  document.getElementById("cards").innerHTML = CARDS.map((c, i) => {
+    const [c1, c2] = PAL[i % PAL.length];
+    const html = `
     <article class="card glass">
       <div class="pic">${c.pic}</div>
       <div class="words">${c.words.map(([w, col]) => `<span class="word" style="--c:${col}">${esc(w)}</span>`).join(c.eq ? '<span class="eq">=</span>' : '<span class="eq">/</span>')}<span class="word-ua">— ${esc(c.ua)}</span></div>
       <p class="diff">${c.diff}</p>
-      <ul class="exs">${c.ex.map(([en, ua]) => `<li><span class="en">${sent(en)}</span><span class="tr">${esc(ua)}</span></li>`).join("")}</ul>
-    </article>`).join("");
+      <ul class="exs">${c.ex.map(([en, ua]) => `<li data-w="${exW(en, c.words)}"><span class="en">${sent(en, c.words)}</span><span class="tr">${esc(ua)}</span></li>`).join("")}</ul>
+    </article>`;
+    return html.replaceAll(W1, c1).replaceAll(W2, c2);
+  }).join("");
+
+  // герой підстрибує, коли торкаєшся прикладу
+  function hop(li) {
+    const g = li.closest(".card")?.querySelector(`.pic .hw${li.dataset.w}`) || li.closest(".card")?.querySelector(".pic .hw0");
+    if (!g) return;
+    g.classList.remove("hop"); void g.getBBox(); g.classList.add("hop");
+  }
+  document.getElementById("cards").addEventListener("pointerover", (e) => { const li = e.target.closest(".exs li"); if (li && !li.contains(e.relatedTarget)) hop(li); });
+  document.getElementById("cards").addEventListener("click", (e) => { const li = e.target.closest(".exs li"); if (li) hop(li); });
+
+  // ---------- колір героя (експеримент) ----------
+  const SW = [["#12b3a6", "Бірюзовий"], ["#2fa37a", "Зелений"], ["#ff7a59", "Корал"], ["#f5a524", "Сонячний"], ["#e0559b", "Ягідний"], ["#3b9be0", "Небесний"], ["#8b6cf0", "Лавандовий"]];
+  const swBox = document.getElementById("swatches");
+  const setHero = (c) => {
+    document.documentElement.style.setProperty("--hero", c);
+    swBox.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === c));
+    try { localStorage.setItem("pp-hero", c); } catch {}
+  };
+  swBox.insertAdjacentHTML("beforeend", SW.map(([c, n]) => `<button type="button" data-c="${c}" title="${n}" aria-label="${n}" style="--c:${c}"></button>`).join(""));
+  swBox.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setHero(b.dataset.c); });
+  let saved = null; try { saved = localStorage.getItem("pp-hero"); } catch {}
+  setHero(SW.some(([c]) => c === saved) ? saved : SW[0][0]);
 
   // ---------- ПОМИЛКИ ----------
   const MIST = [

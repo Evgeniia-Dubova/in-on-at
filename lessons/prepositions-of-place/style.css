@@ -1,5 +1,5 @@
 /* Урок «Under · behind · between». Свій стиль поверх shared/base.css */
-:root{--hero:#2fa37a;--w1:#2fa37a;--w2:#9B6FD6}
+:root{--hero:#12b3a6}
 .topbar{margin-inline:16px;flex-wrap:wrap}
 @media (min-width:1112px){.topbar{margin-inline:auto}}
 .tb-title{font-weight:900}
@@ -34,9 +34,9 @@
 .ex-task .prog{margin-left:auto;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
 .scene-box{border-radius:18px;overflow:hidden;background:#fbf8ff;border:1px solid var(--stroke)}
 .ex-svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
-.ex-svg .pad{fill:rgba(47,163,122,.08);stroke:rgba(47,163,122,.45);stroke-width:1.6;stroke-dasharray:5 4;cursor:pointer;transition:fill .15s}
-.ex-svg .pad:hover,.ex-svg .pad.hov{fill:rgba(47,163,122,.25)}
-.ex-svg .pad.cur{fill:rgba(47,163,122,.3);stroke:var(--hero);stroke-dasharray:none}
+.ex-svg .pad{fill:color-mix(in srgb,var(--hero) 8%,transparent);stroke:color-mix(in srgb,var(--hero) 45%,transparent);stroke-width:1.6;stroke-dasharray:5 4;cursor:pointer;transition:fill .15s}
+.ex-svg .pad:hover,.ex-svg .pad.hov{fill:color-mix(in srgb,var(--hero) 25%,transparent)}
+.ex-svg .pad.cur{fill:color-mix(in srgb,var(--hero) 30%,transparent);stroke:var(--hero);stroke-dasharray:none}
 .ex-svg .hero{cursor:grab;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
 .ex-svg .hero.dragging{transition:none;cursor:grabbing}
 .ex-svg .hero .bd{animation:bob 1.6s ease-in-out infinite alternate}
@@ -65,15 +65,25 @@
 .card .pic{border-radius:14px;background:#fbf8ff;border:1px solid var(--stroke);overflow:hidden}
 .card .pic svg{display:block;width:100%;height:auto}
 .words{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-.word{font-size:1.3rem;font-weight:900;color:var(--c)}
+.word{font-size:1.3rem;font-weight:900;color:color-mix(in srgb,var(--c) 82%,#2b1638)}
 .word-ua{font-weight:800;color:var(--muted)}
 .card .diff{line-height:1.5}
 .card .diff b{color:var(--ink)}
 .exs{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.exs li{background:rgba(255,255,255,.7);border-radius:12px;padding:6px 10px}
+.exs li{background:rgba(255,255,255,.7);border-radius:12px;padding:6px 10px;cursor:pointer;transition:background .15s}
+.exs li:hover{background:#fff}
+.pic .hop .bd{animation:hop .7s ease}
+@keyframes hop{25%{transform:translateY(-12px) rotate(-5deg)}50%{transform:translateY(0) scale(1.06,.94)}75%{transform:translateY(-5px) rotate(4deg)}}
+.card .pic{position:relative}
+.card{border-top:4px solid transparent}
+.swatches{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+.swatches span{font-weight:800;font-size:.88rem;color:var(--muted);margin-right:2px}
+.swatches button{width:28px;height:28px;border-radius:50%;border:3px solid #fff;background:var(--c);cursor:pointer;box-shadow:0 2px 8px rgba(60,40,90,.18);transition:transform .15s}
+.swatches button:hover{transform:scale(1.12)}
+.swatches button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--c),0 2px 8px rgba(60,40,90,.18)}
 .exs .en{font-weight:700}
 .exs .tr{display:block;font-size:.85rem;color:var(--muted)}
-.prep{display:inline-block;padding:0 .3em;border-radius:7px;font-weight:900;color:var(--hero);background:color-mix(in srgb,var(--hero) 14%,#fff);cursor:default;position:relative;min-width:2em;text-align:center}
+.prep{display:inline-block;padding:0 .3em;border-radius:7px;font-weight:900;color:color-mix(in srgb,var(--c,var(--hero)) 82%,#2b1638);background:color-mix(in srgb,var(--c,var(--hero)) 15%,#fff);cursor:default;position:relative;min-width:2em;text-align:center}
 body.quiz .prep:not(.shown){color:transparent;background:#fff;outline:1.5px dashed #b39ab8;cursor:pointer}
 body.quiz .prep:not(.shown)::after{content:"?";position:absolute;inset:0;color:#b39ab8}
 

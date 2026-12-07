@@ -42,4 +42,9 @@ window.REVIEW_BANK = [
   { lesson: "to-be", q: "___ you happy?", opts: ["Are", "Do"], a: 0, why: "питання з are" },
   { lesson: "to-be", q: "I ___ ready.", opts: ["'m not", "amn't"], a: 0, why: "I'm not" },
   { lesson: "to-be", q: "My parents ___ from Lviv.", opts: ["are", "is"], a: 0, why: "parents → are" },
+  // have got
+  { lesson: "have-got", q: "She ___ got green eyes.", opts: ["has", "have"], a: 0, why: "she → has" },
+  { lesson: "have-got", q: "___ you got a pen?", opts: ["Have", "Do"], a: 0, why: "питання з Have" },
+  { lesson: "have-got", q: "Has he got a car? — Yes, he ___.", opts: ["has", "has got"], a: 0, why: "без got у відповіді" },
+  { lesson: "have-got", q: "I ___ got a brother.", opts: ["haven't", "don't"], a: 0, why: "haven't got" },
 ];

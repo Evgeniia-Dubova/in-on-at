@@ -67,7 +67,7 @@
         const line = row.querySelector(".tf-line"), before = {};
         if (animate) line.querySelectorAll(".tok").forEach((t) => { before[t.dataset.k] = t.getBoundingClientRect(); });
         const toks = r.st[m];
-        line.innerHTML = toks.map(([k, w], n) => `<span class="tok ${CLS[k] || ""} ${toks[n + 1] && GLUE.has(toks[n + 1][0]) ? "glue" : ""}" data-k="${k}">${w}</span>`).join("");
+        line.innerHTML = toks.map(([k, w], n) => `<span class="tok ${CLS[k] || ""} ${toks[n + 1] && GLUE.has(toks[n + 1][0]) ? "glue" : ""}" data-k="${k}"${k === "AUX" && r.auxColor ? ` style="color:color-mix(in srgb,${r.auxColor} 85%,#2b1638)"` : ""}>${w}</span>`).join("");
         row.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === m));
         row.querySelector(".tf-why").innerHTML = r.why[m];
         const [hw, hc, ho] = r.hero(m);

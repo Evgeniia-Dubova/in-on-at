@@ -79,8 +79,8 @@
       jump(h);
       out.innerHTML = `<span class="toy-lab">${w} · ${ua} · ${p}%</span>
         <b>I <span class="adv">${w}</span> drink coffee in the morning.</b>
-        <b>She <span class="c-aux">is</span> <span class="adv">${w}</span> late.</b>
-        <span class="muted">Слово частоти — <b>перед</b> drink, але <b>після</b> is. ${w === "never" ? "never вже заперечне: <b>I never drink</b>, не <s>I don't never drink</s>." : ""}</span>`;
+        <b>She <span class="adv">${w}</span> walks to work.</b>
+        <span class="muted">Слово частоти стоїть <b>перед</b> дієсловом. ${w === "never" ? "never вже заперечне: <b>I never drink</b>, не <s>I don't never drink</s>." : ""}</span>`;
     };
     r.addEventListener("input", () => set(+r.value));
     set(2);
@@ -90,11 +90,10 @@
 
   // конструктор
   run(() => {
-    const SUBJ = [["I", "am"], ["you", "are"], ["he", "is"], ["she", "is"], ["it", "is"], ["we", "are"], ["they", "are"]];
-    const ACT = [["be", "be: happy", "happy"], ["be", "be: at work", "at work"],
-      ["v", "play tennis", "play|plays|tennis"], ["v", "watch TV", "watch|watches|TV"], ["v", "study English", "study|studies|English"],
+    const SUBJ = [["I", "-"], ["you", "-"], ["he", "is"], ["she", "is"], ["it", "is"], ["we", "-"], ["they", "-"]];
+    const ACT = [["v", "play tennis", "play|plays|tennis"], ["v", "watch TV", "watch|watches|TV"], ["v", "study English", "study|studies|English"],
       ["v", "have breakfast", "have|has|breakfast"], ["v", "go to school", "go|goes|to school"], ["v", "like chocolate", "like|likes|chocolate"]];
-    const st = { s: 2, a: 2, m: "+" };
+    const st = { s: 2, a: 0, m: "+" };
     const box = document.getElementById("builder");
     box.innerHTML = `
       <div class="b-row"><span>Хто</span><div class="seg" data-k="s">${SUBJ.map(([s], i) => `<button type="button" data-i="${i}">${s}</button>`).join("")}</div></div>
@@ -106,18 +105,12 @@
       box.querySelectorAll(".seg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(st[g.dataset.k]) === b.dataset.i)));
       const [subj, be] = SUBJ[st.s], act = ACT[st.a], third = be === "is";
       let html, hw, hc = AUX, ho = {}, formula;
-      if (act[0] === "be") {
-        const neg = be === "am" ? "'m not" : be + "n't";
-        const bk = be === "are" ? "k2" : "k1"; hc = be === "are" ? T2 : T1;
-        if (st.m === "+") { html = `${cap(subj)} <span class="${bk}">${be}</span> ${act[2]}.`; hw = be; formula = `<b>${subj}</b> + <b>${be}</b> + …`; }
-        else if (st.m === "-") { html = be === "am" ? `I<span class="k1">'m</span> <span class="c-neg">not</span> ${act[2]}.` : `${cap(subj)} <span class="${bk}">${be}</span><span class="c-neg">n't</span> ${act[2]}.`; hw = be === "am" ? "not" : neg; formula = be === "am" ? "<b>I'm not</b> (amn't не буває)" : `<b>${be}n't</b> = ${be} not`; }
-        else { html = `<span class="${bk}">${cap(be)}</span> ${subj} ${act[2]}?`; hw = be; formula = `<b>${cap(be)}</b> стає першим`; }
-      } else {
+      {
         const [base, s3, rest] = act[2].split("|");
         const aux = third ? "does" : "do";
         if (st.m === "+") {
           if (third) { let i = 0; while (i < base.length && base[i] === s3[i]) i++; if (base === "have") i = 0;
-            html = `${cap(subj)} ${s3.slice(0, i)}<span class="k1">${s3.slice(i)}</span> ${rest}.`; hw = "-s"; hc = T2; formula = `he / she / it + дієслово<b>-s</b>`; }
+            html = `${cap(subj)} ${s3.slice(0, i)}<span class="k1">${s3.slice(i)}</span> ${rest}.`; hw = "-s"; hc = T1; formula = `he / she / it + дієслово<b>-s</b>`; }
           else { html = `${cap(subj)} <span class="k2">${base}</span> ${rest}.`; hw = base; hc = T2; formula = `<b>${subj}</b> + дієслово без змін`; }
         } else if (st.m === "-") { hc = third ? T1 : T2; html = `${cap(subj)} <span class="${third ? "k1" : "k2"}">${aux}</span><span class="c-neg">n't</span> ${base} ${rest}.`; hw = aux + "n't"; ho = third ? DOES : {}; formula = `<b>${subj}</b> + <b>${aux}n't</b> + дієслово <b>без -s</b> (${base})`; }
         else { hc = third ? T1 : T2; html = `<span class="${third ? "k1" : "k2"}">${cap(aux)}</span> ${subj} ${base} ${rest}?`; hw = aux; ho = third ? DOES : {}; formula = `<b>${cap(aux)}</b> + <b>${subj}</b> + дієслово <b>без -s</b> + …?`; }
@@ -132,13 +125,10 @@
 
   // чому так
   run(() => Kit.transform("why", [
-    { title: "З am / is / are", hero: (m) => [m === "-" ? "isn't" : "is", T1, {}],
-      st: { "+": [["S", "She"], ["AUX", "is"], ["R", "happy"], ["P", "."]], "-": [["S", "She"], ["AUX", "is"], ["NOT", "n't"], ["R", "happy"], ["P", "."]], "?": [["AUX", "Is"], ["S", "she"], ["R", "happy"], ["P", "?"]] },
-      why: { "+": "<b>is</b> — це саме дієслово «бути». Помічник не потрібен.", "-": "<b>is</b> сам бере <span class=\"c-neg\">not</span>: <b>isn't</b>.", "?": "<b>is</b> сам стрибає на початок." } },
-    { title: "I / you / we / they + дієслово", hero: (m) => [m === "+" ? "play" : m === "-" ? "don't" : "do", T2, {}],
+    { title: "I / you / we / they + дієслово", auxColor: T2, hero: (m) => [m === "+" ? "play" : m === "-" ? "don't" : "do", T2, {}],
       st: { "+": [["S", "They"], ["V", "play"], ["R", "tennis"], ["P", "."]], "-": [["S", "They"], ["AUX", "do"], ["NOT", "n't"], ["V", "play"], ["R", "tennis"], ["P", "."]], "?": [["AUX", "Do"], ["S", "they"], ["V", "play"], ["R", "tennis"], ["P", "?"]] },
       why: { "+": "Дієслово без змін.", "-": "play сам не вміє брати not — приходить помічник <span class=\"c-aux\">do</span>: <b>don't play</b>.", "?": "<span class=\"c-aux\">Do</span> стає першим: <b>Do they play?</b>" } },
-    { title: "he / she / it + дієслово", ghost: "s", hero: (m) => m === "+" ? ["-s", T1, {}] : [m === "-" ? "doesn't" : "does", T1, DOES],
+    { title: "he / she / it + дієслово", ghost: "s", auxColor: T1, hero: (m) => m === "+" ? ["-s", T1, {}] : [m === "-" ? "doesn't" : "does", T1, DOES],
       st: { "+": [["S", "She"], ["V", "play"], ["ED", "s"], ["R", "tennis"], ["P", "."]], "-": [["S", "She"], ["AUX", "does"], ["NOT", "n't"], ["V", "play"], ["R", "tennis"], ["P", "."]], "?": [["AUX", "Does"], ["S", "she"], ["V", "play"], ["R", "tennis"], ["P", "?"]] },
       why: { "+": "Для she — хвостик <span class=\"c-end\">-s</span>: <b>plays</b>.", "-": "Приходить <span class=\"c-aux\">does</span> і <b>забирає -s собі</b> в мішечок. Тому play — знову без -s.", "?": "<span class=\"c-aux\">Does</span> стає першим і несе -s. Дієслово — без -s: <b>Does she play?</b>" } },
   ]));
@@ -157,8 +147,7 @@
     ["Ствердження", ["I / you / we / they + <b>play</b>", "he / she / it + <i>plays</i>", "-ch, -sh, -s, -x, -o → <i>-es</i>", "приголосна + y → <i>-ies</i> · have → <i>has</i>"]],
     ["Заперечення", ["I / you / we / they <b>don't</b> play", "he / she / it <b>doesn't</b> play", "після don't / doesn't — без -s"]],
     ["Питання", ["<b>Do</b> you play? — Yes, I do.", "<b>Does</b> she play? — No, she doesn't.", "Where <b>do</b> you work?"]],
-    ["be", ["I <b>am</b> · he / she / it <b>is</b> · you / we / they <b>are</b>", "isn't · aren't · I'm not", "Is she…? Are you…?"]],
-    ["Як часто", ["never · rarely · sometimes · often · usually · always", "перед дієсловом, після am / is / are"]],
+    ["Як часто", ["never · rarely · sometimes · often · usually · always", "стоять перед дієсловом: I often play"]],
   ]));
 
   // ігри
@@ -175,14 +164,14 @@
       { q: "Does she ___ chocolate?", opts: ["like", "likes"], a: 0, why: "після does — без -s" },
       { q: "She ___ breakfast at eight.", opts: ["haves", "has", "have"], a: 1, why: "have → has" },
       { q: "The train ___ at 7 pm.", opts: ["leave", "leaves"], a: 1, why: "the train = it → leaves" },
-      { q: "We ___ happy.", opts: ["is", "are", "am"], a: 1, why: "we → are" },
+      { q: "We ___ football on Sundays.", opts: ["play", "plays"], a: 0, why: "we — без змін" },
     ] }) },
     { name: "Склади речення", desc: "Торкайся слів по черзі. Торкнись слова в реченні, щоб забрати його назад.", run: (b) => Games.build(b, { color: AUX, hero: "do", items: [
       { words: ["She", "doesn't", "like", "coffee", "."], ua: "Вона не любить каву.", why: "doesn't + дієслово без -s" },
       { words: ["Do", "you", "play", "tennis", "?"], ua: "Ти граєш у теніс?", why: "Do + you + дієслово" },
       { words: ["Where", "does", "he", "work", "?"], ua: "Де він працює?", why: "питальне слово + does + he + дієслово" },
       { words: ["I", "usually", "get up", "at seven", "."], ua: "Я зазвичай встаю о сьомій.", why: "usually — перед дієсловом" },
-      { words: ["She", "is", "always", "late", "."], ua: "Вона завжди запізнюється.", why: "always — після is" },
+      { words: ["She", "never", "eats", "meat", "."], ua: "Вона ніколи не їсть м'яса.", why: "never — перед дієсловом" },
       { words: ["My dad", "watches", "TV", "every evening", "."], ua: "Мій тато дивиться телевізор щовечора.", why: "my dad = he → watches" },
       { words: ["We", "don't", "work", "on Sundays", "."], ua: "Ми не працюємо по неділях.", why: "we → don't" },
     ] }) },
@@ -212,4 +201,4 @@
 })();
 
 // схема утворення (шпаргалка + плаваюча кнопка)
-try { Kit.scheme("scheme", {"title": "Present Simple — схема", "blocks": [{"name": "Бути: am / is / are", "rows": [["+", "I + <span class=\"c-aux\">am</span> · he / she / it + <span class=\"c-aux\">is</span> · you / we / they + <span class=\"c-aux\">are</span>", "I am happy. She is at work."], ["−", "I<span class=\"c-aux\">’m</span> <span class=\"c-neg\">not</span> · <span class=\"c-aux\">is</span><span class=\"c-neg\">n’t</span> · <span class=\"c-aux\">are</span><span class=\"c-neg\">n’t</span>", "He isn’t late. We aren’t tired."], ["?", "<span class=\"c-aux\">Am</span> / <span class=\"c-aux\">Is</span> / <span class=\"c-aux\">Are</span> + хто + …?", "Is she at home? Are you OK?"], ["✓✗", "Yes, I <span class=\"c-aux\">am</span>. · No, he <span class=\"c-aux\">is</span><span class=\"c-neg\">n’t</span>.", ""], ["Wh", "Where / How … + <span class=\"c-aux\">is</span> / <span class=\"c-aux\">are</span> + хто?", "Where are you from?"]]}, {"name": "Інші дієслова", "rows": [["+", "I / you / we / they + <span class=\"v\">дієслово</span><br>he / she / it + <span class=\"v\">дієслово</span><span class=\"c-end\">-s</span>", "I play tennis.<br>She plays tennis."], ["−", "I / you / we / they + <span class=\"c-aux\">do</span><span class=\"c-neg\">n’t</span> + <span class=\"v\">дієслово</span><br>he / she / it + <span class=\"c-aux\">does</span><span class=\"c-neg\">n’t</span> + <span class=\"v\">дієслово</span> (без -s)", "They don’t play.<br>He doesn’t play."], ["?", "<span class=\"c-aux\">Do</span> + I / you / we / they + <span class=\"v\">дієслово</span>?<br><span class=\"c-aux\">Does</span> + he / she / it + <span class=\"v\">дієслово</span>?", "Do you play?<br>Does she play?"], ["✓✗", "Yes, I <span class=\"c-aux\">do</span>. · No, she <span class=\"c-aux\">does</span><span class=\"c-neg\">n’t</span>.", ""], ["Wh", "Where / What … + <span class=\"c-aux\">do</span> / <span class=\"c-aux\">does</span> + хто + <span class=\"v\">дієслово</span>?", "Where does he work?"]]}], "note": "Слова частоти (always, usually, never…) — перед дієсловом, але після am / is / are."}); } catch (e) { console.error(e); }
+try { Kit.scheme("scheme", {"title": "Present Simple — схема", "blocks": [{"name": "Схема Present Simple", "rows": [["+", "I / you / we / they + <span class=\"v\">дієслово</span><br>he / she / it + <span class=\"v\">дієслово</span><span class=\"c-end\">-s</span>", "I play tennis.<br>She plays tennis."], ["−", "I / you / we / they + <span class=\"c-aux\">do</span><span class=\"c-neg\">n’t</span> + <span class=\"v\">дієслово</span><br>he / she / it + <span class=\"c-aux\">does</span><span class=\"c-neg\">n’t</span> + <span class=\"v\">дієслово</span> (без -s)", "They don’t play.<br>He doesn’t play."], ["?", "<span class=\"c-aux\">Do</span> + I / you / we / they + <span class=\"v\">дієслово</span>?<br><span class=\"c-aux\">Does</span> + he / she / it + <span class=\"v\">дієслово</span>?", "Do you play?<br>Does she play?"], ["✓✗", "Yes, I <span class=\"c-aux\">do</span>. · No, she <span class=\"c-aux\">does</span><span class=\"c-neg\">n’t</span>.", ""], ["Wh", "Where / What … + <span class=\"c-aux\">do</span> / <span class=\"c-aux\">does</span> + хто + <span class=\"v\">дієслово</span>?", "Where does he work?"]]}], "note": "Слова частоти (always, usually, never…) стоять перед дієсловом: I usually get up at seven."}); } catch (e) { console.error(e); }

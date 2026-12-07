@@ -29,7 +29,6 @@ window.REVIEW_BANK = [
   { lesson: "present-simple", q: "Tom ___ like coffee.", opts: ["doesn't", "don't"], a: 0, why: "he → doesn't" },
   { lesson: "present-simple", q: "Does she ___ chocolate?", opts: ["like", "likes"], a: 0, why: "після does — без -s" },
   { lesson: "present-simple", q: "___ you play tennis?", opts: ["Do", "Does"], a: 0, why: "you → Do" },
-  { lesson: "present-simple", q: "I ___ late. (завжди)", opts: ["am always", "always am"], a: 0, why: "always — після am" },
   // present continuous
   { lesson: "present-continuous", q: "Look! It ___.", opts: ["is raining", "rains"], a: 0, why: "Look! — зараз" },
   { lesson: "present-continuous", q: "They ___ football now.", opts: ["are playing", "playing"], a: 0, why: "are + -ing" },
@@ -37,4 +36,10 @@ window.REVIEW_BANK = [
   { lesson: "present-continuous", q: "___ you listening?", opts: ["Are", "Do"], a: 0, why: "питання з are" },
   { lesson: "present-continuous", q: "I ___ the answer.", opts: ["know", "am knowing"], a: 0, why: "know — стан" },
   { lesson: "present-continuous", q: "She ___ in an office. (зазвичай)", opts: ["works", "is working"], a: 0, why: "постійно — Present Simple" },
+  // am / is / are
+  { lesson: "to-be", q: "She ___ at home.", opts: ["is", "are", "am"], a: 0, why: "she → is" },
+  { lesson: "to-be", q: "I ___ 30.", opts: ["am", "have"], a: 0, why: "вік — am" },
+  { lesson: "to-be", q: "___ you happy?", opts: ["Are", "Do"], a: 0, why: "питання з are" },
+  { lesson: "to-be", q: "I ___ ready.", opts: ["'m not", "amn't"], a: 0, why: "I'm not" },
+  { lesson: "to-be", q: "My parents ___ from Lviv.", opts: ["are", "is"], a: 0, why: "parents → are" },
 ];

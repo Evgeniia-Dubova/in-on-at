@@ -89,12 +89,12 @@
   });
 
   run(() => Kit.transform("why", [
-    { title: "he / she / it — is", hero: (m) => [m === "-" ? "isn't" : "is", T1, NOW],
+    { title: "he / she / it — is", auxColor: T1, hero: (m) => [m === "-" ? "isn't" : "is", T1, NOW],
       st: { "+": [["S", "She"], ["AUX", "is"], ["V", "read"], ["ED", "ing"], ["R", "a book"], ["P", "."]],
         "-": [["S", "She"], ["AUX", "is"], ["NOT", "n't"], ["V", "read"], ["ED", "ing"], ["R", "a book"], ["P", "."]],
         "?": [["AUX", "Is"], ["S", "she"], ["V", "read"], ["ED", "ing"], ["R", "a book"], ["P", "?"]] },
       why: { "+": "<span class=\"c-aux\">is</span> + read<span class=\"c-end\">ing</span>: дві частини разом.", "-": "<span class=\"c-aux\">is</span> сам бере <span class=\"c-neg\">not</span>. -ing лишається на місці.", "?": "<span class=\"c-aux\">Is</span> стрибає на початок. -ing знову лишається." } },
-    { title: "you / we / they — are", hero: (m) => [m === "-" ? "aren't" : "are", T2, NOW],
+    { title: "you / we / they — are", auxColor: T2, hero: (m) => [m === "-" ? "aren't" : "are", T2, NOW],
       st: { "+": [["S", "They"], ["AUX", "are"], ["V", "play"], ["ED", "ing"], ["R", "football"], ["P", "."]],
         "-": [["S", "They"], ["AUX", "are"], ["NOT", "n't"], ["V", "play"], ["ED", "ing"], ["R", "football"], ["P", "."]],
         "?": [["AUX", "Are"], ["S", "they"], ["V", "play"], ["ED", "ing"], ["R", "football"], ["P", "?"]] },

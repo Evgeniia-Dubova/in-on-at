@@ -50,7 +50,7 @@
       hero.style.transform = `translate(${p.x}px, 108px)`;
       hero.querySelectorAll("g[data-i]").forEach((g) => { g.style.display = +g.dataset.i === i ? "" : "none"; });
       jump(hero.querySelector(`g[data-i="${i}"]`));
-      out.innerHTML = `<span class="toy-lab">${p.lab}</span><b>${p.s1}</b><b>${p.s2}</b><span class="muted">${p.ua}${i === 2 ? " · майбутнє буде окремим уроком" : ""}</span>`;
+      out.innerHTML = `<span class="toy-lab">${p.lab}</span><b>${p.s1}</b><b>${p.s2}</b><span class="muted">${p.ua}</span>`;
     };
     r.addEventListener("input", () => set(+r.value));
     set(0);
@@ -443,3 +443,6 @@
     document.addEventListener("click", (e) => { if (document.body.classList.contains("quiz") && e.target.classList?.contains("prep")) e.target.classList.add("shown"); });
   });
 })();
+
+// схема утворення (шпаргалка + плаваюча кнопка)
+try { Kit.scheme("scheme", {"title": "Past Simple — схема", "blocks": [{"name": "Бути: was / were", "rows": [["+", "I / he / she / it + <span class=\"c-aux\">was</span><br>you / we / they + <span class=\"c-aux\">were</span>", "I was tired.<br>They were at home."], ["−", "<span class=\"c-aux\">was</span><span class=\"c-neg\">n’t</span> · <span class=\"c-aux\">were</span><span class=\"c-neg\">n’t</span>", "She wasn’t late.<br>We weren’t there."], ["?", "<span class=\"c-aux\">Was</span> / <span class=\"c-aux\">Were</span> + хто + …?", "Was he happy?<br>Were you at home?"], ["✓✗", "Yes, I <span class=\"c-aux\">was</span>. · No, they <span class=\"c-aux\">were</span><span class=\"c-neg\">n’t</span>.", ""], ["Wh", "Where / When … + <span class=\"c-aux\">was</span> / <span class=\"c-aux\">were</span> + хто …?", "Where were you yesterday?"]]}, {"name": "Інші дієслова", "rows": [["+", "хто + <span class=\"v\">дієслово</span><span class=\"c-end\">-ed</span> — для всіх однаково", "I played. She called."], ["−", "хто + <span class=\"c-aux\">did</span><span class=\"c-neg\">n’t</span> + <span class=\"v\">дієслово</span> (без -ed)", "He didn’t play."], ["?", "<span class=\"c-aux\">Did</span> + хто + <span class=\"v\">дієслово</span> …?", "Did you call her?"], ["✓✗", "Yes, I <span class=\"c-aux\">did</span>. · No, she <span class=\"c-aux\">did</span><span class=\"c-neg\">n’t</span>.", ""], ["Wh", "What / Where … + <span class=\"c-aux\">did</span> + хто + <span class=\"v\">дієслово</span>?", "What did you watch?"]]}], "note": "Минуле показуємо лише один раз: або -ed, або did. З was / were did не буває."}); } catch (e) { console.error(e); }

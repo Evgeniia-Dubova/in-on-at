@@ -9,6 +9,7 @@
 //   Kit.transform(el, rows)              — анімоване + / − / ?
 //   Kit.flips(el, [[frontLab, frontHtml, frontUa, backLab, backHtml, backUa], ...])
 //   Kit.timeWords(el, [[en, ua], ...]), Kit.mistakes(el, [[no, yes, why]]), Kit.cheat(el, [[title, [lines]]])
+//   Kit.scheme(el, { title, blocks:[{ name, rows:[[type, formula, example]] }] }) — схема утворення + плаваюча кнопка «Схема»
 //   Kit.wire()                           — стрибки героїв у прикладах + «Перевір себе»
 (() => {
   let T1 = "#20a873", T2 = "#e0559b";
@@ -103,6 +104,23 @@
     timeWords(el, list) { $(el).innerHTML = list.map(([e, u]) => `<div class="tw"><b>${e}</b><span>${u}</span></div>`).join(""); },
     mistakes(el, list) { $(el).innerHTML = list.map(([n, y, w]) => `<div class="m"><span class="no">✗ ${n}</span><span class="yes">✓ ${y}</span><span class="why">${w}</span></div>`).join(""); },
     cheat(el, list) { $(el).innerHTML = list.map(([h, ls]) => `<div class="cg"><h3>${h}</h3>${ls.map((l) => `<p>${l}</p>`).join("")}</div>`).join(""); },
+    scheme(el, data) {
+      const table = (cls) => `<div class="sch ${cls}">${data.blocks.map((b) => `<div class="sch-b"><h4>${b.name}</h4>
+        <table><tbody>${b.rows.map(([t, f, ex]) => `<tr><th scope="row">${t}</th><td class="sch-f">${f}</td><td class="sch-e">${ex}</td></tr>`).join("")}</tbody></table></div>`).join("")}
+        ${data.note ? `<p class="sch-note">${data.note}</p>` : ""}</div>`;
+      if (el) $(el).innerHTML = table("inline");
+      // плаваюча кнопка + панель — схема завжди під рукою
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "sch-fab"; btn.setAttribute("aria-expanded", "false"); btn.innerHTML = "<span>+ − ?</span> Схема";
+      const panel = document.createElement("div");
+      panel.className = "sch-panel"; panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Схема утворення");
+      panel.innerHTML = `<div class="sch-top"><b>${data.title || "Схема утворення"}</b><button type="button" class="sch-x" aria-label="Закрити">×</button></div>${table("pop")}`;
+      document.body.append(btn, panel);
+      const set = (open) => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.classList.toggle("on", open); };
+      btn.addEventListener("click", () => set(panel.hidden));
+      panel.querySelector(".sch-x").addEventListener("click", () => set(false));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    },
     wire() {
       document.querySelectorAll(".exs").forEach((ul) => ul.addEventListener("click", (e) => {
         const li = e.target.closest("li"); if (!li) return;

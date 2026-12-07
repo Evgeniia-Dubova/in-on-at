@@ -155,12 +155,12 @@
       { q: "She is ___ a letter.", opts: ["writing", "writeing", "writting"], a: 0, why: "write: e прибираємо" },
       { q: "He is ___ in the pool.", opts: ["swiming", "swimming", "swims"], a: 1, why: "swim → swimming" },
       { q: "I ___ the answer.", opts: ["know", "am knowing"], a: 0, why: "know — дієслово стану" },
-      { q: "We ___ to Spain next month.", opts: ["are flying", "fly", "flying"], a: 0, why: "план — Present Continuous" },
-      { q: "The weather ___ colder.", opts: ["is getting", "gets", "get"], a: 0, why: "зміна — Present Continuous" },
+      { q: "We ___ to Spain next month.", opts: ["are flying", "fly", "flying"], a: 0, why: "домовлений план — am / is / are + -ing" },
+      { q: "The weather ___ colder.", opts: ["is getting", "gets", "get"], a: 0, why: "зміна, процес — is getting" },
       { q: "She ___ a new car.", opts: ["has", "is having"], a: 0, why: "have = мати — стан" },
       { q: "We ___ lunch right now.", opts: ["are having", "have"], a: 0, why: "have lunch — дія, right now" },
     ] }) },
-    { name: "Зазвичай чи зараз?", desc: "Обери час: Present Simple (зазвичай) чи Present Continuous (зараз)?", run: (b) => Games.zones(b, { zones: { usual: ["зазвичай · Present Simple", "usually"], now: ["зараз · Present Continuous", "now"] }, items: [
+    { name: "Зазвичай чи зараз?", desc: "Це буває зазвичай (дієслово без -ing) чи відбувається саме зараз (am / is / are + -ing)?", run: (b) => Games.zones(b, { zones: { usual: ["зазвичай · без -ing", "usually"], now: ["зараз · am / is / are + -ing", "now"] }, items: [
       { s: "I ___ (drink) coffee every morning.", zone: "usual", why: "every morning — звичка: I drink" },
       { s: "Look! It ___ (snow).", zone: "now", why: "Look! — зараз: it's snowing" },
       { s: "She ___ (work) in a bank.", zone: "usual", why: "постійна робота: she works" },
@@ -202,3 +202,6 @@
 
   Kit.wire();
 })();
+
+// схема утворення (шпаргалка + плаваюча кнопка)
+try { Kit.scheme("scheme", {"title": "Present Continuous — схема", "blocks": [{"name": "am / is / are + дієслово-ing", "rows": [["+", "I + <span class=\"c-aux\">am</span> · he / she / it + <span class=\"c-aux\">is</span> · you / we / they + <span class=\"c-aux\">are</span> + <span class=\"v\">дієслово</span><span class=\"c-end\">-ing</span>", "I’m reading. She’s working.<br>They’re playing."], ["−", "I<span class=\"c-aux\">’m</span> <span class=\"c-neg\">not</span> · <span class=\"c-aux\">is</span><span class=\"c-neg\">n’t</span> · <span class=\"c-aux\">are</span><span class=\"c-neg\">n’t</span> + <span class=\"v\">дієслово</span><span class=\"c-end\">-ing</span>", "He isn’t sleeping.<br>We aren’t working."], ["?", "<span class=\"c-aux\">Am</span> / <span class=\"c-aux\">Is</span> / <span class=\"c-aux\">Are</span> + хто + <span class=\"v\">дієслово</span><span class=\"c-end\">-ing</span>?", "Are you listening?<br>Is it raining?"], ["✓✗", "Yes, I <span class=\"c-aux\">am</span>. · No, they <span class=\"c-aux\">are</span><span class=\"c-neg\">n’t</span>.", ""], ["Wh", "What / Where … + <span class=\"c-aux\">am</span> / <span class=\"c-aux\">is</span> / <span class=\"c-aux\">are</span> + хто + <span class=\"v\">дієслово</span><span class=\"c-end\">-ing</span>?", "What are you doing?"]]}], "note": "-ing лишається завжди: і в запереченні, і в питанні. Do / does тут не буває. Дієслова стану (like, know, want…) не беруть -ing."}); } catch (e) { console.error(e); }

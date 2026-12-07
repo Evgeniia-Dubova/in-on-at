@@ -12,6 +12,51 @@
     el.addEventListener("click", () => el.querySelectorAll(".tl-h").forEach(jump));
   });
 
+
+  // ---------- ПОДИВИСЬ У ВІКНО ----------
+  run(() => {
+    const SV = `stroke="${L}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"`;
+    const S = [
+      { k: "read", hx: 206, hy: 132, en: "She <is>is</is> read<e>ing</e> a book.", ua: "Вона читає книжку." },
+      { k: "run", hx: 338, hy: 150, en: "He <is>is</is> runn<e>ing</e>.", ua: "Він біжить." },
+      { k: "ball", hx: 484, hy: 160, en: "They <are>are</are> play<e>ing</e> football.", ua: "Вони грають у футбол." },
+      { k: "dog", hx: 250, hy: 214, en: "The dog <is>is</is> sleep<e>ing</e>.", ua: "Собака спить." },
+      { k: "bird", hx: 124, hy: 76, en: "The bird <is>is</is> sing<e>ing</e>.", ua: "Пташка співає." },
+      { k: "sun", hx: 600, hy: 92, en: "The sun <is>is</is> shin<e>ing</e>.", ua: "Сонце світить." },
+    ];
+    const fmt = (t) => t.replace(/<is>(.*?)<\/is>/g, `<span style="color:color-mix(in srgb,${T1} 85%,#2b1638);font-weight:900">$1</span>`)
+      .replace(/<are>(.*?)<\/are>/g, `<span style="color:color-mix(in srgb,${T2} 85%,#2b1638);font-weight:900">$1</span>`).replace(/<e>(.*?)<\/e>/g, `<span class="c-end">$1</span>`);
+    const box = document.getElementById("park"), out = document.getElementById("parkOut");
+    box.innerHTML = `<svg class="ill park-svg" viewBox="0 0 640 300" ${SV} role="img" aria-label="Парк, де всі щось роблять">
+      <rect width="640" height="300" fill="#e8f3ff" stroke="none"/><rect y="190" width="640" height="110" fill="#d9f2df" stroke="none"/>
+      <path d="M0 230 Q320 200 640 236 L640 252 Q320 216 0 246z" fill="#f3e6d6" stroke="none"/>
+      <g class="p-sun" data-k="sun"><circle cx="560" cy="46" r="22" fill="${C.yellow}"/><g class="rays">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M560 46 m0 -30 v-10" transform="rotate(${a} 560 46)" stroke="#f5b800" stroke-width="3"/>`).join("")}</g></g>
+      ${cloud(300, 50, 1)}${cloud(430, 80, .7)}
+      <path d="M70 196 V100" stroke="${C.woodD}" stroke-width="10"/><circle cx="70" cy="86" r="44" fill="${C.green}"/><circle cx="40" cy="104" r="26" fill="${C.green}"/><circle cx="104" cy="104" r="26" fill="${C.green}"/>
+      <g class="p-bird" data-k="bird"><path d="M76 64 q8 -10 16 0 q-8 6 -16 0z" fill="${C.blue}"/><path d="M92 62 l6 -2 l-5 4"/><circle cx="88" cy="61" r="1.2" fill="${L}" stroke="none"/>
+        <g class="notes"><text x="102" y="52" font-size="14" fill="#7c6cf0" stroke="none">♪</text><text x="112" y="40" font-size="12" fill="#7c6cf0" stroke="none">♫</text></g></g>
+      <g data-k="read"><rect x="120" y="164" width="76" height="8" rx="3" fill="${C.wood}"/><path d="M126 172 v18 M190 172 v18" stroke-width="3"/>
+        <g style="--c:${T1}">${B(150, 168, "", { legs: false, arms: "hold", s: .8 })}</g><path d="M162 138 l12 -6 l12 6 v12 l-12 -6 l-12 6z" fill="#fff"/></g>
+      <g class="p-dog" data-k="dog"><path d="M196 238 q0 -14 18 -14 q18 0 18 12 q0 6 -8 6 h-22 q-6 0 -6 -4z" fill="${C.peach}"/><circle cx="198" cy="230" r="8" fill="${C.peach}"/><path d="M193 226 l-3 -6 M200 224 l2 -6"/><path d="M196 231 q2 1.5 4 0" stroke-width="1.2"/>
+        <g class="zzz"><text x="206" y="212" font-size="12" font-weight="900" fill="#7c6cf0" stroke="none">z</text><text x="214" y="202" font-size="10" font-weight="900" fill="#7c6cf0" stroke="none">z</text></g></g>
+      <g class="p-run" data-k="run"><g style="--c:${T1}">${B(300, 222, "", { arms: "up", s: .9 })}</g><path d="M266 196 h-14 M268 206 h-18 M270 186 h-10" opacity=".5" stroke-width="2"/></g>
+      <g data-k="ball"><g class="p-kick" style="--c:${T2}">${B(436, 216, "", { arms: "up", s: .85 })}</g><g class="p-kick2" style="--c:${T2}">${B(530, 216, "", { arms: "wave", s: .85 })}</g>
+        <g class="p-ball"><circle cx="484" cy="206" r="9" fill="#fff"/><path d="M478 202 l6 4 l6 -4 M484 206 v7" stroke-width="1.2"/></g></g>
+      ${S.map((p, i) => `<g class="pk-hot" data-i="${i}" tabindex="0" role="button" aria-label="${p.ua}"><circle cx="${p.hx}" cy="${p.hy}" r="12" class="pk-ring"/><text x="${p.hx}" y="${p.hy + 4.5}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="12" fill="#fff" stroke="none">?</text></g>`).join("")}
+    </svg>`;
+    const show = (i) => {
+      const p = S[i];
+      out.innerHTML = `<span class="toy-lab">Look! · right now</span><b>${fmt(p.en)}</b><span class="muted">${p.ua}</span>`;
+      box.querySelectorAll(".pk-hot").forEach((g) => g.classList.toggle("seen", g.classList.contains("seen") || +g.dataset.i === i));
+      box.querySelector(`[data-k="${p.k}"]`)?.querySelectorAll("g[style]").forEach(jump);
+    };
+    box.addEventListener("click", (e) => {
+      const hot = e.target.closest(".pk-hot"); if (hot) return show(+hot.dataset.i);
+      const g = e.target.closest("[data-k]"); if (g) show(S.findIndex((p) => p.k === g.dataset.k));
+    });
+    box.addEventListener("keydown", (e) => { const hot = e.target.closest(".pk-hot"); if (hot && e.key === "Enter") show(+hot.dataset.i); });
+  });
+
   run(() => {
     Kit.uses("uses", [
       ["waveNow", "Саме зараз", "Дія відбувається в цю секунду, поки ми говоримо.",
@@ -119,15 +164,6 @@
     });
   });
 
-  run(() => Kit.flips("flips", [
-    ["Зазвичай", "I <span class=\"c-end\">drink</span> coffee every morning.", "Я п'ю каву щоранку.", "Зараз", "I'<span class=\"c-aux\">m</span> drink<span class=\"c-end\">ing</span> tea now.", "Зараз я п'ю чай."],
-    ["Зазвичай", "She <span class=\"c-end\">works</span> in an office.", "Вона працює в офісі.", "Зараз", "She'<span class=\"c-aux\">s</span> work<span class=\"c-end\">ing</span> from home this week.", "Цього тижня вона працює з дому."],
-    ["Зазвичай", "We <span class=\"c-end\">walk</span> to school.", "Ми ходимо до школи пішки.", "Зараз", "We'<span class=\"c-aux\">re</span> tak<span class=\"c-end\">ing</span> a bus today.", "Сьогодні ми їдемо автобусом."],
-    ["Зазвичай", "It <span class=\"c-end\">rains</span> a lot in autumn.", "Восени часто йде дощ.", "Зараз", "Look! It'<span class=\"c-aux\">s</span> rain<span class=\"c-end\">ing</span>.", "Дивись! Іде дощ."],
-    ["Зазвичай", "He <span class=\"c-end\">plays</span> football on Sundays.", "Він грає у футбол по неділях.", "Зараз", "He'<span class=\"c-aux\">s</span> play<span class=\"c-end\">ing</span> football right now.", "Він саме зараз грає у футбол."],
-    ["Зазвичай", "I <span class=\"c-end\">read</span> before bed.", "Я читаю перед сном.", "Зараз", "I'<span class=\"c-aux\">m</span> read<span class=\"c-end\">ing</span> a great book these days.", "Ці дні я читаю чудову книжку."],
-  ]));
-
   run(() => Kit.mistakes("mist", [
     ["I <s>playing</s> tennis now.", "I<b>'m playing</b> tennis now.", "без am / is / are не можна"],
     ["She <s>are</s> reading.", "She <b>is</b> reading.", "she → is"],
@@ -159,17 +195,6 @@
       { q: "The weather ___ colder.", opts: ["is getting", "gets", "get"], a: 0, why: "зміна, процес — is getting" },
       { q: "She ___ a new car.", opts: ["has", "is having"], a: 0, why: "have = мати — стан" },
       { q: "We ___ lunch right now.", opts: ["are having", "have"], a: 0, why: "have lunch — дія, right now" },
-    ] }) },
-    { name: "Зазвичай чи зараз?", desc: "Це буває зазвичай (дієслово без -ing) чи відбувається саме зараз (am / is / are + -ing)?", run: (b) => Games.zones(b, { zones: { usual: ["зазвичай · без -ing", "usually"], now: ["зараз · am / is / are + -ing", "now"] }, items: [
-      { s: "I ___ (drink) coffee every morning.", zone: "usual", why: "every morning — звичка: I drink" },
-      { s: "Look! It ___ (snow).", zone: "now", why: "Look! — зараз: it's snowing" },
-      { s: "She ___ (work) in a bank.", zone: "usual", why: "постійна робота: she works" },
-      { s: "Be quiet! The baby ___ (sleep).", zone: "now", why: "саме зараз: is sleeping" },
-      { s: "We ___ (go) to the gym on Mondays.", zone: "usual", why: "on Mondays — регулярно: we go" },
-      { s: "I ___ (read) a great book these days.", zone: "now", why: "these days — тимчасово: I'm reading" },
-      { s: "Water ___ (boil) at 100 degrees.", zone: "usual", why: "факт: boils" },
-      { s: "Listen! Someone ___ (sing).", zone: "now", why: "Listen! — зараз: is singing" },
-      { s: "He ___ (like) pizza.", zone: "usual", why: "like — стан: he likes" },
     ] }) },
     { name: "Склади речення", desc: "Торкайся слів по черзі.", run: (b) => Games.build(b, { color: AUX, hero: "is", items: [
       { words: ["She", "is", "reading", "a book", "."], ua: "Вона читає книжку.", why: "is + -ing" },

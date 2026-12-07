@@ -9,16 +9,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../shared/base.css?v=19">
-  <link rel="stylesheet" href="../../shared/games.css?v=19">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="../../shared/base.css?v=20">
+  <link rel="stylesheet" href="../../shared/games.css?v=20">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
   <nav class="topbar glass">
     <a class="home-link" href="../../">← Уроки</a>
     <span class="tb-title">Present Simple</span>
-    <span class="tb-links"><a href="#use">Коли</a><a href="#form">-s</a><a href="#freq">Як часто</a><a href="#build">Конструктор</a><a href="#why-sec">Чому так</a><a href="#mistakes">Помилки</a><a href="#game">Ігри</a></span>
+    <span class="tb-links"><a href="#use">Коли</a><a href="#day-sec">День</a><a href="#form">-s</a><a href="#freq">Як часто</a><a href="#build">Конструктор</a><a href="#why-sec">Чому так</a><a href="#mistakes">Помилки</a><a href="#game">Ігри</a></span>
     <label class="toggle" title="Сховати ключові слова в прикладах"><input type="checkbox" id="quizMode"><span class="track"><span class="thumb"></span></span><span class="toggle-label">Перевір себе</span></label>
   </nav>
 
@@ -34,6 +34,13 @@
       <h2>Коли вживаємо Present Simple</h2>
       <p>На шкалі видно головне: дія <b>повторюється</b> — і до «now», і після. Або це просто правда завжди.</p>
       <div class="uses" id="uses"></div>
+    </section>
+
+    <section id="day-sec" class="glass l-block">
+      <h2>День героя: так буває щодня</h2>
+      <p class="muted">Це не один день, а звичайний розпорядок — так повторюється щодня. Перемкни <b>I</b> / <b>She</b> і подивись, що змінюється.</p>
+      <div class="day-ctl seg" id="daySeg"><button type="button" data-p="I" aria-pressed="true">I</button><button type="button" data-p="She" aria-pressed="false">She</button></div>
+      <div class="day" id="day"></div>
     </section>
 
     <section id="form" class="glass l-block">
@@ -88,10 +95,10 @@
     </section>
   </main>
 
-  <script src="../../shared/heroes.js?v=19"></script>
-  <script src="../../shared/timeline.js?v=19"></script>
-  <script src="../../shared/games.js?v=19"></script>
-  <script src="../../shared/kit.js?v=19"></script>
-  <script src="lesson.js?v=19"></script>
+  <script src="../../shared/heroes.js?v=20"></script>
+  <script src="../../shared/timeline.js?v=20"></script>
+  <script src="../../shared/games.js?v=20"></script>
+  <script src="../../shared/kit.js?v=20"></script>
+  <script src="lesson.js?v=20"></script>
 </body>
 </html>

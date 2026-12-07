@@ -14,6 +14,40 @@
     el.addEventListener("click", () => { el.querySelectorAll(".tl-h").forEach(jump); const s = el.querySelector(".tl"); s.classList.remove("play"); void s.getBoundingClientRect(); s.classList.add("play"); });
   });
 
+
+  // ---------- ДЕНЬ ГЕРОЯ ----------
+  run(() => {
+    const fr = (bg, art) => `<svg class="ill" viewBox="0 0 200 130" ${SVGA} aria-hidden="true"><rect width="200" height="130" fill="${bg}" stroke="none"/>${art}</svg>`;
+    const H = (x, y, o = {}) => `<g class="dh" style="--c:var(--dc)">${B(x, y, "", { arms: "wave", s: .95, ...o })}</g>`;
+    const D = [
+      ["7:00", "get up", "gets up", "встаю / встає", fr("#fff6e8", `<rect x="20" y="86" width="120" height="16" rx="6" fill="${C.lav}"/><rect x="20" y="74" width="34" height="14" rx="6" fill="#fff"/><path d="M24 102 v14 M136 102 v14" stroke-width="3"/>${H(90, 92, { arms: "up" })}<circle cx="164" cy="44" r="16" fill="#fff"/><path d="M164 34 v10 l7 4"/><path d="M152 26 l-5 -5 M176 26 l5 -5" stroke-width="2"/>${txt(164, 80, "7:00", 13)}`)],
+      ["8:00", "drink coffee", "drinks coffee", "п'ю / п'є каву", fr("#fff3ec", `${H(80, 118, { arms: "hold" })}<path d="M106 82 h18 v16 q0 6 -6 6 h-6 q-6 0 -6 -6z" fill="#fff"/><path d="M124 86 q7 0 7 5 q0 5 -7 5"/><path d="M110 76 q-3 -6 0 -12 M118 76 q-3 -6 0 -12" opacity=".45"/>${txt(164, 30, "8:00", 13)}`)],
+      ["9:00", "go to work", "goes to work", "йду / йде на роботу", fr("#eef4ff", `<rect y="112" width="200" height="18" fill="#e3e6f0" stroke="none"/><rect x="132" y="40" width="54" height="72" fill="${C.lav}"/>${[54, 70, 86].map((y) => `<rect x="140" y="${y}" width="12" height="9" fill="#fff"/><rect x="164" y="${y}" width="12" height="9" fill="#fff"/>`).join("")}${H(70, 114, { arms: "hold", extra: `<rect x="28" y="-40" width="16" height="12" rx="2" fill="${C.woodD}"/>` })}${txt(40, 30, "9:00", 13)}`)],
+      ["19:00", "cook dinner", "cooks dinner", "готую / готує вечерю", fr("#fff1ef", `<rect x="112" y="86" width="76" height="44" fill="#fff"/><rect x="108" y="80" width="84" height="8" rx="3" fill="${C.grey}"/><path d="M130 80 v-14 h38 v14z" fill="${C.peach}"/><path d="M126 66 h46"/><path d="M140 58 q-4 -7 0 -14 M156 58 q-4 -7 0 -14" opacity=".45"/>${H(70, 126, { arms: "hold", hat: "chef" })}${txt(40, 30, "19:00", 13)}`)],
+      ["21:00", "watch TV", "watches TV", "дивлюсь / дивиться телевізор", fr("#f4efff", `<rect x="124" y="34" width="64" height="44" rx="6" fill="${C.lavD}"/><rect x="130" y="40" width="52" height="32" rx="3" fill="#bfe3ff"/><path d="M146 78 l-6 12 M166 78 l6 12"/><path d="M14 120 v-24 q0 -8 8 -8 h70 q8 0 8 8 v24z" fill="${C.pink}"/>${H(58, 106, { legs: false })}<rect x="8" y="104" width="98" height="16" rx="8" fill="${C.pinkD}" opacity=".7"/>${txt(40, 26, "21:00", 13)}`)],
+      ["23:00", "go to bed", "goes to bed", "лягаю / лягає спати", fr("#e9ecfb", `<path d="M160 24 a16 16 0 1 0 14 24 a12 12 0 1 1 -14 -24z" fill="${C.yellow}"/><rect x="20" y="88" width="140" height="16" rx="6" fill="${C.blue}"/><path d="M24 104 v12 M156 104 v12" stroke-width="3"/><rect x="26" y="76" width="34" height="14" rx="6" fill="#fff"/>${H(64, 90, { legs: false, arms: "none", closed: true })}<path d="M60 88 q40 -12 96 0 v6 h-96z" fill="${C.sky}"/>${txt(100, 40, "z z z", 14, "#7c6cf0")}${txt(40, 30, "23:00", 13)}`)],
+    ];
+    const box = document.getElementById("day");
+    let who = "I";
+    const render = (anim) => {
+      const she = who === "She";
+      box.style.setProperty("--dc", she ? T1 : T2);
+      box.innerHTML = D.map(([t, v1, v3, ua, art]) => {
+        let verb = v1;
+        if (she) { const [w, ...rest] = v3.split(" "), [b] = v1.split(" "); let i = 0; while (i < b.length && b[i] === w[i]) i++;
+          verb = `${w.slice(0, i)}<span class="ds">${w.slice(i)}</span>${rest.length ? " " + rest.join(" ") : ""}`; }
+        return `<figure class="dcard">${art}<figcaption><span class="dt">${t} · every day</span><b>${who} <span class="dv">${verb}</span>.</b><span class="dua">${ua.split(" / ")[she ? 1 : 0] || ua}</span></figcaption></figure>`;
+      }).join("");
+      if (anim) box.querySelectorAll(".dh").forEach(jump);
+    };
+    document.getElementById("daySeg").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      who = b.dataset.p; document.querySelectorAll("#daySeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); render(true);
+    });
+    box.addEventListener("click", (e) => jump(e.target.closest(".dcard")?.querySelector(".dh")));
+    render(false);
+  });
+
   run(() => Kit.uses("uses", [
     ["repeat", "Звички й регулярні дії", "Те, що робиш часто, щодня, щотижня. Головне — повторюється.",
       [["I {drink} coffee every morning.", "Я п'ю каву щоранку."], ["We {play} tennis on Saturdays.", "Ми граємо в теніс по суботах."]], "every morning"],

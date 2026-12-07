@@ -226,3 +226,16 @@ body.quiz .prep:not(.shown)::after{content:"?";position:absolute;inset:0;color:#
 .fq-out b{font-size:1.45rem}
 .fq-out .adv{color:color-mix(in srgb,var(--t1) 82%,#2b1638)}
 @media (max-width:640px){.fq-out b{font-size:1.15rem}}
+
+/* день героя */
+.day-ctl{justify-self:start}
+.day{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.dcard{margin:0;background:#fff;border-radius:16px;padding:8px;box-shadow:0 4px 14px rgba(80,60,120,.08);cursor:pointer}
+.dcard svg{display:block;width:100%;height:auto;border-radius:10px}
+.dcard figcaption{display:grid;gap:2px;padding:8px 4px 2px}
+.dcard .dt{font-size:.75rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.dcard b{font-size:1.15rem}
+.dcard .dv{color:color-mix(in srgb,var(--dc) 85%,#2b1638)}
+.dcard .ds{background:color-mix(in srgb,var(--t1) 20%,#fff);border-radius:5px;padding:0 2px;animation:dsIn .5s ease}
+.dcard .dua{font-size:.85rem;color:var(--muted);font-weight:700}
+@keyframes dsIn{from{transform:translateY(-8px);opacity:0}}

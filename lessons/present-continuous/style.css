@@ -226,3 +226,27 @@ body.quiz .prep:not(.shown)::after{content:"?";position:absolute;inset:0;color:#
 .stv-out .bad{color:#b0475a;font-weight:700}
 .stv-out .bad s{text-decoration-thickness:2px}
 .exc{background:color-mix(in srgb,var(--t2) 14%,#fff);border-radius:14px;padding:10px 14px;font-weight:700;border:1.5px solid color-mix(in srgb,var(--t2) 40%,transparent)}
+
+/* подивись у вікно */
+.park{border-radius:18px;overflow:hidden;border:1px solid var(--stroke)}
+.park-svg{display:block;width:100%;height:auto}
+.park-svg [data-k]{cursor:pointer}
+.park-out{background:#fff;border-radius:16px;padding:12px 16px;min-height:86px;display:grid;gap:2px;border:1px solid var(--stroke)}
+.park-out b{font-size:1.5rem}
+.pk-hot{cursor:pointer;outline:none}
+.pk-ring{fill:var(--t1);stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:pk 1.8s ease-in-out infinite}
+.pk-hot.seen .pk-ring{fill:#3fae6e;animation:none}
+@keyframes pk{50%{transform:scale(1.15)}}
+.p-sun .rays{transform-box:view-box;transform-origin:560px 46px;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.p-bird .notes{animation:notes 1.6s ease-in-out infinite}
+@keyframes notes{0%{transform:translate(0,4px);opacity:0}40%{opacity:1}100%{transform:translate(6px,-10px);opacity:0}}
+.p-dog .zzz{animation:notes 2.2s ease-in-out infinite}
+.p-run > g{animation:runx 1.4s ease-in-out infinite alternate}
+@keyframes runx{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
+.p-run .bd,.p-kick .bd,.p-kick2 .bd{animation:bob .35s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-4px)}}
+.p-ball{animation:ball 1.2s ease-in-out infinite alternate}
+@keyframes ball{0%{transform:translate(-26px,0)}50%{transform:translate(0,-26px)}100%{transform:translate(28px,0)}}
+@media (max-width:640px){.park-out b{font-size:1.15rem}}
+@media (prefers-reduced-motion:reduce){.pk-ring,.p-sun .rays,.p-bird .notes,.p-dog .zzz,.p-run > g,.p-run .bd,.p-kick .bd,.p-kick2 .bd,.p-ball{animation:none}}

@@ -23,37 +23,8 @@
       ${marks.map(([t, x]) => `<circle cx="${x}" cy="101" r="6" fill="${T1}" stroke="#fff" stroke-width="2"/>${txt(x, 138, t, 14, "#4a3d63")}`).join("")}
       <path d="M620 70 V132" stroke-width="3"/>${txt(620, 158, "NOW · зараз", 15, "#4a3d63")}
       ${txt(290, 30, "PAST · минуле — тут Past Simple", 17, T1)}
-      <g class="tl-h" style="--c:${T1}">${B(420, 92, "was", { arms: "down", s: .95, ...WAS })}</g>
-      <g class="tl-h" style="--c:${GREY}">${B(680, 92, "am", { arms: "down", s: .95, ...NOW })}</g></svg>`;
+      <g class="tl-h" style="--c:${T1}">${B(420, 92, "was", { arms: "down", s: .95, ...WAS })}</g></svg>`;
     document.getElementById("timeline").addEventListener("click", () => document.querySelectorAll(".tl-h").forEach(jump));
-  });
-
-  // ---------- ПОДОРОЖ У ЧАСІ (іграшка) ----------
-  run(() => {
-    const P = [
-      { x: 180, w: "was", o: WAS, lab: "yesterday · вчора", s1: `I <span class="c-aux">was</span> tired.`, s2: `She play<span class="c-end">ed</span> tennis.`, ua: "Я була втомлена. Вона грала в теніс." },
-      { x: 400, w: "am", o: NOW, lab: "now · зараз", s1: `I <span class="c-aux">am</span> tired.`, s2: `She play<span class="c-end">s</span> tennis.`, ua: "Я втомлена. Вона грає в теніс (зазвичай)." },
-      { x: 620, w: "will", o: WILL, lab: "tomorrow · завтра", s1: `I <span class="c-aux">will</span> be tired.`, s2: `She <span class="c-aux">will</span> play tennis.`, ua: "Я буду втомлена. Вона гратиме в теніс." },
-    ];
-    const box = document.getElementById("toy");
-    box.innerHTML = `<svg class="ill" viewBox="0 28 800 124" ${SVGA} aria-hidden="true">
-        <rect x="30" y="112" width="370" height="8" rx="4" fill="color-mix(in srgb, ${T1} 30%, #fff)" stroke="none"/>
-        <rect x="400" y="112" width="370" height="8" rx="4" fill="color-mix(in srgb, #f5a524 30%, #fff)" stroke="none"/>
-        <path d="M400 96 V136" stroke-width="3"/>${txt(400, 148, "now", 13)}
-        ${txt(120, 146, "past", 13, T1)}${txt(690, 146, "future", 13, "#c98a00")}
-        <g id="toyHero" class="toy-h">${P.map((p, i) => `<g data-i="${i}" style="--c:${i === 1 ? GREY : i === 0 ? T1 : "#f5a524"}">${B(0, 0, p.w, { arms: "wave", ...p.o })}</g>`).join("")}</g></svg>
-      <div class="toy-ctl"><span>вчора</span><input id="toyR" type="range" min="0" max="2" step="1" value="0" aria-label="Коли: вчора, зараз чи завтра"><span>завтра</span></div>
-      <div class="toy-out" id="toyOut" aria-live="polite"></div>`;
-    const r = document.getElementById("toyR"), hero = document.getElementById("toyHero"), out = document.getElementById("toyOut");
-    const set = (i) => {
-      const p = P[i];
-      hero.style.transform = `translate(${p.x}px, 108px)`;
-      hero.querySelectorAll("g[data-i]").forEach((g) => { g.style.display = +g.dataset.i === i ? "" : "none"; });
-      jump(hero.querySelector(`g[data-i="${i}"]`));
-      out.innerHTML = `<span class="toy-lab">${p.lab}</span><b>${p.s1}</b><b>${p.s2}</b><span class="muted">${p.ua}</span>`;
-    };
-    r.addEventListener("input", () => set(+r.value));
-    set(0);
   });
 
   // ---------- КОЛИ ВЖИВАЄМО ----------
@@ -76,19 +47,7 @@
       <ul class="exs">${ex.map(([en, ua]) => `<li><span class="en">${sent(en)}</span><span class="tr">${esc(ua)}</span></li>`).join("")}</ul></article>`).join("");
     box.addEventListener("click", (e) => { const u = e.target.closest(".use"); if (!u) return; u.classList.remove("play"); void u.offsetWidth; u.classList.add("play"); });
 
-    const F = [
-      ["I <span class=\"k2\">live</span> in Kyiv.", "Я живу в Києві.", "I <span class=\"k\">lived</span> in Lviv.", "Я жила у Львові (тепер — ні)."],
-      ["I <span class=\"k2\">am</span> happy.", "Я щаслива.", "I <span class=\"k\">was</span> tired yesterday.", "Учора я була втомлена."],
-      ["They <span class=\"k2\">are</span> at work.", "Вони на роботі.", "They <span class=\"k\">were</span> at home last night.", "Вони були вдома вчора ввечері."],
-      ["I <span class=\"k2\">like</span> coffee.", "Я люблю каву.", "I <span class=\"k\">liked</span> milk as a child.", "У дитинстві я любила молоко."],
-      ["She <span class=\"k2\">plays</span> tennis.", "Вона грає в теніс.", "She <span class=\"k\">played</span> tennis last Sunday.", "Вона грала в теніс минулої неділі."],
-      ["We <span class=\"k2\">don't watch</span> TV.", "Ми не дивимось телевізор.", "We <span class=\"k\">didn't watch</span> TV last night.", "Ми не дивились телевізор учора."],
-    ];
-    const fb = document.getElementById("flips");
-    fb.innerHTML = F.map(([a, au, b, bu]) => `<button type="button" class="flip" aria-label="Перевернути картку"><span class="in">
-      <span class="side now"><span class="lab">Зараз · Present</span><b>${a}</b><span class="tr">${au}</span></span>
-      <span class="side then"><span class="lab">Тоді · Past Simple</span><b>${b}</b><span class="tr">${bu}</span></span></span></button>`).join("");
-    fb.addEventListener("click", (e) => e.target.closest(".flip")?.classList.toggle("on"));
+
   });
 
   // ---------- WAS / WERE ----------
@@ -393,33 +352,11 @@
         { words: ["I", "didn't", "was", "at home."], bad: 1, good: "wasn't", hint: "", why: "з was не потрібне didn't: I wasn't at home" },
         { words: ["We", "visit", "Grandma", "last summer."], bad: 1, good: "visited", why: "last summer — минуле: visit + ed" },
       ] }) },
-      { name: "Машина часу", desc: "Відправ речення у вчора: обери правильну форму.", run: (b) => Games.choice(b, { color: T1, hero: "was", items: [
-        { pre: "Зараз: I am happy.", q: "Yesterday I ___ happy.", opts: ["was", "were", "am"], a: 0, why: "am → was" },
-        { pre: "Зараз: They are at home.", q: "Last night they ___ at home.", opts: ["was", "were", "are"], a: 1, why: "are → were" },
-        { pre: "Зараз: She plays tennis.", q: "Last Sunday she ___ tennis.", opts: ["plays", "played", "playd"], a: 1, why: "play + ed" },
-        { pre: "Зараз: We don't watch TV.", q: "Last night we ___ TV.", opts: ["didn't watch", "don't watched", "didn't watched"], a: 0, why: "don't → didn't, дієслово без -ed" },
-        { pre: "Зараз: Do you like coffee?", q: "___ you like coffee as a child?", opts: ["Did", "Do", "Were"], a: 0, why: "Do → Did" },
-        { pre: "Зараз: He isn't tired.", q: "He ___ tired yesterday.", opts: ["wasn't", "weren't", "didn't"], a: 0, why: "isn't → wasn't" },
-        { pre: "Зараз: I study English.", q: "Last year I ___ English.", opts: ["studyed", "studied", "studies"], a: 1, why: "y → ied" },
-        { pre: "Зараз: We live in Kyiv.", q: "In 2020 we ___ in Lviv.", opts: ["lived", "liveed", "live"], a: 0, why: "live + d" },
-      ] }) },
       { name: "Пари", desc: "Знайди пари: дієслово і його форма в минулому.", run: (b) => Games.match(b, { pairs: [["play", "played"], ["study", "studied"], ["live", "lived"], ["cry", "cried"], ["watch", "watched"], ["arrive", "arrived"], ["stay", "stayed"], ["am / is", "was"], ["are", "were"], ["try", "tried"]] }) },
       { name: "Збери історію", desc: "Розстав події в тому порядку, як вони сталися.", run: (b) => Games.order(b, { stories: [
         { title: "Звичайний день героя", steps: COMIC.map(([k, t]) => ({ t, pic: pic(k) })) },
         { title: "Мій вечір", steps: [{ t: "I <b>finished</b> work at six." }, { t: "I <b>walked</b> to the shop." }, { t: "I <b>cooked</b> dinner." }, { t: "I <b>washed</b> the dishes." }] },
         { title: "Поїздка до Львова", steps: [{ t: "We <b>booked</b> a hotel." }, { t: "We <b>packed</b> our bags." }, { t: "We <b>arrived</b> in Lviv." }, { t: "We <b>visited</b> the old town." }] },
-      ] }) },
-      { name: "Постав на шкалу", desc: "Коли це відбувається: у минулому, зараз чи в майбутньому?", run: (b) => Games.zones(b, { items: [
-        { s: "I was tired yesterday.", zone: "past", why: "was + yesterday" },
-        { s: "She is at work now.", zone: "now", why: "is + now" },
-        { s: "We will visit Grandma tomorrow.", zone: "future", why: "will + tomorrow" },
-        { s: "They watched a film last night.", zone: "past", why: "-ed + last night" },
-        { s: "I am happy today.", zone: "now", why: "am — зараз" },
-        { s: "Did you call Helen?", zone: "past", why: "Did — питання про минуле" },
-        { s: "He will be late.", zone: "future", why: "will — майбутнє" },
-        { s: "We weren't at home on Monday.", zone: "past", why: "weren't — минуле" },
-        { s: "I'm reading a book right now.", zone: "now", why: "right now — саме зараз" },
-        { s: "It will rain next week.", zone: "future", why: "will + next week" },
       ] }) },
       { name: "Що сталося вчора?", desc: "Кімната після свята. Розгадай, що тут відбувалося.", run: yesterdayScene },
     ]);

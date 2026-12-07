@@ -27,6 +27,57 @@
     document.getElementById("timeline").addEventListener("click", () => document.querySelectorAll(".tl-h").forEach(jump));
   });
 
+  // ---------- КОЛИ ВЖИВАЄМО ----------
+  run(() => {
+    // міні-шкала: kind = point | seq | habit | state | ask
+    const mini = (kind) => {
+      const now = 300, y = 46;
+      let marks = "";
+      const dot = (x, d = 0) => `<circle class="dot" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="7" fill="${T1}" stroke="#fff" stroke-width="2"/>`;
+      if (kind === "point") marks = dot(170) + txt(170, 76, "last night", 12, "#4a3d63");
+      if (kind === "seq") marks = [90, 150, 210].map((x, i) => dot(x, i * .15) + txt(x, 76, String(i + 1), 13, "#4a3d63")).join("") +
+        `<path d="M100 30 h38 M160 30 h38" stroke="${T1}" stroke-width="2"/><path d="M132 26 l6 4 l-6 4 M192 26 l6 4 l-6 4" stroke="${T1}" stroke-width="2"/>`;
+      if (kind === "habit") marks = `<rect x="50" y="${y - 14}" width="190" height="28" rx="14" fill="color-mix(in srgb, ${T1} 12%, #fff)" stroke="none"/>` +
+        [70, 105, 140, 175, 210].map((x, i) => dot(x, i * .1)).join("") + txt(145, 80, "when I was a child", 12, "#4a3d63");
+      if (kind === "state") marks = `<rect x="60" y="${y - 6}" width="190" height="12" rx="6" fill="${T1}" stroke="none"/>` + txt(155, 76, "5 років тому … 2 роки тому", 12, "#4a3d63") +
+        `<path d="M250 ${y - 12} v24" stroke="${T1}" stroke-width="3"/>`;
+      if (kind === "ask") marks = `<circle cx="170" cy="${y}" r="12" fill="#fff" stroke="${T2}" stroke-width="2.4" stroke-dasharray="4 3"/>` + txt(170, y + 5, "?", 15, T2) + txt(170, 80, "коли? що? де?", 12, "#4a3d63");
+      return `<svg class="ill" viewBox="0 0 360 92" ${SVGA} aria-hidden="true">
+        <path d="M20 ${y} H${now}" stroke="#d9cfe6" stroke-width="4"/><path d="M${now} ${y} H345" stroke="#d9cfe6" stroke-width="3" stroke-dasharray="2 7"/>
+        <path d="M${now} 22 V70" stroke-width="2.4"/>${txt(now, 86, "now", 12, "#4a3d63")}${marks}</svg>`;
+    };
+    const U = [
+      ["point", "Закінчена дія", "Сталося один раз у минулому і вже закінчилось. Часто знаємо, коли саме.",
+        [["I [watched] a film last night.", "Я дивилась фільм учора ввечері."], ["She [called] me yesterday.", "Вона дзвонила мені вчора."]]],
+      ["seq", "Дії одна за одною", "Розповідаємо, що було спочатку, потім і в кінці — як історію.",
+        [["I [finished] work, [walked] home and [cooked] dinner.", "Я закінчила роботу, пішла додому пішки й приготувала вечерю."]]],
+      ["habit", "Звичка в минулому", "Тоді так було часто або регулярно, а зараз — уже ні.",
+        [["When I was a child, I [played] football every day.", "У дитинстві я щодня грала у футбол."], ["We [visited] Grandma every summer.", "Ми щоліта їздили до бабусі."]]],
+      ["state", "Стан, який закінчився", "Щось тривало якийсь час, але вже в минулому: жила, працювала, була.",
+        [["I [lived] in Lviv for five years.", "Я жила у Львові п'ять років (тепер — ні)."], ["The weather [was] terrible last week.", "Минулого тижня була жахлива погода."]]],
+      ["ask", "Питання про минуле", "Питаємо, що сталося, де, коли або як — про вже завершене.",
+        [["What {did} you do at the weekend?", "Що ти робила на вихідних?"], ["Where {were} you yesterday?", "Де ти була вчора?"]]],
+    ];
+    const box = document.getElementById("uses");
+    box.innerHTML = U.map(([k, h, d, ex], i) => `<article class="use" data-k="${k}"><span class="n">Правило ${i + 1}</span><h3>${h}</h3>${mini(k)}<p>${d}</p>
+      <ul class="exs">${ex.map(([en, ua]) => `<li><span class="en">${sent(en)}</span><span class="tr">${esc(ua)}</span></li>`).join("")}</ul></article>`).join("");
+    box.addEventListener("click", (e) => { const u = e.target.closest(".use"); if (!u) return; u.classList.remove("play"); void u.offsetWidth; u.classList.add("play"); });
+
+    const F = [
+      ["I <span class=\"k2\">live</span> in Kyiv.", "Я живу в Києві.", "I <span class=\"k\">lived</span> in Lviv.", "Я жила у Львові (тепер — ні)."],
+      ["I <span class=\"k2\">am</span> happy.", "Я щаслива.", "I <span class=\"k\">was</span> tired yesterday.", "Учора я була втомлена."],
+      ["They <span class=\"k2\">are</span> at work.", "Вони на роботі.", "They <span class=\"k\">were</span> at home last night.", "Вони були вдома вчора ввечері."],
+      ["I <span class=\"k2\">like</span> coffee.", "Я люблю каву.", "I <span class=\"k\">liked</span> milk as a child.", "У дитинстві я любила молоко."],
+      ["She <span class=\"k2\">plays</span> tennis.", "Вона грає в теніс.", "She <span class=\"k\">played</span> tennis last Sunday.", "Вона грала в теніс минулої неділі."],
+      ["We <span class=\"k2\">don't watch</span> TV.", "Ми не дивимось телевізор.", "We <span class=\"k\">didn't watch</span> TV last night.", "Ми не дивились телевізор учора."],
+    ];
+    const fb = document.getElementById("flips");
+    fb.innerHTML = F.map(([a, au, b, bu]) => `<button type="button" class="flip" aria-label="Перевернути картку"><span class="in">
+      <span class="side now"><span class="lab">Зараз · Present</span><b>${a}</b><span class="tr">${au}</span></span>
+      <span class="side then"><span class="lab">Тоді · Past Simple</span><b>${b}</b><span class="tr">${bu}</span></span></span></button>`).join("");
+    fb.addEventListener("click", (e) => e.target.closest(".flip")?.classList.toggle("on"));
+  });
+
   // ---------- WAS / WERE ----------
   run(() => {
     const pairs = [["am / is", "was", T1, "я / він, вона, воно — був, була, було"], ["are", "were", T2, "ти, ви, ми, вони — були"]];

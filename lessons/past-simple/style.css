@@ -30,6 +30,31 @@
 .timeline{padding:10px;overflow-x:auto}
 .timeline svg{display:block;width:100%;min-width:560px;height:auto;cursor:pointer}
 
+/* коли вживаємо */
+.uses{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
+.use{background:rgba(255,255,255,.78);border-radius:18px;padding:14px;display:grid;gap:8px;cursor:pointer}
+.use .n{font-size:.75rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--t1) 82%,#2b1638)}
+.use h3{font-size:1.15rem;font-weight:900}
+.use p{color:var(--muted);line-height:1.45}
+.use svg{width:100%;height:auto;display:block;border-radius:12px;background:#fffaf5}
+.use .dot{transform-box:fill-box;transform-origin:center}
+.use.play .dot{animation:dot .5s ease both}
+@keyframes dot{40%{transform:scale(1.6)}}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.flip{position:relative;cursor:pointer;border-radius:18px;min-height:120px;perspective:900px;background:none;border:0;padding:0;font:inherit;text-align:left;color:inherit}
+.flip .in{position:relative;display:grid;min-height:120px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .side{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:14px;display:grid;gap:4px;align-content:center}
+.flip .now{background:#fff;border:1.5px solid var(--line)}
+.flip .then{background:color-mix(in srgb,var(--t1) 12%,#fff);border:1.5px solid color-mix(in srgb,var(--t1) 40%,transparent);transform:rotateY(180deg)}
+.flip .lab{font-size:.75rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.flip .then .lab{color:color-mix(in srgb,var(--t1) 82%,#2b1638)}
+.flip b{font-size:1.25rem}
+.flip .k{color:color-mix(in srgb,var(--t1) 82%,#2b1638)}
+.flip .k2{color:color-mix(in srgb,var(--t2) 85%,#2b1638)}
+.flip span.tr{color:var(--muted);font-weight:700}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}.use.play .dot{animation:none}}
+
 /* пари am→was */
 .pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .pair{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.75);border-radius:18px;padding:10px 14px;cursor:pointer}

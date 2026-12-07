@@ -5,7 +5,7 @@
 //   Games.fix(box,    { items:[{ words:["I","didn't","played","tennis."], bad:2, good:"play", why }], n })
 //   Games.match(box,  { pairs:[["play","played"], ...], n })
 //   Games.order(box,  { stories:[{ title, steps:[{ t, pic }] }] })
-//   Games.zones(box,  { items:[{ s, zone:"past"|"now"|"future", why }], n })
+//   Games.zones(box,  { items:[{ s, zone:"past"|"now"|"future", why }], n, zones?:{ key:[ua, en] } })
 // Спільні опції: color (колір героя), hero (слово на герої), onResult(item, ok)
 (() => {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -190,13 +190,13 @@
     zones(box, cfg) {
       const items = shuffle(cfg.items).slice(0, cfg.n || 8);
       let i = 0, ok = 0; const missed = [];
-      const Z = { past: ["минуле", "past"], now: ["зараз", "now"], future: ["майбутнє", "future"] };
+      const Z = cfg.zones || { past: ["минуле", "past"], now: ["зараз", "now"], future: ["майбутнє", "future"] };
       const ask = () => {
         if (i >= items.length) return endScreen(box, cfg, ok, items.length, missed, () => Games.zones(box, cfg), (m) => `<span class="yes">${esc(m.s)} → ${Z[m.zone][0]}</span><span class="why">${esc(m.why || "")}</span>`);
         const it = items[i], f = frame(box, cfg, cfg.title);
         f.prog.textContent = `${i + 1} / ${items.length} · правильно ${ok}`;
         f.body.innerHTML = `<div class="zn-card">${esc(it.s)}</div>
-          <div class="zn-line">${Object.entries(Z).map(([k, [ua, en]]) => `<button type="button" class="zn ${k}" data-z="${k}"><b>${en}</b><span>${ua}</span></button>`).join("")}</div>`;
+          <div class="zn-line" style="grid-template-columns:repeat(${Object.keys(Z).length},1fr)">${Object.entries(Z).map(([k, [ua, en]]) => `<button type="button" class="zn ${k}" data-z="${k}"><b>${en}</b><span>${ua}</span></button>`).join("")}</div>`;
         let miss = false, lock = false;
         f.body.querySelector(".zn-line").addEventListener("click", (e) => {
           const b = e.target.closest(".zn"); if (!b || lock) return;

@@ -123,6 +123,8 @@ const ACC = {
   clock: `<circle cx="-27" cy="-9" r="8" fill="#fff"/><path d="M-27 -14 v5 l4 2" stroke-width="1.6"/><path d="M-31 -18 l-3 -3 M-23 -18 l3 -3" stroke-width="1.4"/>`,
   // will — дивиться в майбутнє через бінокль
   binoculars: `<rect x="-14" y="-40" width="11" height="12" rx="4" fill="${L}"/><rect x="3" y="-40" width="11" height="12" rx="4" fill="${L}"/><path d="M-3 -34 h6" stroke-width="3"/><circle cx="-8.5" cy="-34" r="2.6" fill="#bfe3ff" stroke="none"/><circle cx="8.5" cy="-34" r="2.6" fill="#bfe3ff" stroke="none"/>`,
+  // мішечок з довільним закінченням: ACC.bag("-s")
+  bag: (t) => `<path d="M30 -38 q-8 2 -8 12 q0 10 12 10 q12 0 12 -10 q0 -10 -8 -12z" fill="#ffd9b8"/><path d="M30 -38 l2 -4 l4 0 l2 4" stroke-width="1.6"/><text x="34" y="-22" font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="8.5" fill="#c2410c" stroke="none" text-anchor="middle">${t}</text>`,
   // didn't / did — забрав «-ed» собі в мішечок
   sack: `<path d="M30 -38 q-8 2 -8 12 q0 10 12 10 q12 0 12 -10 q0 -10 -8 -12z" fill="#ffd9b8"/><path d="M30 -38 l2 -4 l4 0 l2 4" stroke-width="1.6"/><text x="34" y="-22" font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="8.5" fill="#c2410c" stroke="none" text-anchor="middle">-ed</text>`,
   // am / is — «зараз»: маленька позначка now

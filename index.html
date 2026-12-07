@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="shared/base.css?v=9">
+  <link rel="stylesheet" href="shared/base.css?v=10">
   <style>
     /* шапка */
     .sitebar{position:sticky;top:12px;z-index:10;margin:12px 16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 14px;background:rgba(255,255,255,.62)}
@@ -124,9 +124,9 @@
     <div id="stage"></div>
   </main>
 
-  <script src="shared/heroes.js?v=9"></script>
-  <script src="shared/timeline.js?v=9"></script>
-  <script src="lessons.js?v=9"></script>
+  <script src="shared/heroes.js?v=10"></script>
+  <script src="shared/timeline.js?v=10"></script>
+  <script src="lessons.js?v=10"></script>
   <script>
     const hs = document.getElementById("heroes");
     hs.setAttribute("stroke", L); hs.setAttribute("stroke-width", "1.6"); hs.setAttribute("stroke-linejoin", "round"); hs.setAttribute("stroke-linecap", "round"); hs.setAttribute("fill", "none");
@@ -145,6 +145,8 @@
     const COVERS = {
       inonat: () => `<svg class="ill" viewBox="-130 -86 260 96" ${SVGA}>${[["in", -80], ["on", 0], ["at", 80]].map(([a, x]) => `<g style="--c:var(--${a})">${B(x, 0, a, { arms: "wave", s: 1.2 })}</g>`).join("")}</svg>`,
       box: () => `<svg class="ill" viewBox="0 0 260 96" ${SVGA}><rect y="80" width="260" height="16" fill="#ffedd5" stroke="none"/><rect x="95" y="20" width="70" height="44" rx="3" fill="rgba(200,225,255,.4)"/><rect x="90" y="14" width="80" height="7" rx="3" fill="${C.wood}"/><path d="M100 64 V82 M160 64 V82" stroke="${C.woodD}" stroke-width="4"/><g style="--c:#12b3a6">${B(130, 82, "", { arms: "wave", s: .62 })}</g><g style="--c:#9B6FD6">${B(205, 82, "", { arms: "wave", s: .62 })}</g></svg>`,
+      ps: () => TL("repeat", { color: "#20a873", w: 260, h: 96, label: "every day" }),
+      pc: () => TL("waveNow", { color: "#3b82f6", w: 260, h: 96, label: "right now", extra: `<g style="--c:#3b82f6">${B(161, 36, "-ing", { s: .5 })}</g>` }),
       timeline: () => TL("point", { color: "#f2762e", w: 260, h: 96, label: "yesterday", extra: `<g style="--c:#f2762e">${B(90, 34, "was", { s: .55, extra: ACC.clock, closed: true })}</g>` }),
     };
     const crumb = (l) => esc(l.section + (l.topic ? " › " + l.topic : ""));

@@ -23,4 +23,18 @@ window.REVIEW_BANK = [
   { lesson: "past-simple", q: "They ___ at the station early.", opts: ["arrived", "arriveed"], a: 0, why: "-e → d" },
   { lesson: "past-simple", q: "I ___ at home. (не була)", opts: ["wasn't", "didn't was"], a: 0, why: "з was не потрібне didn't" },
   { lesson: "past-simple", q: "We ___ the guitar yesterday.", opts: ["played", "plaied"], a: 0, why: "голосна + y → + ed" },
+  // present simple
+  { lesson: "present-simple", q: "She ___ in a bank.", opts: ["works", "work"], a: 0, why: "she + s" },
+  { lesson: "present-simple", q: "He ___ TV every evening.", opts: ["watches", "watchs"], a: 0, why: "-ch → es" },
+  { lesson: "present-simple", q: "Tom ___ like coffee.", opts: ["doesn't", "don't"], a: 0, why: "he → doesn't" },
+  { lesson: "present-simple", q: "Does she ___ chocolate?", opts: ["like", "likes"], a: 0, why: "після does — без -s" },
+  { lesson: "present-simple", q: "___ you play tennis?", opts: ["Do", "Does"], a: 0, why: "you → Do" },
+  { lesson: "present-simple", q: "I ___ late. (завжди)", opts: ["am always", "always am"], a: 0, why: "always — після am" },
+  // present continuous
+  { lesson: "present-continuous", q: "Look! It ___.", opts: ["is raining", "rains"], a: 0, why: "Look! — зараз" },
+  { lesson: "present-continuous", q: "They ___ football now.", opts: ["are playing", "playing"], a: 0, why: "are + -ing" },
+  { lesson: "present-continuous", q: "He is ___.", opts: ["swimming", "swiming"], a: 0, why: "подвоюємо m" },
+  { lesson: "present-continuous", q: "___ you listening?", opts: ["Are", "Do"], a: 0, why: "питання з are" },
+  { lesson: "present-continuous", q: "I ___ the answer.", opts: ["know", "am knowing"], a: 0, why: "know — стан" },
+  { lesson: "present-continuous", q: "She ___ in an office. (зазвичай)", opts: ["works", "is working"], a: 0, why: "постійно — Present Simple" },
 ];

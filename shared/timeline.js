@@ -2,8 +2,8 @@
 // TENSES — усі часи з їхнім «знаком» на шкалі. slug — урок, якщо він уже є.
 // TL(kind, opts) — повертає SVG шкали з потрібним знаком.
 window.TENSES = [
-  { key: "present-simple",     name: "Present Simple",     ua: "завжди, зазвичай",                  kind: "repeat",    color: "#22b07d" },
-  { key: "present-continuous", name: "Present Continuous", ua: "саме зараз, у процесі",             kind: "waveNow",   color: "#3b9be0" },
+  { key: "present-simple",     name: "Present Simple",     ua: "завжди, зазвичай",                  kind: "repeat",    color: "#20a873", slug: "present-simple" },
+  { key: "present-continuous", name: "Present Continuous", ua: "саме зараз, у процесі",             kind: "waveNow",   color: "#3b82f6", slug: "present-continuous" },
   { key: "past-simple",        name: "Past Simple",        ua: "сталося й закінчилось",             kind: "point",     color: "#f2762e", slug: "past-simple" },
   { key: "past-continuous",    name: "Past Continuous",    ua: "тривало в минулому, коли…",         kind: "interrupt", color: "#e0559b" },
   { key: "present-perfect",    name: "Present Perfect",    ua: "було раніше, а результат зараз",    kind: "arrowNow",  color: "#8b5cf6" },
@@ -23,6 +23,11 @@ function TL(kind, o = {}) {
   if (kind === "waveNow") m = wave(now - 40, now + 34) + (lb ? t(now, y - 18, o.label || "right now", 12, c) : "");
   if (kind === "interrupt") { const a = now - (now - L0) * .75, b = now - (now - L0) * .2; m = wave(a, b) + dot((a + b) / 2 + 10, 0, 8) + (lb ? t((a + b) / 2, y + 30, o.label || "was cooking — phone rang") : ""); }
   if (kind === "arrowNow") { const a = now - (now - L0) * .7; m = `<path d="M${a} ${y} H${now - 8}" stroke="${c}" stroke-width="4"/><path d="M${now - 16} ${y - 7} L${now - 6} ${y} L${now - 16} ${y + 7}" stroke="${c}" stroke-width="4" fill="none"/>` + dot(a, 0, 6) + (lb ? t((a + now) / 2, y + 30, o.label || "ever, already, just") : ""); }
+  if (kind === "temp") { const a = now - (now - L0) * .35, b = now + (R - now) * .4; m = `<rect x="${a}" y="${y - 14}" width="${b - a}" height="28" rx="14" fill="${c}" opacity=".13" stroke="none"/>` + wave(a + 8, b - 8) + (lb ? t((a + b) / 2, y + 34, o.label || "this month") : ""); }
+  if (kind === "change") { const a = now - (now - L0) * .6; m = `<path d="M${a} ${y + 14} Q${(a + now) / 2} ${y + 10} ${now + 20} ${y - 18}" stroke="${c}" stroke-width="3.4" fill="none"/><path d="M${now + 10} ${y - 20} l12 0 l-4 10" stroke="${c}" stroke-width="3" fill="none"/>` + (lb ? t((a + now) / 2, y + 34, o.label || "getting colder") : ""); }
+  if (kind === "plan") { const x = now + (R - now) * .55; m = dot(x) + `<path d="M${now + 4} ${y - 16} Q${(now + x) / 2} ${y - 34} ${x - 4} ${y - 12}" stroke="${c}" stroke-width="2" stroke-dasharray="4 4" fill="none"/>` + (lb ? t(x, y + 30, o.label || "next month") : ""); }
+  if (kind === "always") m = `<path d="M${L0} ${y} H${R}" stroke="${c}" stroke-width="5" opacity=".55"/>` + (lb ? t((L0 + R) / 2, y + 30, o.label || "always true") : "");
+  if (kind === "timetable") m = [.2, .4, .6, .8].map((f, i) => { const x = L0 + (R - L0) * f; return `<rect class="dot" style="animation-delay:${i * .08}s" x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2" fill="${c}" stroke="#fff" stroke-width="2"/>`; }).join("") + (lb ? t((L0 + R) / 2, y + 30, o.label || "every day at 7:00") : "");
   if (kind === "future") m = dot(now + (R - now) * .55) + (lb ? t(now + (R - now) * .55, y + 30, o.label || "tomorrow") : "");
   if (kind === "state") { const a = L0 + 30, b = now - 40; m = `<rect x="${a}" y="${y - 6}" width="${b - a}" height="12" rx="6" fill="${c}" stroke="none"/>` + (lb ? t((a + b) / 2, y + 30, o.label || "for five years") : ""); }
   if (kind === "seq") m = [.25, .45, .65].map((f, i) => { const x = L0 + (now - L0) * f; return dot(x, i * .15) + (lb ? t(x, y + 30, String(i + 1)) : ""); }).join("");

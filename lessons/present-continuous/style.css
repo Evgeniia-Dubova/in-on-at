@@ -1,5 +1,5 @@
-/* Урок Present Continuous. Кольори: фіолетовий (головний) і фуксія (другий) — одна гама часу. */
-:root{--t1:#8b5cf6;--t2:#c026d3;--hero:#8b5cf6;--aux:#6d28d9;--end:#c026d3}
+/* Урок Present Continuous. Кольори: фіолетовий — I am, he / she / it is; золотий (протилежний) — you / we / they are. */
+:root{--t1:#8b5cf6;--t2:#d99a00;--hero:#8b5cf6;--aux:#6d28d9;--end:#a855f7}
 .topbar{margin-inline:16px;flex-wrap:wrap}
 @media (min-width:1112px){.topbar{margin-inline:auto}}
 .tb-title{font-weight:900}

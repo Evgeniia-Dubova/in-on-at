@@ -115,7 +115,7 @@
     const rules = [
       ["Більшість дієслів", "+ ed", "play → play<span class=\"end\">ed</span>", "watch → watch<span class=\"end\">ed</span>"],
       ["Закінчується на -e", "+ d", "live → live<span class=\"end\">d</span>", "arrive → arrive<span class=\"end\">d</span>"],
-      ["Приголосна + y", "y → ied", "stud<s>y</s> → stud<span class=\"end2\">ied</span>", "cr<s>y</s> → cr<span class=\"end2\">ied</span>"],
+      ["Приголосна + y", "y → ied", "stud<s>y</s> → stud<span class=\"end\">ied</span>", "cr<s>y</s> → cr<span class=\"end\">ied</span>"],
     ];
     document.getElementById("rules").innerHTML = rules.map(([w, h, a, b]) => `<div class="rule"><span class="when">${w}</span><span class="how">${h}</span><span class="ex">${a}</span><span class="ex">${b}</span></div>`).join("") +
       `<div class="rule"><span class="when">Але голосна + y</span><span class="how">+ ed</span><span class="ex">play → play<span class="end">ed</span></span><span class="ex">stay → stay<span class="end">ed</span></span></div>`;
@@ -131,8 +131,8 @@
       const [stem, end, kind, why] = ed(v);
       const ua = V.find((x) => x[0] === v)[1];
       chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
-      out.innerHTML = `${heroSvg("-" + end, kind === 3 ? T2 : T1)}<span class="m-word">${v}</span><span class="m-arrow">→</span>
-        <span class="m-res">${stem}<span class="${kind === 3 ? "end2" : "end"}">${end}</span></span><span class="m-rule">${why} · ${ua}</span>`;
+      out.innerHTML = `${heroSvg("-" + end, T1)}<span class="m-word">${v}</span><span class="m-arrow">→</span>
+        <span class="m-res">${stem}<span class="end">${end}</span></span><span class="m-rule">${why} · ${ua}</span>`;
       jump(out.querySelector(".hh"));
     };
     chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.v); });
@@ -171,7 +171,7 @@
     function render() {
       box.querySelectorAll(".seg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(st[g.dataset.k]) === b.dataset.i)));
       const [subj, be] = SUBJ[st.s], act = ACT[st.a];
-      const c = "k2", col = T2;
+      const c = be === "was" ? "k1" : "k2", col = be === "was" ? T1 : T2;
       let html, key, kc = col, formula;
       if (act[0] === "be") {
         if (st.m === "+") { html = `${cap(subj)} <span class="${c}">${be}</span> ${act[2]}.`; key = be; formula = `<b>${subj}</b> + <b>${be}</b> + …`; }

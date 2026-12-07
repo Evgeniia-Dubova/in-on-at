@@ -1,6 +1,6 @@
 // Урок Present Continuous. Пояснення, приклади й ілюстрації власні.
 (() => {
-  const T1 = "#8b5cf6", T2 = "#c026d3", AUX = "#6d28d9";
+  const T1 = "#8b5cf6", T2 = "#d99a00", AUX = "#6d28d9";
   Kit.setColors(T1, T2);
   const { run, esc, heroSvg, jump } = Kit;
   const NOW = { extra: ACC.now };
@@ -15,13 +15,13 @@
   run(() => {
     Kit.uses("uses", [
       ["waveNow", "Саме зараз", "Дія відбувається в цю секунду, поки ми говоримо.",
-        [["Listen! The birds [are singing].", "Послухай! Птахи співають."], ["I['m cooking] dinner now.", "Я зараз готую вечерю."]], "right now"],
+        [["Listen! The birds {are singing}.", "Послухай! Птахи співають."], ["I['m cooking] dinner now.", "Я зараз готую вечерю."]], "right now"],
       ["temp", "Тимчасово, у ці дні", "Не саме в цю секунду, але зараз так — тимчасово, не назавжди.",
         [["He [is living] in Paris for two months.", "Він живе в Парижі два місяці (тимчасово)."], ["I['m reading] a great book these days.", "Я ці дні читаю чудову книжку."]], "this month"],
       ["change", "Зміни, розвиток", "Щось поступово змінюється: стає більшим, холоднішим, кращим.",
         [["The weather [is getting] colder.", "Погода стає холоднішою."], ["Your English [is getting] better!", "Твоя англійська стає кращою!"]], "getting colder"],
       ["plan", "Плани на найближче", "Ти вже домовилась: є квитки, зустріч, час. Звучить як «уже вирішено».",
-        [["We['re flying] to Spain next month.", "Ми летимо до Іспанії наступного місяця."], ["I['m meeting] Anna tomorrow.", "Я завтра зустрічаюсь з Анною."]], "next month"],
+        [["We{'re flying} to Spain next month.", "Ми летимо до Іспанії наступного місяця."], ["I['m meeting] Anna tomorrow.", "Я завтра зустрічаюсь з Анною."]], "next month"],
     ]);
     Kit.timeWords("timeWords", [["now", "зараз"], ["right now", "прямо зараз"], ["at the moment", "в цей момент"], ["today", "сьогодні"],
       ["this week", "цього тижня"], ["these days", "ці дні"], ["Look!", "Дивись!"], ["Listen!", "Слухай!"]]);
@@ -29,29 +29,29 @@
 
   run(() => {
     Kit.pairs("pairs", [
-      ["I", "am", AUX, "I'm playing — я граю", NOW],
-      ["he / she / it", "is", AUX, "she's playing — вона грає", NOW],
-      ["you / we / they", "are", AUX, "they're playing — вони грають", NOW],
+      ["I", "am", T1, "I'm playing — я граю", NOW],
+      ["he / she / it", "is", T1, "she's playing — вона грає", NOW],
+      ["you / we / they", "are", T2, "they're playing — вони грають", NOW],
     ]);
     Kit.examples("fEx", [
       ["Look! It[’s raining].", "Дивись! Іде дощ."],
-      ["They[’re playing] football at the moment.", "Вони зараз грають у футбол."],
+      ["They{’re playing} football at the moment.", "Вони зараз грають у футбол."],
       ["I[’m not working] today.", "Я сьогодні не працюю."],
       ["{Are} you listening?", "Ти слухаєш?"],
     ]);
     const R = [
       ["Більшість дієслів", "+ ing", "play → play<span class=\"end\">ing</span>", "read → read<span class=\"end\">ing</span>"],
       ["Закінчується на -e", "e → ing", "mak<s>e</s> → mak<span class=\"end\">ing</span>", "writ<s>e</s> → writ<span class=\"end\">ing</span>"],
-      ["Коротке: приголосна + голосна + приголосна", "подвоюємо", "swim → swim<span class=\"end2\">m</span><span class=\"end\">ing</span>", "run → run<span class=\"end2\">n</span><span class=\"end\">ing</span>"],
-      ["Закінчується на -ie", "ie → ying", "l<s>ie</s> → l<span class=\"end2\">y</span><span class=\"end\">ing</span>", "d<s>ie</s> → d<span class=\"end2\">y</span><span class=\"end\">ing</span>"],
+      ["Коротке: приголосна + голосна + приголосна", "подвоюємо", "swim → swim<span class=\"end\">m</span><span class=\"end\">ing</span>", "run → run<span class=\"end\">n</span><span class=\"end\">ing</span>"],
+      ["Закінчується на -ie", "ie → ying", "l<s>ie</s> → l<span class=\"end\">y</span><span class=\"end\">ing</span>", "d<s>ie</s> → d<span class=\"end\">y</span><span class=\"end\">ing</span>"],
     ];
     document.getElementById("rules").innerHTML = R.map(([w, h, a, b]) => `<div class="rule"><span class="when">${w}</span><span class="how">${h}</span><span class="ex">${a}</span><span class="ex">${b}</span></div>`).join("");
     const DOUBLE = new Set(["swim", "run", "sit", "stop", "get", "shop", "put"]);
     Kit.machine("machine", {
       words: [["play", "грати"], ["read", "читати"], ["watch", "дивитись"], ["study", "вчити"], ["make", "робити"], ["write", "писати"], ["dance", "танцювати"],
         ["swim", "плавати"], ["run", "бігти"], ["sit", "сидіти"], ["stop", "зупинятись"], ["lie", "лежати"]],
-      rule: (v) => v.endsWith("ie") ? [v.slice(0, -2) + "y", "ing", 1, "закінчується на -ie: ie → y + ing"]
-        : DOUBLE.has(v) ? [v + v.slice(-1), "ing", 1, "коротке, приголосна + голосна + приголосна: подвоюємо останню літеру"]
+      rule: (v) => v.endsWith("ie") ? [v.slice(0, -2) + "y", "ing", 0, "закінчується на -ie: ie → y + ing"]
+        : DOUBLE.has(v) ? [v + v.slice(-1), "ing", 0, "коротке, приголосна + голосна + приголосна: подвоюємо останню літеру"]
         : v.endsWith("e") && !v.endsWith("ee") ? [v.slice(0, -1), "ing", 0, "закінчується на -e: e прибираємо"]
         : [v, "ing", 0, "звичайне дієслово: + ing"],
       hero: () => "-ing",
@@ -76,12 +76,12 @@
       box.querySelectorAll(".seg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(st[g.dataset.k]) === b.dataset.i)));
       const [subj, be] = SUBJ[st.s], [, ing, rest] = ACT[st.a];
       const v = `${ing.slice(0, -3)}<span class="k1">ing</span>`, r = rest ? " " + rest : "";
-      let html, hw, formula;
-      if (st.m === "+") { html = `${cap(subj)} <span class="k2">${be}</span> ${v}${r}.`; hw = be; formula = `<b>${subj}</b> + <b>${be}</b> + дієслово<b>-ing</b> · коротко: ${cap(subj)}${SHORT[be]} ${ing}`; }
-      else if (st.m === "-") { html = be === "am" ? `I <span class="k2">am</span> <span class="c-neg">not</span> ${v}${r}.` : `${cap(subj)} <span class="k2">${be}</span><span class="c-neg">n't</span> ${v}${r}.`; hw = be === "am" ? "not" : be + "n't"; formula = `<b>${be} not</b> + дієслово<b>-ing</b> — -ing лишається!`; }
-      else { html = `<span class="k2">${cap(be)}</span> ${subj} ${v}${r}?`; hw = be; formula = `<b>${cap(be)}</b> стає першим, <b>-ing</b> лишається`; }
+      let html, hw, formula; const bk = be === "are" ? "k2" : "k1", hc = be === "are" ? T2 : T1;
+      if (st.m === "+") { html = `${cap(subj)} <span class="${bk}">${be}</span> ${v}${r}.`; hw = be; formula = `<b>${subj}</b> + <b>${be}</b> + дієслово<b>-ing</b> · коротко: ${cap(subj)}${SHORT[be]} ${ing}`; }
+      else if (st.m === "-") { html = be === "am" ? `I <span class="k1">am</span> <span class="c-neg">not</span> ${v}${r}.` : `${cap(subj)} <span class="${bk}">${be}</span><span class="c-neg">n't</span> ${v}${r}.`; hw = be === "am" ? "not" : be + "n't"; formula = `<b>${be} not</b> + дієслово<b>-ing</b> — -ing лишається!`; }
+      else { html = `<span class="${bk}">${cap(be)}</span> ${subj} ${v}${r}?`; hw = be; formula = `<b>${cap(be)}</b> стає першим, <b>-ing</b> лишається`; }
       const out = document.getElementById("bOut");
-      out.innerHTML = `${heroSvg(hw, AUX, st.m === "?" ? "up" : "wave", NOW)}<span class="sent">${html}</span><span class="formula">${formula}</span>`;
+      out.innerHTML = `${heroSvg(hw, hc, st.m === "?" ? "up" : "wave", NOW)}<span class="sent">${html}</span><span class="formula">${formula}</span>`;
       jump(out.querySelector(".hh"));
     };
     box.addEventListener("click", (e) => { const b = e.target.closest(".seg button"); if (!b) return; const k = b.closest(".seg").dataset.k; st[k] = k === "m" ? b.dataset.i : +b.dataset.i; render(); });
@@ -89,12 +89,12 @@
   });
 
   run(() => Kit.transform("why", [
-    { title: "he / she / it — is", hero: (m) => [m === "-" ? "isn't" : "is", AUX, NOW],
+    { title: "he / she / it — is", hero: (m) => [m === "-" ? "isn't" : "is", T1, NOW],
       st: { "+": [["S", "She"], ["AUX", "is"], ["V", "read"], ["ED", "ing"], ["R", "a book"], ["P", "."]],
         "-": [["S", "She"], ["AUX", "is"], ["NOT", "n't"], ["V", "read"], ["ED", "ing"], ["R", "a book"], ["P", "."]],
         "?": [["AUX", "Is"], ["S", "she"], ["V", "read"], ["ED", "ing"], ["R", "a book"], ["P", "?"]] },
       why: { "+": "<span class=\"c-aux\">is</span> + read<span class=\"c-end\">ing</span>: дві частини разом.", "-": "<span class=\"c-aux\">is</span> сам бере <span class=\"c-neg\">not</span>. -ing лишається на місці.", "?": "<span class=\"c-aux\">Is</span> стрибає на початок. -ing знову лишається." } },
-    { title: "you / we / they — are", hero: (m) => [m === "-" ? "aren't" : "are", AUX, NOW],
+    { title: "you / we / they — are", hero: (m) => [m === "-" ? "aren't" : "are", T2, NOW],
       st: { "+": [["S", "They"], ["AUX", "are"], ["V", "play"], ["ED", "ing"], ["R", "football"], ["P", "."]],
         "-": [["S", "They"], ["AUX", "are"], ["NOT", "n't"], ["V", "play"], ["ED", "ing"], ["R", "football"], ["P", "."]],
         "?": [["AUX", "Are"], ["S", "they"], ["V", "play"], ["ED", "ing"], ["R", "football"], ["P", "?"]] },

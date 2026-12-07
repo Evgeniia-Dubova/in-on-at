@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="shared/base.css?v=11">
+  <link rel="stylesheet" href="shared/base.css?v=15">
   <style>
     /* шапка */
     .sitebar{position:sticky;top:12px;z-index:10;margin:12px 16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 14px;background:rgba(255,255,255,.62)}
@@ -80,6 +80,8 @@
     a.tense{box-shadow:var(--shadow);transition:transform .15s}
     a.tense:hover{transform:translateY(-3px)}
     .tense.soon{opacity:.62}
+    .pair-dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+    .pair-dots i{width:12px;height:12px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
     .tense svg{width:100%;height:auto;display:block;border-radius:10px;background:#fffaf5}
     .tense b{font-size:1.05rem}
     .tense span{font-size:.85rem;color:var(--muted);font-weight:700}
@@ -117,16 +119,16 @@
       <svg class="heroes ill" id="heroes" viewBox="-130 -82 260 92" aria-hidden="true"></svg>
     </section>
     <section class="tmap" id="tmap">
-      <div class="tmap-head"><h2>Карта часів</h2><p class="muted">Кожен час має свій знак на шкалі. Вивчені відкриваються, решта з'являться згодом.</p></div>
+      <div class="tmap-head"><h2>Карта часів</h2><p class="muted">Кожен час має свій знак і свій колір. Пара кружечків: колір часу — he / she / it, протилежний — you / we / they.</p></div>
       <div class="tmap-grid" id="tmapGrid"></div>
     </section>
     <h2 class="sec-title">Уроки</h2>
     <div id="stage"></div>
   </main>
 
-  <script src="shared/heroes.js?v=11"></script>
-  <script src="shared/timeline.js?v=11"></script>
-  <script src="lessons.js?v=11"></script>
+  <script src="shared/heroes.js?v=15"></script>
+  <script src="shared/timeline.js?v=15"></script>
+  <script src="lessons.js?v=15"></script>
   <script>
     const hs = document.getElementById("heroes");
     hs.setAttribute("stroke", L); hs.setAttribute("stroke-width", "1.6"); hs.setAttribute("stroke-linejoin", "round"); hs.setAttribute("stroke-linecap", "round"); hs.setAttribute("fill", "none");
@@ -236,7 +238,7 @@
     render();
     // карта часів
     document.getElementById("tmapGrid").innerHTML = (window.TENSES || []).map((t) => {
-      const inner = `${TL(t.kind, { color: t.color, w: 300, h: 92 })}<b>${esc(t.name)}</b><span>${esc(t.ua)}</span><em style="--c:${t.color}">${t.slug ? "урок є →" : "скоро"}</em>`;
+      const inner = `${TL(t.kind, { color: t.color, w: 300, h: 92 })}<b>${esc(t.name)}${t.contrast ? ` <i class="pair-dots"><i style="background:${t.color}"></i><i style="background:${t.contrast}"></i></i>` : ""}</b><span>${esc(t.ua)}</span><em style="--c:${t.color}">${t.slug ? "урок є →" : "скоро"}</em>`;
       return t.slug ? `<a class="tense" href="lessons/${t.slug}/">${inner}</a>` : `<div class="tense soon">${inner}</div>`;
     }).join("");
     document.getElementById("tmapGrid").addEventListener("pointerover", (e) => { const t = e.target.closest(".tense"); if (t && !t.contains(e.relatedTarget)) { const s = t.querySelector(".tl"); s.classList.remove("play"); void s.getBoundingClientRect(); s.classList.add("play"); } });

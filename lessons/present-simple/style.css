@@ -1,5 +1,5 @@
-/* Урок Present Simple. Кольори: зелений (головний) і салатовий (другий) — одна гама часу. */
-:root{--t1:#20a873;--t2:#65a30d;--hero:#20a873;--aux:#0f766e;--end:#65a30d}
+/* Урок Present Simple. Кольори: зелений — he / she / it; червоний (протилежний) — I / you / we / they. */
+:root{--t1:#20a873;--t2:#e0457b;--hero:#20a873;--aux:#0f766e;--end:#16865c}
 .topbar{margin-inline:16px;flex-wrap:wrap}
 @media (min-width:1112px){.topbar{margin-inline:auto}}
 .tb-title{font-weight:900}

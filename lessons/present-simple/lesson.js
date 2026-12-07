@@ -1,6 +1,6 @@
 // Урок Present Simple. Пояснення, приклади й ілюстрації власні.
 (() => {
-  const T1 = "#20a873", T2 = "#65a30d", AUX = "#0f766e";
+  const T1 = "#20a873", T2 = "#e0457b", AUX = "#0f766e";
   Kit.setColors(T1, T2);
   const { run, esc, heroSvg, jump, SVGA } = Kit;
   const DOES = { extra: ACC.bag("-s"), wide: true };
@@ -10,50 +10,50 @@
     const el = document.getElementById("timeline");
     el.innerHTML = TL("repeat", { color: T1, w: 760, h: 170, y: 104, now: 470, label: "every morning · щоранку",
       extra: `${txt(240, 30, "звичка повторюється: і вчора, і сьогодні, і завтра", 16, T1)}
-        <g class="tl-h" style="--c:${T1}">${B(150, 96, "I", { arms: "wave", s: .9 })}</g><g class="tl-h" style="--c:${T2}">${B(620, 96, "-s", { arms: "up", s: .9 })}</g>` });
+        <g class="tl-h" style="--c:${T2}">${B(150, 96, "I", { arms: "wave", s: .9 })}</g><g class="tl-h" style="--c:${T1}">${B(620, 96, "-s", { arms: "up", s: .9 })}</g>` });
     el.addEventListener("click", () => { el.querySelectorAll(".tl-h").forEach(jump); const s = el.querySelector(".tl"); s.classList.remove("play"); void s.getBoundingClientRect(); s.classList.add("play"); });
   });
 
   run(() => Kit.uses("uses", [
     ["repeat", "Звички й регулярні дії", "Те, що робиш часто, щодня, щотижня. Головне — повторюється.",
-      [["I [drink] coffee every morning.", "Я п'ю каву щоранку."], ["We [play] tennis on Saturdays.", "Ми граємо в теніс по суботах."]], "every morning"],
+      [["I {drink} coffee every morning.", "Я п'ю каву щоранку."], ["We {play} tennis on Saturdays.", "Ми граємо в теніс по суботах."]], "every morning"],
     ["always", "Факти й загальні істини", "Те, що правда завжди, а не лише сьогодні.",
-      [["Water [boils] at 100 degrees.", "Вода кипить при 100 градусах."], ["Cats [like] fish.", "Коти люблять рибу."]], "always true"],
+      [["Water [boils] at 100 degrees.", "Вода кипить при 100 градусах."], ["Cats {like} fish.", "Коти люблять рибу."]], "always true"],
     ["timetable", "Розклади", "Потяги, уроки, фільми — коли щось відбувається за розкладом.",
       [["The train [leaves] at 7 pm.", "Потяг відходить о 19:00."], ["The lesson [starts] at nine.", "Урок починається о дев'ятій."]], "at 7:00"],
     ["state", "Постійний стан", "Де живеш, де працюєш, що любиш — не на хвилинку, а взагалі.",
-      [["She [works] in an office.", "Вона працює в офісі."], ["I [live] in Kyiv.", "Я живу в Києві."]], "my life now"],
+      [["She [works] in an office.", "Вона працює в офісі."], ["I {live} in Kyiv.", "Я живу в Києві."]], "my life now"],
     ["ask", "Питання про звички", "Як часто? Що зазвичай? Де ти працюєш?",
-      [["{Do} you like coffee?", "Ти любиш каву?"], ["Where {does} she work?", "Де вона працює?"]]],
+      [["{Do} you like coffee?", "Ти любиш каву?"], ["Where [does] she work?", "Де вона працює?"]]],
   ]));
 
   run(() => {
     Kit.pairs("pairs", [
-      ["I / you / we / they", "play", T1, "дієслово як є — без змін"],
-      ["he / she / it", "plays", T2, "один він, вона, воно — + s"],
+      ["I / you / we / they", "play", T2, "дієслово як є — без змін"],
+      ["he / she / it", "plays", T1, "один він, вона, воно — + s"],
     ]);
     Kit.groups("who", [
-      ["play", T1, [["I", "я"], ["you", "ти / ви"], ["we", "ми"], ["they", "вони"]], "без змін: I play, they play"],
-      ["plays", T2, [["he", "він"], ["she", "вона"], ["it", "воно"], ["Tom", "Том"], ["my mum", "моя мама"]], "один хтось — + s: she plays"],
+      ["play", T2, [["I", "я"], ["you", "ти / ви"], ["we", "ми"], ["they", "вони"]], "без змін: I play, they play"],
+      ["plays", T1, [["he", "він"], ["she", "вона"], ["it", "воно"], ["Tom", "Том"], ["my mum", "моя мама"]], "один хтось — + s: she plays"],
     ]);
     Kit.examples("sEx", [
-      ["I [watch] TV in the evening.", "Я дивлюсь телевізор увечері."],
-      ["My brother {watches} TV in the evening.", "Мій брат дивиться телевізор увечері."],
-      ["They [have] breakfast at eight.", "Вони снідають о восьмій."],
-      ["She {has} breakfast at eight.", "Вона снідає о восьмій."],
+      ["I {watch} TV in the evening.", "Я дивлюсь телевізор увечері."],
+      ["My brother [watches] TV in the evening.", "Мій брат дивиться телевізор увечері."],
+      ["They {have} breakfast at eight.", "Вони снідають о восьмій."],
+      ["She [has] breakfast at eight.", "Вона снідає о восьмій."],
     ]);
     const R = [
       ["Більшість дієслів", "+ s", "work → work<span class=\"end\">s</span>", "like → like<span class=\"end\">s</span>"],
       ["-ch, -sh, -s, -x, -o", "+ es", "watch → watch<span class=\"end\">es</span>", "go → go<span class=\"end\">es</span>"],
-      ["Приголосна + y", "y → ies", "stud<s>y</s> → stud<span class=\"end2\">ies</span>", "cr<s>y</s> → cr<span class=\"end2\">ies</span>"],
-      ["Особливе", "have → has", "have → <span class=\"end2\">has</span>", "але play → play<span class=\"end\">s</span>"],
+      ["Приголосна + y", "y → ies", "stud<s>y</s> → stud<span class=\"end\">ies</span>", "cr<s>y</s> → cr<span class=\"end\">ies</span>"],
+      ["Особливе", "have → has", "have → <span class=\"end\">has</span>", "але play → play<span class=\"end\">s</span>"],
     ];
     document.getElementById("rules").innerHTML = R.map(([w, h, a, b]) => `<div class="rule"><span class="when">${w}</span><span class="how">${h}</span><span class="ex">${a}</span><span class="ex">${b}</span></div>`).join("");
     Kit.machine("machine", {
       pre: "", words: [["work", "працювати"], ["play", "грати"], ["watch", "дивитись"], ["go", "йти"], ["wash", "мити"], ["fix", "лагодити"], ["kiss", "цілувати"],
         ["study", "вчити"], ["fly", "літати"], ["stay", "залишатись"], ["have", "мати"], ["do", "робити"]],
-      rule: (v) => v === "have" ? ["", "has", 1, "have — особливе: he has"]
-        : /[^aeiou]y$/.test(v) ? [v.slice(0, -1), "ies", 1, "приголосна + y: y міняємо на ies"]
+      rule: (v) => v === "have" ? ["", "has", 0, "have — особливе: he has"]
+        : /[^aeiou]y$/.test(v) ? [v.slice(0, -1), "ies", 0, "приголосна + y: y міняємо на ies"]
         : /(ch|sh|s|x|o)$/.test(v) ? [v, "es", 0, "закінчується на -ch, -sh, -s, -x або -o: + es"]
         : [v, "s", 0, /y$/.test(v) ? "голосна + y: просто + s" : "звичайне дієслово: + s"],
       hero: (end) => "-" + end,
@@ -108,18 +108,19 @@
       let html, hw, hc = AUX, ho = {}, formula;
       if (act[0] === "be") {
         const neg = be === "am" ? "'m not" : be + "n't";
-        if (st.m === "+") { html = `${cap(subj)} <span class="k2">${be}</span> ${act[2]}.`; hw = be; formula = `<b>${subj}</b> + <b>${be}</b> + …`; }
-        else if (st.m === "-") { html = be === "am" ? `I<span class="k2">'m</span> <span class="c-neg">not</span> ${act[2]}.` : `${cap(subj)} <span class="k2">${be}</span><span class="c-neg">n't</span> ${act[2]}.`; hw = be === "am" ? "not" : neg; formula = be === "am" ? "<b>I'm not</b> (amn't не буває)" : `<b>${be}n't</b> = ${be} not`; }
-        else { html = `<span class="k2">${cap(be)}</span> ${subj} ${act[2]}?`; hw = be; formula = `<b>${cap(be)}</b> стає першим`; }
+        const bk = be === "are" ? "k2" : "k1"; hc = be === "are" ? T2 : T1;
+        if (st.m === "+") { html = `${cap(subj)} <span class="${bk}">${be}</span> ${act[2]}.`; hw = be; formula = `<b>${subj}</b> + <b>${be}</b> + …`; }
+        else if (st.m === "-") { html = be === "am" ? `I<span class="k1">'m</span> <span class="c-neg">not</span> ${act[2]}.` : `${cap(subj)} <span class="${bk}">${be}</span><span class="c-neg">n't</span> ${act[2]}.`; hw = be === "am" ? "not" : neg; formula = be === "am" ? "<b>I'm not</b> (amn't не буває)" : `<b>${be}n't</b> = ${be} not`; }
+        else { html = `<span class="${bk}">${cap(be)}</span> ${subj} ${act[2]}?`; hw = be; formula = `<b>${cap(be)}</b> стає першим`; }
       } else {
         const [base, s3, rest] = act[2].split("|");
         const aux = third ? "does" : "do";
         if (st.m === "+") {
           if (third) { let i = 0; while (i < base.length && base[i] === s3[i]) i++; if (base === "have") i = 0;
             html = `${cap(subj)} ${s3.slice(0, i)}<span class="k1">${s3.slice(i)}</span> ${rest}.`; hw = "-s"; hc = T2; formula = `he / she / it + дієслово<b>-s</b>`; }
-          else { html = `${cap(subj)} ${base} ${rest}.`; hw = subj; hc = T1; formula = `<b>${subj}</b> + дієслово без змін`; }
-        } else if (st.m === "-") { html = `${cap(subj)} <span class="k2">${aux}</span><span class="c-neg">n't</span> ${base} ${rest}.`; hw = aux + "n't"; ho = third ? DOES : {}; formula = `<b>${subj}</b> + <b>${aux}n't</b> + дієслово <b>без -s</b> (${base})`; }
-        else { html = `<span class="k2">${cap(aux)}</span> ${subj} ${base} ${rest}?`; hw = aux; ho = third ? DOES : {}; formula = `<b>${cap(aux)}</b> + <b>${subj}</b> + дієслово <b>без -s</b> + …?`; }
+          else { html = `${cap(subj)} <span class="k2">${base}</span> ${rest}.`; hw = base; hc = T2; formula = `<b>${subj}</b> + дієслово без змін`; }
+        } else if (st.m === "-") { hc = third ? T1 : T2; html = `${cap(subj)} <span class="${third ? "k1" : "k2"}">${aux}</span><span class="c-neg">n't</span> ${base} ${rest}.`; hw = aux + "n't"; ho = third ? DOES : {}; formula = `<b>${subj}</b> + <b>${aux}n't</b> + дієслово <b>без -s</b> (${base})`; }
+        else { hc = third ? T1 : T2; html = `<span class="${third ? "k1" : "k2"}">${cap(aux)}</span> ${subj} ${base} ${rest}?`; hw = aux; ho = third ? DOES : {}; formula = `<b>${cap(aux)}</b> + <b>${subj}</b> + дієслово <b>без -s</b> + …?`; }
       }
       const out = document.getElementById("bOut");
       out.innerHTML = `${heroSvg(hw, hc, ho.wide ? "hold" : "wave", ho)}<span class="sent">${html}</span><span class="formula">${formula}</span>`;
@@ -131,13 +132,13 @@
 
   // чому так
   run(() => Kit.transform("why", [
-    { title: "З am / is / are", hero: (m) => [m === "-" ? "isn't" : "is", AUX, {}],
+    { title: "З am / is / are", hero: (m) => [m === "-" ? "isn't" : "is", T1, {}],
       st: { "+": [["S", "She"], ["AUX", "is"], ["R", "happy"], ["P", "."]], "-": [["S", "She"], ["AUX", "is"], ["NOT", "n't"], ["R", "happy"], ["P", "."]], "?": [["AUX", "Is"], ["S", "she"], ["R", "happy"], ["P", "?"]] },
       why: { "+": "<b>is</b> — це саме дієслово «бути». Помічник не потрібен.", "-": "<b>is</b> сам бере <span class=\"c-neg\">not</span>: <b>isn't</b>.", "?": "<b>is</b> сам стрибає на початок." } },
-    { title: "I / you / we / they + дієслово", hero: (m) => [m === "+" ? "play" : m === "-" ? "don't" : "do", m === "+" ? T1 : AUX, {}],
+    { title: "I / you / we / they + дієслово", hero: (m) => [m === "+" ? "play" : m === "-" ? "don't" : "do", T2, {}],
       st: { "+": [["S", "They"], ["V", "play"], ["R", "tennis"], ["P", "."]], "-": [["S", "They"], ["AUX", "do"], ["NOT", "n't"], ["V", "play"], ["R", "tennis"], ["P", "."]], "?": [["AUX", "Do"], ["S", "they"], ["V", "play"], ["R", "tennis"], ["P", "?"]] },
       why: { "+": "Дієслово без змін.", "-": "play сам не вміє брати not — приходить помічник <span class=\"c-aux\">do</span>: <b>don't play</b>.", "?": "<span class=\"c-aux\">Do</span> стає першим: <b>Do they play?</b>" } },
-    { title: "he / she / it + дієслово", ghost: "s", hero: (m) => m === "+" ? ["-s", T2, {}] : [m === "-" ? "doesn't" : "does", AUX, DOES],
+    { title: "he / she / it + дієслово", ghost: "s", hero: (m) => m === "+" ? ["-s", T1, {}] : [m === "-" ? "doesn't" : "does", T1, DOES],
       st: { "+": [["S", "She"], ["V", "play"], ["ED", "s"], ["R", "tennis"], ["P", "."]], "-": [["S", "She"], ["AUX", "does"], ["NOT", "n't"], ["V", "play"], ["R", "tennis"], ["P", "."]], "?": [["AUX", "Does"], ["S", "she"], ["V", "play"], ["R", "tennis"], ["P", "?"]] },
       why: { "+": "Для she — хвостик <span class=\"c-end\">-s</span>: <b>plays</b>.", "-": "Приходить <span class=\"c-aux\">does</span> і <b>забирає -s собі</b> в мішечок. Тому play — знову без -s.", "?": "<span class=\"c-aux\">Does</span> стає першим і несе -s. Дієслово — без -s: <b>Does she play?</b>" } },
   ]));

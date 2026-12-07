@@ -6,6 +6,10 @@
   --ink:#2b2140; --muted:#6a5c78; --line:rgba(110,90,150,.18);
   --glass:rgba(255,255,255,.55); --glass2:rgba(255,255,255,.8); --stroke:rgba(255,255,255,.9);
   --shadow:0 10px 34px rgba(110,90,150,.13); --r:24px;
+  /* Кольоровий код на весь сайт: однакова роль — однаковий колір в усіх уроках */
+  --aux:#4f6bed;   /* допоміжні слова: was, were, did, will, am, is, are */
+  --end:#f2762e;   /* закінчення: -ed, -s, -ing */
+  --neg:#e04f6b;   /* not / n't */
   --font:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
@@ -41,3 +45,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--at);outline-offset:
 .ill .a{fill:var(--c)}
 .ill .as{fill:color-mix(in srgb,var(--c) 20%,transparent)}
 .ill .al{stroke:var(--c)}
+
+/* кольоровий код */
+.c-aux{color:color-mix(in srgb,var(--aux) 88%,#1c1440);font-weight:900}
+.c-end{color:color-mix(in srgb,var(--end) 85%,#2b1638);font-weight:900}
+.c-neg{color:color-mix(in srgb,var(--neg) 88%,#2b1638);font-weight:900}
+.tl .dot{transform-box:fill-box;transform-origin:center}
+.tl.play .dot,.play .tl .dot{animation:tldot .5s ease both}
+@keyframes tldot{40%{transform:scale(1.6)}}

@@ -3,8 +3,9 @@
   const T1 = "#f2762e", T2 = "#4f6bed", GREY = "#c9c2d6";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const SVGA = `stroke="${L}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"`;
-  const heroSvg = (word, color, arms = "wave", vb = "-38 -74 76 78") =>
-    `<svg class="ill" viewBox="${vb}" ${SVGA} aria-hidden="true"><g class="hh" style="--c:${color}">${B(0, 0, word, { arms })}</g></svg>`;
+  const heroSvg = (word, color, arms = "wave", vb = "-38 -74 76 78", o = {}) =>
+    `<svg class="ill" viewBox="${o.extra === ACC.sack ? "-38 -74 88 78" : vb}" ${SVGA} aria-hidden="true"><g class="hh" style="--c:${color}">${B(0, 0, word, { arms, ...o })}</g></svg>`;
+  const WAS = { extra: ACC.clock, closed: true }, NOW = { extra: ACC.now }, WILL = { extra: ACC.binoculars }, DID = { extra: ACC.sack };
   const jump = (el) => { if (!el) return; el.classList.remove("hop"); void el.getBoundingClientRect(); el.classList.add("hop"); };
   document.addEventListener("animationend", (e) => e.target.closest?.(".hop")?.classList.remove("hop"));
   // [слово] — бірюзове, {слово} — фіолетове
@@ -22,30 +23,42 @@
       ${marks.map(([t, x]) => `<circle cx="${x}" cy="101" r="6" fill="${T1}" stroke="#fff" stroke-width="2"/>${txt(x, 138, t, 14, "#4a3d63")}`).join("")}
       <path d="M620 70 V132" stroke-width="3"/>${txt(620, 158, "NOW · зараз", 15, "#4a3d63")}
       ${txt(290, 30, "PAST · минуле — тут Past Simple", 17, T1)}
-      <g class="tl-h" style="--c:${T1}">${B(420, 92, "was", { arms: "wave", s: .95 })}</g>
-      <g class="tl-h" style="--c:${GREY}">${B(680, 92, "am", { arms: "down", s: .95 })}</g></svg>`;
+      <g class="tl-h" style="--c:${T1}">${B(420, 92, "was", { arms: "down", s: .95, ...WAS })}</g>
+      <g class="tl-h" style="--c:${GREY}">${B(680, 92, "am", { arms: "down", s: .95, ...NOW })}</g></svg>`;
     document.getElementById("timeline").addEventListener("click", () => document.querySelectorAll(".tl-h").forEach(jump));
+  });
+
+  // ---------- ПОДОРОЖ У ЧАСІ (іграшка) ----------
+  run(() => {
+    const P = [
+      { x: 180, w: "was", o: WAS, lab: "yesterday · вчора", s1: `I <span class="c-aux">was</span> tired.`, s2: `She play<span class="c-end">ed</span> tennis.`, ua: "Я була втомлена. Вона грала в теніс." },
+      { x: 400, w: "am", o: NOW, lab: "now · зараз", s1: `I <span class="c-aux">am</span> tired.`, s2: `She play<span class="c-end">s</span> tennis.`, ua: "Я втомлена. Вона грає в теніс (зазвичай)." },
+      { x: 620, w: "will", o: WILL, lab: "tomorrow · завтра", s1: `I <span class="c-aux">will</span> be tired.`, s2: `She <span class="c-aux">will</span> play tennis.`, ua: "Я буду втомлена. Вона гратиме в теніс." },
+    ];
+    const box = document.getElementById("toy");
+    box.innerHTML = `<svg class="ill" viewBox="0 28 800 124" ${SVGA} aria-hidden="true">
+        <rect x="30" y="112" width="370" height="8" rx="4" fill="color-mix(in srgb, ${T1} 30%, #fff)" stroke="none"/>
+        <rect x="400" y="112" width="370" height="8" rx="4" fill="color-mix(in srgb, #f5a524 30%, #fff)" stroke="none"/>
+        <path d="M400 96 V136" stroke-width="3"/>${txt(400, 148, "now", 13)}
+        ${txt(120, 146, "past", 13, T1)}${txt(690, 146, "future", 13, "#c98a00")}
+        <g id="toyHero" class="toy-h">${P.map((p, i) => `<g data-i="${i}" style="--c:${i === 1 ? GREY : i === 0 ? T1 : "#f5a524"}">${B(0, 0, p.w, { arms: "wave", ...p.o })}</g>`).join("")}</g></svg>
+      <div class="toy-ctl"><span>вчора</span><input id="toyR" type="range" min="0" max="2" step="1" value="0" aria-label="Коли: вчора, зараз чи завтра"><span>завтра</span></div>
+      <div class="toy-out" id="toyOut" aria-live="polite"></div>`;
+    const r = document.getElementById("toyR"), hero = document.getElementById("toyHero"), out = document.getElementById("toyOut");
+    const set = (i) => {
+      const p = P[i];
+      hero.style.transform = `translate(${p.x}px, 108px)`;
+      hero.querySelectorAll("g[data-i]").forEach((g) => { g.style.display = +g.dataset.i === i ? "" : "none"; });
+      jump(hero.querySelector(`g[data-i="${i}"]`));
+      out.innerHTML = `<span class="toy-lab">${p.lab}</span><b>${p.s1}</b><b>${p.s2}</b><span class="muted">${p.ua}${i === 2 ? " · майбутнє буде окремим уроком" : ""}</span>`;
+    };
+    r.addEventListener("input", () => set(+r.value));
+    set(0);
   });
 
   // ---------- КОЛИ ВЖИВАЄМО ----------
   run(() => {
-    // міні-шкала: kind = point | seq | habit | state | ask
-    const mini = (kind) => {
-      const now = 300, y = 46;
-      let marks = "";
-      const dot = (x, d = 0) => `<circle class="dot" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="7" fill="${T1}" stroke="#fff" stroke-width="2"/>`;
-      if (kind === "point") marks = dot(170) + txt(170, 76, "last night", 12, "#4a3d63");
-      if (kind === "seq") marks = [90, 150, 210].map((x, i) => dot(x, i * .15) + txt(x, 76, String(i + 1), 13, "#4a3d63")).join("") +
-        `<path d="M100 30 h38 M160 30 h38" stroke="${T1}" stroke-width="2"/><path d="M132 26 l6 4 l-6 4 M192 26 l6 4 l-6 4" stroke="${T1}" stroke-width="2"/>`;
-      if (kind === "habit") marks = `<rect x="50" y="${y - 14}" width="190" height="28" rx="14" fill="color-mix(in srgb, ${T1} 12%, #fff)" stroke="none"/>` +
-        [70, 105, 140, 175, 210].map((x, i) => dot(x, i * .1)).join("") + txt(145, 80, "when I was a child", 12, "#4a3d63");
-      if (kind === "state") marks = `<rect x="60" y="${y - 6}" width="190" height="12" rx="6" fill="${T1}" stroke="none"/>` + txt(155, 76, "5 років тому … 2 роки тому", 12, "#4a3d63") +
-        `<path d="M250 ${y - 12} v24" stroke="${T1}" stroke-width="3"/>`;
-      if (kind === "ask") marks = `<circle cx="170" cy="${y}" r="12" fill="#fff" stroke="${T2}" stroke-width="2.4" stroke-dasharray="4 3"/>` + txt(170, y + 5, "?", 15, T2) + txt(170, 80, "коли? що? де?", 12, "#4a3d63");
-      return `<svg class="ill" viewBox="0 0 360 92" ${SVGA} aria-hidden="true">
-        <path d="M20 ${y} H${now}" stroke="#d9cfe6" stroke-width="4"/><path d="M${now} ${y} H345" stroke="#d9cfe6" stroke-width="3" stroke-dasharray="2 7"/>
-        <path d="M${now} 22 V70" stroke-width="2.4"/>${txt(now, 86, "now", 12, "#4a3d63")}${marks}</svg>`;
-    };
+    const mini = (kind) => TL(kind, { color: T1, label: { point: "last night", state: "for five years" }[kind] });
     const U = [
       ["point", "Закінчена дія", "Сталося один раз у минулому і вже закінчилось. Часто знаємо, коли саме.",
         [["I [watched] a film last night.", "Я дивилась фільм учора ввечері."], ["She [called] me yesterday.", "Вона дзвонила мені вчора."]]],
@@ -82,7 +95,7 @@
   run(() => {
     const pairs = [["am / is", "was", T1, "я / він, вона, воно — був, була, було"], ["are", "were", T2, "ти, ви, ми, вони — були"]];
     document.getElementById("pairs").innerHTML = pairs.map(([now, past, c, ua]) =>
-      `<div class="pair">${heroSvg(past, c)}<div><span class="now">${now}</span> <span class="arr">→</span> <span class="past" style="color:color-mix(in srgb,${c} 85%,#2b1638)">${past}</span><small>${ua}</small></div></div>`).join("");
+      `<div class="pair">${heroSvg(past, c, "down", undefined, WAS)}<div><span class="now">${now}</span> <span class="arr">→</span> <span class="past" style="color:color-mix(in srgb,${c} 85%,#2b1638)">${past}</span><small>${ua}</small></div></div>`).join("");
     document.getElementById("pairs").addEventListener("click", (e) => jump(e.target.closest(".pair")?.querySelector(".hh")));
     const grp = [["was", T1, [["I", "я"], ["he", "він"], ["she", "вона"], ["it", "воно"]], "wasn't = was not"],
       ["were", T2, [["you", "ти / ви"], ["we", "ми"], ["they", "вони"]], "weren't = were not"]];
@@ -158,7 +171,7 @@
     function render() {
       box.querySelectorAll(".seg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(st[g.dataset.k]) === b.dataset.i)));
       const [subj, be] = SUBJ[st.s], act = ACT[st.a];
-      const c = be === "was" ? "k1" : "k2", col = be === "was" ? T1 : T2;
+      const c = "k2", col = T2;
       let html, key, kc = col, formula;
       if (act[0] === "be") {
         if (st.m === "+") { html = `${cap(subj)} <span class="${c}">${be}</span> ${act[2]}.`; key = be; formula = `<b>${subj}</b> + <b>${be}</b> + …`; }
@@ -173,7 +186,7 @@
         else { html = `<span class="k2">Did</span> ${subj} ${base} ${rest}?`; key = "did"; kc = T2; formula = `<b>Did</b> + <b>${subj}</b> + дієслово <b>без -ed</b> + …?`; }
       }
       const out = document.getElementById("bOut");
-      out.innerHTML = `${heroSvg(key.length > 6 ? key.slice(0, 6) : key, kc, st.m === "?" ? "up" : "wave")}<span class="sent">${html}</span><span class="formula">${formula} · ${act[3]}</span>`;
+      out.innerHTML = `${heroSvg(key.length > 6 ? key.slice(0, 6) : key, kc, act[0] === "v" && st.m !== "+" ? "hold" : st.m === "?" ? "up" : "wave", undefined, act[0] === "v" && st.m !== "+" ? DID : act[0] === "be" ? WAS : {})}<span class="sent">${html}</span><span class="formula">${formula} · ${act[3]}</span>`;
       jump(out.querySelector(".hh"));
     }
     box.addEventListener("click", (e) => {
@@ -210,7 +223,132 @@
     document.getElementById("cheat").innerHTML = G.map(([h, ls]) => `<div class="cg"><h3>${h}</h3>${ls.map((l) => `<p>${l}</p>`).join("")}</div>`).join("");
   });
 
-  // ---------- ГРА ----------
+  // ---------- ЧОМУ ТАК? (анімований перетворювач) ----------
+  run(() => {
+    const ROWS = [
+      { id: "be", title: "З was / were", st: {
+        "+": [["S", "She"], ["AUX", "was"], ["R", "happy"], ["P", "."]],
+        "-": [["S", "She"], ["AUX", "was"], ["NOT", "n't"], ["R", "happy"], ["P", "."]],
+        "?": [["AUX", "Was"], ["S", "she"], ["R", "happy"], ["P", "?"]] },
+        why: { "+": "<b>was</b> — це саме дієслово «бути» в минулому. Йому ніхто не потрібен.",
+          "-": "<b>was</b> сам бере <span class=\"c-neg\">not</span>: was + not = <b>wasn't</b>. Помічник didn't не потрібен.",
+          "?": "<b>was</b> сам перестрибує на початок — і речення вже питання." } },
+      { id: "v", title: "З іншими дієсловами", st: {
+        "+": [["S", "She"], ["V", "play"], ["ED", "ed"], ["R", "tennis"], ["P", "."]],
+        "-": [["S", "She"], ["AUX", "did"], ["NOT", "n't"], ["V", "play"], ["R", "tennis"], ["P", "."]],
+        "?": [["AUX", "Did"], ["S", "she"], ["V", "play"], ["R", "tennis"], ["P", "?"]] },
+        why: { "+": "<b>play</b> отримує хвостик <span class=\"c-end\">-ed</span> — так видно, що це минуле.",
+          "-": "<b>play</b> так не вміє: не можна сказати «played not». Приходить помічник <span class=\"c-aux\">did</span> і <b>забирає -ed собі</b> в мішечок. Тому play — знову без -ed.",
+          "?": "<span class=\"c-aux\">Did</span> стає першим і несе минуле. <b>play</b> — без -ed: минуле показуємо лише один раз." } },
+    ];
+    const GLUE = new Set(["NOT", "ED", "P"]);
+    const CLS = { AUX: "c-aux", NOT: "c-neg", ED: "c-end" };
+    const box = document.getElementById("why");
+    box.innerHTML = ROWS.map((r) => `<div class="tf" data-r="${r.id}"><div class="tf-head"><h3>${r.title}</h3>
+      <div class="seg">${["+", "-", "?"].map((m) => `<button type="button" data-m="${m}">${m === "+" ? "+ ствердження" : m === "-" ? "− заперечення" : "? питання"}</button>`).join("")}</div></div>
+      <div class="tf-stage"><div class="tf-hero"></div><div class="tf-line"></div></div><p class="tf-why"></p></div>`).join("");
+    const draw = (row, r, m, animate) => {
+      const line = row.querySelector(".tf-line");
+      const before = {};
+      if (animate) line.querySelectorAll(".tok").forEach((t) => { before[t.dataset.k] = t.getBoundingClientRect(); });
+      const toks = r.st[m];
+      line.innerHTML = toks.map(([k, w], n) => `<span class="tok ${CLS[k] || ""} ${toks[n + 1] && GLUE.has(toks[n + 1][0]) ? "glue" : ""}" data-k="${k}">${w}</span>`).join("");
+      row.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === m));
+      row.querySelector(".tf-why").innerHTML = r.why[m];
+      const aux = toks.find(([k]) => k === "AUX");
+      row.querySelector(".tf-hero").innerHTML = heroSvg(aux ? aux[1].toLowerCase() + (m === "-" ? "n't" : "") : r.id === "v" ? "-ed" : "was", aux ? T2 : T1,
+        r.id === "v" && m !== "+" ? "hold" : "wave", undefined, r.id === "v" && m !== "+" ? DID : r.id === "be" ? WAS : {});
+      if (!animate) return;
+      jump(row.querySelector(".tf-hero .hh"));
+      line.querySelectorAll(".tok").forEach((t) => {
+        const o = before[t.dataset.k], n = t.getBoundingClientRect();
+        if (o) t.animate([{ transform: `translate(${o.left - n.left}px, ${o.top - n.top}px)` }, { transform: "none" }], { duration: 550, easing: "cubic-bezier(.3,1.2,.4,1)" });
+        else t.animate([{ transform: "translateY(-26px) scale(.5)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 500, delay: 150, easing: "ease-out", fill: "backwards" });
+      });
+      // -ed «летить» у мішечок до did
+      if (before.ED && !line.querySelector('[data-k="ED"]')) {
+        const aux = line.querySelector('[data-k="AUX"]').getBoundingClientRect(), st = row.querySelector(".tf-stage").getBoundingClientRect();
+        const g = document.createElement("span"); g.className = "tok c-end ghost"; g.textContent = "ed";
+        g.style.left = before.ED.left - st.left + "px"; g.style.top = before.ED.top - st.top + "px";
+        row.querySelector(".tf-stage").appendChild(g);
+        g.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${aux.left - before.ED.left}px, ${aux.top - before.ED.top - 30}px) scale(.6)`, opacity: 0 }], { duration: 650, easing: "ease-in" }).onfinish = () => g.remove();
+      }
+    };
+    ROWS.forEach((r) => {
+      const row = box.querySelector(`.tf[data-r="${r.id}"]`);
+      draw(row, r, "+", false);
+      row.querySelector(".seg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) draw(row, r, b.dataset.m, true); });
+    });
+  });
+
+  // ---------- КОМІКС ----------
+  const FR = {
+    walk: () => `<svg class="ill" viewBox="0 0 220 130" ${SVGA}><rect width="220" height="130" fill="#fff5ec" stroke="none"/><rect y="100" width="220" height="30" fill="#e9e3ef" stroke="none"/>
+      <rect x="150" y="36" width="54" height="64" fill="${C.lav}"/>${[50, 66, 82].map((y) => `<rect x="160" y="${y - 6}" width="12" height="9" fill="#fff"/><rect x="182" y="${y - 6}" width="12" height="9" fill="#fff"/>`).join("")}
+      ${txt(177, 30, "OFFICE", 10)}<g style="--c:${T1}">${B(70, 102, "", { arms: "wave", s: 1.1 })}</g><path d="M30 92 h-16 M34 82 h-12" stroke-width="2" opacity=".5"/></svg>`,
+    work: () => `<svg class="ill" viewBox="0 0 220 130" ${SVGA}><rect width="220" height="130" fill="#f1f4ff" stroke="none"/>
+      <g style="--c:${T1}">${B(110, 96, "", { arms: "hold", s: 1.05, legs: false })}</g><rect x="40" y="86" width="140" height="10" rx="3" fill="${C.wood}"/><path d="M56 96 V126 M164 96 V126" stroke-width="3"/>
+      <path d="M126 86 l6 -24 h34 l-6 24z" fill="#cfd6ea"/><circle cx="183" cy="34" r="14" fill="#fff"/><path d="M183 26 v9 l6 3"/></svg>`,
+    cook: () => `<svg class="ill" viewBox="0 0 220 130" ${SVGA}><rect width="220" height="130" fill="#fff3f0" stroke="none"/>
+      <rect x="120" y="86" width="80" height="44" fill="#fff"/><rect x="116" y="80" width="88" height="8" rx="3" fill="${C.grey}"/>
+      <path d="M140 80 v-16 h40 v16z" fill="${C.peach}"/><path d="M136 64 h48"/><path d="M150 56 q-4 -7 0 -14 M168 56 q-4 -7 0 -14" opacity=".45"/>
+      <g style="--c:${T1}">${B(76, 128, "", { arms: "hold", s: 1.1, hat: "chef" })}</g></svg>`,
+    tv: () => `<svg class="ill" viewBox="0 0 220 130" ${SVGA}><rect width="220" height="130" fill="#f6f0ff" stroke="none"/>
+      <rect x="140" y="30" width="66" height="46" rx="6" fill="${C.lavD}"/><rect x="146" y="36" width="54" height="34" rx="3" fill="#bfe3ff"/><path d="M164 76 l-6 14 M182 76 l6 14"/>
+      <path d="M20 118 v-26 q0 -8 8 -8 h70 q8 0 8 8 v26z" fill="${C.pink}"/><g style="--c:${T1}">${B(62, 104, "", { arms: "wave", s: 1, legs: false })}</g>
+      <rect x="14" y="100" width="98" height="18" rx="8" fill="${C.pinkD}" opacity=".7"/></svg>`,
+  };
+  const COMIC = [["walk", "He <b>walk<span class=\"c-end\">ed</span></b> to work."], ["work", "He <b>work<span class=\"c-end\">ed</span></b> all day."],
+    ["cook", "He <b>cook<span class=\"c-end\">ed</span></b> dinner."], ["tv", "He <b>watch<span class=\"c-end\">ed</span></b> TV and <b>relax<span class=\"c-end\">ed</span></b>."]];
+  run(() => {
+    const box = document.getElementById("comic");
+    box.innerHTML = COMIC.map(([k, t], i) => `<figure class="cf"><span class="cf-n">${i + 1}</span>${FR[k]()}<figcaption>${t}</figcaption></figure>`).join("");
+    box.addEventListener("click", (e) => { const f = e.target.closest(".cf"); if (f) f.querySelectorAll("g[style]").forEach(jump); });
+  });
+
+  // ---------- ЩО СТАЛОСЯ ВЧОРА? (сцена) ----------
+  function yesterdayScene(root) {
+    const H = [
+      { k: "balloons", x: 104, y: 46, q: "We ___ Anna's birthday.", opts: ["celebrated", "celebrate", "celebrateed"], a: 0, why: "celebrate закінчується на -e: + d" },
+      { k: "umbrella", x: 460, y: 168, q: "It ___ in the evening.", opts: ["rainned", "rained", "rain"], a: 1, why: "rain + ed" },
+      { k: "guitar", x: 546, y: 168, q: "Tom ___ the guitar.", opts: ["played", "plaied", "play"], a: 0, why: "голосна + y: просто + ed" },
+      { k: "pans", x: 300, y: 146, q: "Dad ___ a big dinner.", opts: ["cooked", "cook", "cookd"], a: 0, why: "cook + ed" },
+      { k: "tv", x: 228, y: 48, q: "We ___ a funny film.", opts: ["watch", "watched", "watcht"], a: 1, why: "watch + ed" },
+      { k: "music", x: 372, y: 34, q: "Everybody ___ all night.", opts: ["danceed", "danced", "dance"], a: 1, why: "dance закінчується на -e: + d" },
+    ];
+    const art = `<svg class="ill ys-svg" viewBox="0 0 600 260" ${SVGA}>
+      <rect width="600" height="210" fill="#fbf6ff" stroke="none"/><rect y="210" width="600" height="50" fill="${C.pap}" stroke="none"/><path d="M0 210 H600" opacity=".3"/>
+      <path d="M40 20 q40 30 80 0 q40 30 80 0 q40 30 80 0 q40 30 80 0" stroke-opacity=".5"/>
+      <ellipse cx="62" cy="72" rx="14" ry="18" fill="${C.pinkD}"/><ellipse cx="86" cy="64" rx="14" ry="18" fill="${C.yellow}"/><path d="M62 90 q4 30 -4 70 M86 82 q-4 40 4 80"/>
+      <rect x="140" y="52" width="80" height="56" rx="6" fill="${C.lavD}"/><rect x="147" y="59" width="66" height="42" rx="3" fill="#bfe3ff"/>${txt(180, 85, "😄", 18)}<path d="M170 108 l-8 16 M190 108 l8 16"/>
+      <rect x="216" y="168" width="70" height="42" fill="#fff"/><rect x="212" y="162" width="78" height="8" rx="3" fill="${C.grey}"/><path d="M228 162 v-10 h24 v10z M258 162 v-8 h20 v8z" fill="${C.peach}"/>
+      <path d="M300 60 v-30 l14 -4 v28" stroke-width="2"/><circle cx="296" cy="62" r="5" fill="${L}"/><circle cx="310" cy="56" r="5" fill="${L}"/>${txt(346, 52, "♪ ♫", 22, "#9B6FD6")}
+      <path d="M410 214 l14 -46" stroke-width="2.4"/><path d="M398 178 q26 -22 52 0z" fill="#3b9be0"/><path d="M404 222 q4 6 0 10 M416 226 q4 6 0 10" stroke="#3b9be0" stroke-width="2"/>
+      <path d="M500 214 l30 -70" stroke-width="2.4"/><ellipse cx="500" cy="200" rx="22" ry="16" fill="${C.wood}" transform="rotate(-24 500 200)"/><circle cx="502" cy="198" r="5" fill="${L}"/>
+      ${H.map((h, n) => `<g class="ys-hot" data-n="${n}" tabindex="0" role="button" aria-label="Підказка ${n + 1}"><circle cx="${h.x}" cy="${h.y}" r="13" class="ys-ring"/><text x="${h.x}" y="${h.y + 4.5}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="13" fill="#fff" stroke="none" class="ys-mark">?</text></g>`).join("")}</svg>`;
+    root.innerHTML = `<div class="gm"><div class="gm-top"><span class="gm-title">Що сталося вчора? Кімната після свята</span><span class="gm-prog" id="ysProg"></span></div>
+      ${art}<div id="ysQ"><p class="muted">Торкнись знаку «?» у кімнаті — і склади речення про вчорашній вечір.</p></div></div>`;
+    let done = 0;
+    const prog = () => { root.querySelector("#ysProg").textContent = `розгадано ${done} / ${H.length}`; };
+    prog();
+    const open = (n) => {
+      const h = H[n], q = root.querySelector("#ysQ");
+      q.innerHTML = `<div class="g-text">${esc(h.q).replace("___", '<span class="gap">?</span>')}</div><div class="opts">${h.opts.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o}</button>`).join("")}</div><div class="ys-fb"></div>`;
+      q.querySelector(".opts").addEventListener("click", (e) => {
+        const b = e.target.closest(".opt"); if (!b) return;
+        if (+b.dataset.k === h.a) {
+          b.classList.add("right"); q.querySelector(".gap").textContent = h.opts[h.a];
+          const g = root.querySelector(`.ys-hot[data-n="${n}"]`);
+          if (!g.classList.contains("solved")) { g.classList.add("solved"); g.querySelector(".ys-mark").textContent = "✓"; done++; prog(); }
+          q.querySelector(".ys-fb").innerHTML = `<div class="g-fb good">Так! ${h.why}${done === H.length ? " · Усю історію розгадано!" : ""}</div>`;
+        } else { b.classList.add("wrong"); q.querySelector(".ys-fb").innerHTML = `<div class="g-fb bad">Не зовсім.<small>Підказка: ${h.why}</small></div>`; }
+      });
+    };
+    root.querySelector(".ys-svg").addEventListener("click", (e) => { const g = e.target.closest(".ys-hot"); if (g) open(+g.dataset.n); });
+    root.querySelector(".ys-svg").addEventListener("keydown", (e) => { const g = e.target.closest(".ys-hot"); if (g && e.key === "Enter") open(+g.dataset.n); });
+  }
+
+  // ---------- ІГРИ ----------
   run(() => {
     const Q = [
       ["I ___ at home last night.", ["was", "were"], 0, "I → was"],
@@ -231,46 +369,60 @@
       ["We ___ at the party for very long.", ["didn't stay", "didn't stayed"], 0, "після didn't — без -ed"],
       ["They ___ the game. Yes, they won!", ["played", "plaied"], 0, "голосна + y: просто + ed"],
       ["Where ___ you at ten o'clock?", ["was", "were"], 1, "you → were"],
-    ];
-    const box = document.getElementById("gameBox"), score = document.getElementById("gScore");
-    let st;
-    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    function start() { st = { list: shuffle(Q.slice()).slice(0, 10), i: 0, ok: 0, miss: [] }; ask(); }
-    function ask() {
-      if (st.i >= st.list.length) return end();
-      const [s, opts] = st.list[st.i];
-      score.textContent = `${st.i + 1} / ${st.list.length} · правильно ${st.ok}`;
-      box.innerHTML = `<div class="g-q">${heroSvg("?", T1, "up")}<div class="g-text">${esc(s).replace("___", '<span class="gap">?</span>')}</div></div>
-        <div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="gFb"></div>`;
-    }
-    function end() {
-      score.textContent = "";
-      box.innerHTML = `<div class="g-end">${heroSvg(st.ok >= 8 ? "yes!" : "was", T1, "up")}<span class="big">${st.ok} / ${st.list.length}</span>
-        <p>${st.ok === st.list.length ? "Ідеально!" : st.ok >= 7 ? "Дуже добре!" : "Ще трохи практики — і все вийде."}</p>
-        ${st.miss.length ? `<div class="mist" style="width:100%;text-align:left">${st.miss.map(([s, o, r, w]) => `<div class="m"><span class="yes">${esc(s.replace("___", o[r]))}</span><span class="why">${esc(w)}</span></div>`).join("")}</div>` : ""}
-        <button type="button" class="go" id="gAgain">Ще раз</button></div>`;
-      jump(box.querySelector(".hh"));
-      document.getElementById("gAgain").addEventListener("click", start);
-    }
-    box.addEventListener("click", (e) => {
-      const b = e.target.closest(".opt"); if (!b || box.dataset.lock === "1") return;
-      const q = st.list[st.i], [s, opts, r, why] = q, i = +b.dataset.i;
-      const fb = document.getElementById("gFb");
-      if (i === r) {
-        box.dataset.lock = "1";
-        b.classList.add("right");
-        if (!q.missed) st.ok++;
-        box.querySelector(".gap").textContent = opts[r];
-        fb.innerHTML = `<div class="g-fb good">Так! ${esc(why)}</div>`;
-        jump(box.querySelector(".hh"));
-        setTimeout(() => { box.dataset.lock = "0"; st.i++; ask(); }, 1200);
-      } else {
-        b.classList.add("wrong");
-        if (!q.missed) { q.missed = true; st.miss.push(q); }
-        fb.innerHTML = `<div class="g-fb bad">Не зовсім.<small>Підказка: ${esc(why)}</small></div>`;
-      }
-    });
-    start();
+    ].map(([q, opts, a, why]) => ({ q, opts, a, why }));
+    const pic = (k) => FR[k]();
+    Games.tabs(document.getElementById("gameTabs"), [
+      { name: "Обери правильне", desc: "Встав пропущене слово.", run: (b) => Games.choice(b, { items: Q, color: T1, hero: "?" }) },
+      { name: "Склади речення", desc: "Торкайся слів по черзі, щоб скласти речення. Торкнись слова в реченні, щоб забрати його назад.", run: (b) => Games.build(b, { color: T2, hero: "did", items: [
+        { words: ["Did", "you", "watch", "the film", "?"], ua: "Ти дивилась фільм?", why: "Did + хто + дієслово без -ed" },
+        { words: ["She", "didn't", "like", "the food", "."], ua: "Їй не сподобалась їжа.", why: "didn't + дієслово без -ed" },
+        { words: ["Were", "you", "at home", "last night", "?"], ua: "Ти була вдома вчора ввечері?", why: "were стає першим" },
+        { words: ["I", "wasn't", "tired", "."], ua: "Я не була втомлена.", why: "was + not = wasn't" },
+        { words: ["We", "played", "the guitar", "yesterday", "."], ua: "Ми грали на гітарі вчора.", why: "play + ed" },
+        { words: ["Where", "were", "you", "at ten o'clock", "?"], ua: "Де ти була о десятій?", why: "питальне слово + were + хто" },
+        { words: ["They", "didn't", "stay", "at the party", "."], ua: "Вони не залишились на вечірці.", why: "didn't + stay (без -ed)" },
+        { words: ["Did", "he", "call", "you", "?"], ua: "Він тобі дзвонив?", why: "Did + хто + дієслово" },
+      ] }) },
+      { name: "Знайди помилку", desc: "У кожному реченні одна помилка. Знайди її!", run: (b) => Games.fix(b, { color: "var(--neg)", hero: "oops", items: [
+        { words: ["I", "didn't", "played", "tennis."], bad: 2, good: "play", why: "після didn't — без -ed" },
+        { words: ["You", "was", "late."], bad: 1, good: "were", why: "you → were" },
+        { words: ["She", "studyed", "a lot."], bad: 1, good: "studied", why: "приголосна + y → ied" },
+        { words: ["Did", "you", "watched", "the film?"], bad: 2, good: "watch", why: "після did — без -ed" },
+        { words: ["They", "arriveed", "early."], bad: 1, good: "arrived", why: "-e → лише d" },
+        { words: ["Was", "they", "happy?"], bad: 0, good: "Were", why: "they → were" },
+        { words: ["I", "didn't", "was", "at home."], bad: 1, good: "wasn't", hint: "", why: "з was не потрібне didn't: I wasn't at home" },
+        { words: ["We", "visit", "Grandma", "last summer."], bad: 1, good: "visited", why: "last summer — минуле: visit + ed" },
+      ] }) },
+      { name: "Машина часу", desc: "Відправ речення у вчора: обери правильну форму.", run: (b) => Games.choice(b, { color: T1, hero: "was", items: [
+        { pre: "Зараз: I am happy.", q: "Yesterday I ___ happy.", opts: ["was", "were", "am"], a: 0, why: "am → was" },
+        { pre: "Зараз: They are at home.", q: "Last night they ___ at home.", opts: ["was", "were", "are"], a: 1, why: "are → were" },
+        { pre: "Зараз: She plays tennis.", q: "Last Sunday she ___ tennis.", opts: ["plays", "played", "playd"], a: 1, why: "play + ed" },
+        { pre: "Зараз: We don't watch TV.", q: "Last night we ___ TV.", opts: ["didn't watch", "don't watched", "didn't watched"], a: 0, why: "don't → didn't, дієслово без -ed" },
+        { pre: "Зараз: Do you like coffee?", q: "___ you like coffee as a child?", opts: ["Did", "Do", "Were"], a: 0, why: "Do → Did" },
+        { pre: "Зараз: He isn't tired.", q: "He ___ tired yesterday.", opts: ["wasn't", "weren't", "didn't"], a: 0, why: "isn't → wasn't" },
+        { pre: "Зараз: I study English.", q: "Last year I ___ English.", opts: ["studyed", "studied", "studies"], a: 1, why: "y → ied" },
+        { pre: "Зараз: We live in Kyiv.", q: "In 2020 we ___ in Lviv.", opts: ["lived", "liveed", "live"], a: 0, why: "live + d" },
+      ] }) },
+      { name: "Пари", desc: "Знайди пари: дієслово і його форма в минулому.", run: (b) => Games.match(b, { pairs: [["play", "played"], ["study", "studied"], ["live", "lived"], ["cry", "cried"], ["watch", "watched"], ["arrive", "arrived"], ["stay", "stayed"], ["am / is", "was"], ["are", "were"], ["try", "tried"]] }) },
+      { name: "Збери історію", desc: "Розстав події в тому порядку, як вони сталися.", run: (b) => Games.order(b, { stories: [
+        { title: "Звичайний день героя", steps: COMIC.map(([k, t]) => ({ t, pic: pic(k) })) },
+        { title: "Мій вечір", steps: [{ t: "I <b>finished</b> work at six." }, { t: "I <b>walked</b> to the shop." }, { t: "I <b>cooked</b> dinner." }, { t: "I <b>washed</b> the dishes." }] },
+        { title: "Поїздка до Львова", steps: [{ t: "We <b>booked</b> a hotel." }, { t: "We <b>packed</b> our bags." }, { t: "We <b>arrived</b> in Lviv." }, { t: "We <b>visited</b> the old town." }] },
+      ] }) },
+      { name: "Постав на шкалу", desc: "Коли це відбувається: у минулому, зараз чи в майбутньому?", run: (b) => Games.zones(b, { items: [
+        { s: "I was tired yesterday.", zone: "past", why: "was + yesterday" },
+        { s: "She is at work now.", zone: "now", why: "is + now" },
+        { s: "We will visit Grandma tomorrow.", zone: "future", why: "will + tomorrow" },
+        { s: "They watched a film last night.", zone: "past", why: "-ed + last night" },
+        { s: "I am happy today.", zone: "now", why: "am — зараз" },
+        { s: "Did you call Helen?", zone: "past", why: "Did — питання про минуле" },
+        { s: "He will be late.", zone: "future", why: "will — майбутнє" },
+        { s: "We weren't at home on Monday.", zone: "past", why: "weren't — минуле" },
+        { s: "I'm reading a book right now.", zone: "now", why: "right now — саме зараз" },
+        { s: "It will rain next week.", zone: "future", why: "will + next week" },
+      ] }) },
+      { name: "Що сталося вчора?", desc: "Кімната після свята. Розгадай, що тут відбувалося.", run: yesterdayScene },
+    ]);
   });
 
   // ---------- стрибки в прикладах + Перевір себе ----------

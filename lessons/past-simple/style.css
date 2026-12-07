@@ -172,3 +172,47 @@ body.quiz .prep:not(.shown)::after{content:"?";position:absolute;inset:0;color:#
   .b-row > span{min-width:0;flex-basis:100%}
 }
 @media (prefers-reduced-motion:reduce){.hop .bd,.m-res,.sent,.opt.wrong{animation:none}}
+
+/* подорож у часі */
+.toy{padding:14px 16px;display:grid;gap:8px}
+.toy h3{font-size:1.15rem;font-weight:900}
+.toy svg{display:block;width:100%;height:auto}
+.toy-h{transition:transform .6s cubic-bezier(.3,1.2,.4,1)}
+.toy-ctl{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--muted)}
+.toy-ctl input{flex:1;accent-color:var(--t1);height:28px}
+.toy-out{display:grid;gap:2px;min-height:96px}
+.toy-out b{font-size:1.45rem}
+.toy-lab{font-size:.78rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* чому так */
+.legend{font-weight:700;background:rgba(255,255,255,.7);border-radius:12px;padding:8px 12px}
+#why{display:grid;gap:12px}
+.tf{background:rgba(255,255,255,.78);border-radius:18px;padding:14px;display:grid;gap:10px}
+.tf-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tf-head h3{font-size:1.1rem;font-weight:900}
+.tf-stage{position:relative;display:flex;align-items:center;gap:14px;min-height:96px;background:#fff;border-radius:14px;padding:8px 14px}
+.tf-hero svg{width:80px;height:84px;display:block}
+.tf-line{display:flex;flex-wrap:wrap;align-items:baseline;font-size:2rem;font-weight:900}
+.tok{display:inline-block;margin-right:.3em;will-change:transform}
+.tok.glue{margin-right:0}
+.tok.ghost{position:absolute;margin:0;font-size:2rem;pointer-events:none}
+.tf-why{font-weight:600;line-height:1.5;min-height:3em}
+.never{background:#fff0f2;border-radius:12px;padding:10px 14px;font-weight:700}
+.never s{color:#b0475a}
+
+/* комікс */
+.comic{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.cf{position:relative;margin:0;background:#fff;border-radius:16px;padding:8px;box-shadow:0 4px 14px rgba(80,60,120,.08);cursor:pointer}
+.cf svg{display:block;width:100%;height:auto;border-radius:10px}
+.cf figcaption{font-weight:700;font-size:1.05rem;padding:8px 4px 2px}
+.cf-n{position:absolute;top:-8px;left:-8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--t1);z-index:1}
+
+/* що сталося вчора */
+.ys-svg{display:block;width:100%;height:auto;border-radius:14px;background:#fff}
+.ys-hot{cursor:pointer;outline:none}
+.ys-ring{fill:var(--t2);stroke:#fff;stroke-width:3;opacity:.9;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.ys-hot.solved .ys-ring{fill:#3fae6e;animation:none}
+.ys-hot:focus-visible .ys-ring{stroke:var(--ink)}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@media (max-width:640px){.tf-line{font-size:1.4rem}.tok.ghost{font-size:1.4rem}.toy-out b{font-size:1.15rem}}
+@media (prefers-reduced-motion:reduce){.toy-h{transition:none}.ys-ring{animation:none}}

@@ -107,7 +107,7 @@ function B(x, y, w, o = {}) {
     ${o.shape === "fish" ? eye(eyes[0]) : eye(eyes[0]) + eye(-eyes[0])}
     ${mouth && !o.oh ? `<path d="${mouth}" stroke="#fff" stroke-width="1.6"/>` : ""}
     ${o.oh ? `<ellipse cx="0" cy="-27" rx="2.6" ry="3" fill="${L}" stroke="#fff" stroke-width="1"/>` : ""}
-    <text class="wd-t" x="${o.shape === "fish" ? 2 : 0}" y="${ty}" font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="12.5" fill="#fff" stroke="none" text-anchor="middle">${w}</text>
+    <text class="wd-t" x="${o.shape === "fish" ? 2 : 0}" y="${ty}" font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="${o.fs || (String(w).length > 5 ? 9.5 : String(w).length > 4 ? 11 : 12.5)}" fill="#fff" stroke="none" text-anchor="middle">${w}</text>
     <text class="wd-q" x="${o.shape === "fish" ? 2 : 0}" y="${ty}" font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="12.5" stroke="none" text-anchor="middle">?</text>
     ${hat}${o.extra || ""}
   </g></g>`;
@@ -115,3 +115,16 @@ function B(x, y, w, o = {}) {
 // пляма-точка під ногами (AT)
 const Spot = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="22" ry="5" class="as al" stroke-width="1.6"/>`;
 
+
+// ===== Характери героїв: аксесуари, які передають «роль» слова =====
+// Використання: B(x, y, "was", { arms: "hold", closed: true, extra: ACC.clock })
+const ACC = {
+  // was / were — «вчорашній»: тримає годинник
+  clock: `<circle cx="-27" cy="-9" r="8" fill="#fff"/><path d="M-27 -14 v5 l4 2" stroke-width="1.6"/><path d="M-31 -18 l-3 -3 M-23 -18 l3 -3" stroke-width="1.4"/>`,
+  // will — дивиться в майбутнє через бінокль
+  binoculars: `<rect x="-14" y="-40" width="11" height="12" rx="4" fill="${L}"/><rect x="3" y="-40" width="11" height="12" rx="4" fill="${L}"/><path d="M-3 -34 h6" stroke-width="3"/><circle cx="-8.5" cy="-34" r="2.6" fill="#bfe3ff" stroke="none"/><circle cx="8.5" cy="-34" r="2.6" fill="#bfe3ff" stroke="none"/>`,
+  // didn't / did — забрав «-ed» собі в мішечок
+  sack: `<path d="M30 -38 q-8 2 -8 12 q0 10 12 10 q12 0 12 -10 q0 -10 -8 -12z" fill="#ffd9b8"/><path d="M30 -38 l2 -4 l4 0 l2 4" stroke-width="1.6"/><text x="34" y="-22" font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="8.5" fill="#c2410c" stroke="none" text-anchor="middle">-ed</text>`,
+  // am / is — «зараз»: маленька позначка now
+  now: `<rect x="-14" y="-60" width="28" height="11" rx="5.5" fill="#fff"/><text x="0" y="-51.6" font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="8" fill="${L}" stroke="none" text-anchor="middle">now</text>`,
+};

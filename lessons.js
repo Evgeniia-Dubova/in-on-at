@@ -5,10 +5,12 @@
 //   section — розділ (Граматика, Лексика, Розмова…);  topic — підрозділ
 //   glyph   — короткий напис на значку;  color — колір значка
 //   tags    — позначки для фільтра;  has — що є в уроці
+//   cover   — «одна картинка уроку» (inonat | box | timeline), необов'язково
 // Порядок у списку = порядок на сайті (нові можна дописувати вгору або вниз).
 window.LESSONS = [
   {
     slug: "in-on-at",
+    cover: "inonat",
     title: "In / On / At",
     sub: "Прийменники місця: де саме знаходиться щось",
     section: "Граматика",
@@ -20,6 +22,7 @@ window.LESSONS = [
   },
   {
     slug: "prepositions-of-place",
+    cover: "box",
     title: "Under, behind, between…",
     sub: "Інші прийменники місця: під, над, перед, позаду, між, поруч, навпроти",
     section: "Граматика",
@@ -31,6 +34,7 @@ window.LESSONS = [
   },
   {
     slug: "past-simple",
+    cover: "timeline",
     title: "Past Simple",
     sub: "Минулий час: was / were, дієслова з -ed, заперечення й питання",
     section: "Граматика",

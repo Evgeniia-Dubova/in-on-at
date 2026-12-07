@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b4d0ff">
+  <title>Повторення — English Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/base.css?v=9">
+  <link rel="stylesheet" href="../shared/games.css?v=9">
+  <style>
+    .topbar{margin-inline:16px}@media (min-width:1112px){.topbar{margin-inline:auto}}
+    .hero{padding:34px 0 16px;display:grid;gap:8px}
+    .hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:900}
+    .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+    .filters button{font:inherit;font-weight:800;cursor:pointer;border:1.5px solid var(--line);background:rgba(255,255,255,.8);color:var(--muted);padding:6px 14px;border-radius:999px}
+    .filters button[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:var(--aux)}
+    .stats{font-weight:700;color:var(--muted);margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <nav class="topbar glass"><a class="home-link" href="../">← Уроки</a><b>Повторення</b></nav>
+  <main class="wrap">
+    <header class="hero">
+      <h1>Повторення</h1>
+      <p class="muted">Питання з усіх уроків упереміш. Те, у чому ти помилялась, випадає частіше — поки не запам'ятається.</p>
+    </header>
+    <div class="filters" id="filters"></div>
+    <div id="box"></div>
+    <p class="stats" id="stats"></p>
+  </main>
+  <script src="../shared/heroes.js?v=9"></script>
+  <script src="../shared/games.js?v=9"></script>
+  <script src="../lessons.js?v=9"></script>
+  <script src="bank.js?v=9"></script>
+  <script>
+    const KEY = "en-notes-review";
+    const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+    const save = (m) => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch {} };
+    const id = (it) => it.lesson + "|" + it.q;
+    const lessons = (window.LESSONS || []).filter((l) => REVIEW_BANK.some((q) => q.lesson === l.slug));
+    let only = null;
+    const f = document.getElementById("filters");
+    f.innerHTML = `<button type="button" data-l="" aria-pressed="true">Усі уроки</button>` + lessons.map((l) => `<button type="button" data-l="${l.slug}" aria-pressed="false">${l.title}</button>`).join("");
+    f.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; only = b.dataset.l || null; f.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); start(); });
+    function pick() {
+      const m = load();
+      const pool = REVIEW_BANK.filter((q) => !only || q.lesson === only);
+      // вага: помилки ×3 + випадковість
+      return pool.map((q) => ({ q, w: (m[id(q)] || 0) * 3 + Math.random() * 2 })).sort((a, b) => b.w - a.w).slice(0, 10).map((x) => x.q);
+    }
+    function stats() {
+      const m = load(), hard = Object.values(m).filter((v) => v > 0).length;
+      document.getElementById("stats").textContent = hard ? `Питань, які варто повторити: ${hard}` : "Поки помилок немає — чудово!";
+    }
+    function start() {
+      Games.choice(document.getElementById("box"), { items: pick(), n: 10, color: "var(--aux)", hero: "?", onResult: (it, ok) => {
+        const m = load(), k = id(it); m[k] = Math.max(0, (m[k] || 0) + (ok ? -1 : 2)); save(m); stats();
+      } });
+      stats();
+    }
+    start();
+  </script>
+</body>
+</html>

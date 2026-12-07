@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="shared/base.css?v=4">
+  <link rel="stylesheet" href="shared/base.css?v=9">
   <style>
     /* шапка */
     .sitebar{position:sticky;top:12px;z-index:10;margin:12px 16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 14px;background:rgba(255,255,255,.62)}
@@ -70,6 +70,22 @@
     .mapbox svg{display:block;width:100%;min-width:560px;height:auto}
     .mapbox a text{cursor:pointer}
 
+    .review-btn{text-decoration:none;font-weight:900;font-size:.9rem;color:#fff;padding:7px 16px;border-radius:999px;background:linear-gradient(135deg,var(--on),var(--at) 55%,var(--in));box-shadow:0 6px 16px rgba(120,90,200,.25);white-space:nowrap}
+    .sec-title{font-size:1.4rem;font-weight:900;margin:28px 0 12px}
+    .tmap{margin-top:8px}
+    .tmap-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
+    .tmap-head h2{font-size:1.4rem;font-weight:900}
+    .tmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+    .tense{display:grid;gap:4px;padding:12px;border-radius:18px;background:var(--glass2);border:1px solid var(--stroke);text-decoration:none;color:inherit}
+    a.tense{box-shadow:var(--shadow);transition:transform .15s}
+    a.tense:hover{transform:translateY(-3px)}
+    .tense.soon{opacity:.62}
+    .tense svg{width:100%;height:auto;display:block;border-radius:10px;background:#fffaf5}
+    .tense b{font-size:1.05rem}
+    .tense span{font-size:.85rem;color:var(--muted);font-weight:700}
+    .tense em{font-style:normal;font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+    .cover-art{border-radius:14px;overflow:hidden;background:#fffaf5;margin:-2px -2px 2px}
+    .cover-art svg{display:block;width:100%;height:auto}
     .empty{padding:30px;text-align:center;color:var(--muted);font-weight:700}
     @media (max-width:760px){
       .hero{grid-template-columns:1fr}.heroes{max-width:220px;justify-self:center}
@@ -88,6 +104,7 @@
       <button type="button" data-v="book" aria-pressed="false">Книжка</button>
       <button type="button" data-v="map" aria-pressed="false">Мапа</button>
     </div>
+    <a class="review-btn" href="review/">Повторення</a>
     <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Пошук уроку…" aria-label="Пошук уроку"></label>
   </header>
 
@@ -99,11 +116,17 @@
       </div>
       <svg class="heroes ill" id="heroes" viewBox="-130 -82 260 92" aria-hidden="true"></svg>
     </section>
+    <section class="tmap" id="tmap">
+      <div class="tmap-head"><h2>Карта часів</h2><p class="muted">Кожен час має свій знак на шкалі. Вивчені відкриваються, решта з'являться згодом.</p></div>
+      <div class="tmap-grid" id="tmapGrid"></div>
+    </section>
+    <h2 class="sec-title">Уроки</h2>
     <div id="stage"></div>
   </main>
 
-  <script src="shared/heroes.js?v=4"></script>
-  <script src="lessons.js?v=4"></script>
+  <script src="shared/heroes.js?v=9"></script>
+  <script src="shared/timeline.js?v=9"></script>
+  <script src="lessons.js?v=9"></script>
   <script>
     const hs = document.getElementById("heroes");
     hs.setAttribute("stroke", L); hs.setAttribute("stroke-width", "1.6"); hs.setAttribute("stroke-linejoin", "round"); hs.setAttribute("stroke-linecap", "round"); hs.setAttribute("fill", "none");
@@ -118,6 +141,12 @@
     const href = (l) => `lessons/${encodeURIComponent(l.slug)}/`;
     const glyph = (l) => `<span class="glyph" style="--c:${esc(l.color)}">${esc(l.glyph || l.title.slice(0, 2))}</span>`;
     const tags = (l) => l.tags.length ? `<div class="tags">${l.tags.map((t) => `<span class="chip" style="--c:${esc(l.color)}">${esc(t)}</span>`).join("")}</div>` : "";
+    const SVGA = `stroke="${L}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"`;
+    const COVERS = {
+      inonat: () => `<svg class="ill" viewBox="-130 -86 260 96" ${SVGA}>${[["in", -80], ["on", 0], ["at", 80]].map(([a, x]) => `<g style="--c:var(--${a})">${B(x, 0, a, { arms: "wave", s: 1.2 })}</g>`).join("")}</svg>`,
+      box: () => `<svg class="ill" viewBox="0 0 260 96" ${SVGA}><rect y="80" width="260" height="16" fill="#ffedd5" stroke="none"/><rect x="95" y="20" width="70" height="44" rx="3" fill="rgba(200,225,255,.4)"/><rect x="90" y="14" width="80" height="7" rx="3" fill="${C.wood}"/><path d="M100 64 V82 M160 64 V82" stroke="${C.woodD}" stroke-width="4"/><g style="--c:#12b3a6">${B(130, 82, "", { arms: "wave", s: .62 })}</g><g style="--c:#9B6FD6">${B(205, 82, "", { arms: "wave", s: .62 })}</g></svg>`,
+      timeline: () => TL("point", { color: "#f2762e", w: 260, h: 96, label: "yesterday", extra: `<g style="--c:#f2762e">${B(90, 34, "was", { s: .55, extra: ACC.clock, closed: true })}</g>` }),
+    };
     const crumb = (l) => esc(l.section + (l.topic ? " › " + l.topic : ""));
 
     function filtered() {
@@ -137,6 +166,7 @@
         ${allTags.map((t) => `<button type="button" class="chip" data-tag="${esc(t)}" aria-pressed="${tag === t}">${esc(t)}</button>`).join("")}</div>` : "";
       return tf + `<div class="grid">${list.map((l) => `
         <a class="card" href="${href(l)}">
+          ${l.cover && COVERS[l.cover] ? `<div class="cover-art">${COVERS[l.cover]()}</div>` : ""}
           <div class="row">${glyph(l)}<span class="crumb">${crumb(l)}</span></div>
           <h2>${esc(l.title)}</h2><p>${esc(l.sub)}</p>${tags(l)}
         </a>`).join("")}
@@ -202,6 +232,12 @@
       const b = e.target.closest(".tree button"); if (b) { cur = +b.dataset.i; render(); }
     });
     render();
+    // карта часів
+    document.getElementById("tmapGrid").innerHTML = (window.TENSES || []).map((t) => {
+      const inner = `${TL(t.kind, { color: t.color, w: 300, h: 92 })}<b>${esc(t.name)}</b><span>${esc(t.ua)}</span><em style="--c:${t.color}">${t.slug ? "урок є →" : "скоро"}</em>`;
+      return t.slug ? `<a class="tense" href="lessons/${t.slug}/">${inner}</a>` : `<div class="tense soon">${inner}</div>`;
+    }).join("");
+    document.getElementById("tmapGrid").addEventListener("pointerover", (e) => { const t = e.target.closest(".tense"); if (t && !t.contains(e.relatedTarget)) { const s = t.querySelector(".tl"); s.classList.remove("play"); void s.getBoundingClientRect(); s.classList.add("play"); } });
   </script>
 </body>
 </html>

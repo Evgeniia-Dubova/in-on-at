@@ -9,8 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../shared/base.css?v=7">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="../../shared/base.css?v=9">
+  <link rel="stylesheet" href="../../shared/games.css?v=9">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
@@ -19,7 +20,7 @@
     <a class="home-link" href="../../">← Уроки</a>
     <span class="tb-title">Past Simple</span>
     <span class="tb-links">
-      <a href="#use">Коли</a><a href="#be">was / were</a><a href="#verbs">-ed</a><a href="#build">Конструктор</a><a href="#mistakes">Помилки</a><a href="#game">Гра</a>
+      <a href="#use">Коли</a><a href="#be">was / were</a><a href="#verbs">-ed</a><a href="#build">Конструктор</a><a href="#why-sec">Чому так</a><a href="#mistakes">Помилки</a><a href="#game">Ігри</a>
     </span>
     <label class="toggle" title="Сховати ключові слова в прикладах">
       <input type="checkbox" id="quizMode"><span class="track"><span class="thumb"></span></span><span class="toggle-label">Перевір себе</span>
@@ -32,6 +33,7 @@
       <h1>Past Simple: що вже було</h1>
       <p class="big-idea">Past Simple — про те, що <b>сталося і закінчилось</b> у минулому: вчора, минулого тижня, коли я була дитиною.</p>
       <div class="timeline glass" id="timeline"></div>
+      <div class="toy glass" id="toyWrap"><h3>Подорож у часі</h3><p class="muted">Посунь повзунок: вчора → зараз → завтра. Дивись, що змінюється в реченні.</p><div id="toy"></div></div>
     </header>
 
     <!-- КОЛИ ВЖИВАЄМО -->
@@ -42,6 +44,13 @@
       <h3 class="sub-h">Зараз чи тоді?</h3>
       <p class="muted">Торкнись картки — побачиш, як те саме речення звучить у минулому.</p>
       <div class="flips" id="flips"></div>
+    </section>
+
+    <!-- КОМІКС -->
+    <section class="glass l-block">
+      <h2>Історія в картинках: учорашній день героя</h2>
+      <p class="muted">Past Simple — мова історій: дії одна за одною, і всі вже закінчились.</p>
+      <div class="comic" id="comic"></div>
     </section>
 
     <!-- WAS / WERE -->
@@ -81,6 +90,17 @@
       <div class="builder" id="builder"></div>
     </section>
 
+    <!-- ЧОМУ ТАК -->
+    <section id="why-sec" class="glass l-block">
+      <h2>Чому з was / were немає didn't?</h2>
+      <p><b>was / were</b> — це саме дієслово «бути». Воно «сильне»: <b>саме</b> бере <span class="c-neg">not</span> і <b>саме</b> стає першим у питанні. Так само, як am / is / are зараз: <i>I am not… / Am I…?</i></p>
+      <p>Інші дієслова (play, watch, like) так не вміють. Їм потрібен помічник <span class="c-aux">did</span>. А did <b>забирає минуле (-ed) собі</b>, тому основне дієслово повертається без -ed. Минуле в реченні показуємо <b>лише один раз</b>.</p>
+      <p class="legend"><span class="c-aux">сині</span> — допоміжні слова (was, were, did) · <span class="c-end">помаранчеві</span> — закінчення (-ed) · <span class="c-neg">червоні</span> — not</p>
+      <p class="muted">Перемикай + / − / ? і дивись, як слова переставляються.</p>
+      <div id="why"></div>
+      <div class="never"><b>Ніколи разом:</b> <s>I didn't was</s> → <b>I wasn't</b> · <s>Did you were</s> → <b>Were you</b></div>
+    </section>
+
     <!-- ПОМИЛКИ -->
     <section id="mistakes" class="glass l-block">
       <h2>Типові помилки початківців</h2>
@@ -93,14 +113,16 @@
       <div class="cheat" id="cheat"></div>
     </section>
 
-    <!-- ГРА -->
+    <!-- ІГРИ -->
     <section id="game" class="glass l-block">
-      <div class="g-head"><h2>Гра: обери правильне</h2><span class="g-score" id="gScore"></span></div>
-      <div class="game" id="gameBox"></div>
+      <h2>Ігри</h2>
+      <div id="gameTabs"></div>
     </section>
   </main>
 
-  <script src="../../shared/heroes.js?v=7"></script>
-  <script src="lesson.js?v=7"></script>
+  <script src="../../shared/heroes.js?v=9"></script>
+  <script src="../../shared/timeline.js?v=9"></script>
+  <script src="../../shared/games.js?v=9"></script>
+  <script src="lesson.js?v=9"></script>
 </body>
 </html>

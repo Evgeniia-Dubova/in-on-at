@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="shared/base.css?v=18">
+  <link rel="stylesheet" href="shared/base.css?v=21">
   <style>
     /* шапка */
     .sitebar{position:sticky;top:12px;z-index:10;margin:12px 16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 14px;background:rgba(255,255,255,.62)}
@@ -75,7 +75,24 @@
     .tmap{margin-top:8px}
     .tmap-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
     .tmap-head h2{font-size:1.4rem;font-weight:900}
-    .tmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+    .tline{padding:10px 12px;overflow-x:auto}
+    .tline svg{display:block;width:100%;min-width:620px;height:auto}
+    .tline a{cursor:pointer}
+    .tline .mk{transition:opacity .2s}
+    .tline.hl .mk{opacity:.18}
+    .tline.hl .mk.on{opacity:1}
+    .tline .mk.soon{opacity:.38}
+    .tline.hl .mk.soon.on{opacity:.8}
+    .tline.hl .mk.soon:not(.on){opacity:.12}
+    .tlegend{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
+    .tl-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--stroke);text-decoration:none;color:inherit}
+    a.tl-item{box-shadow:var(--shadow);transition:transform .15s}
+    a.tl-item:hover{transform:translateY(-2px)}
+    .tl-item.soon{opacity:.6}
+    .tl-item svg{width:46px;height:28px;flex:none}
+    .tl-item b{display:block;font-size:.95rem}
+    .tl-item span{font-size:.8rem;color:var(--muted);font-weight:700}
+    .tl-item em{margin-left:auto;font-style:normal;font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--c);white-space:nowrap}
     .tense{display:grid;gap:4px;padding:12px;border-radius:18px;background:var(--glass2);border:1px solid var(--stroke);text-decoration:none;color:inherit}
     a.tense{box-shadow:var(--shadow);transition:transform .15s}
     a.tense:hover{transform:translateY(-3px)}
@@ -119,16 +136,17 @@
       <svg class="heroes ill" id="heroes" viewBox="-130 -82 260 92" aria-hidden="true"></svg>
     </section>
     <section class="tmap" id="tmap">
-      <div class="tmap-head"><h2>Карта часів</h2><p class="muted">Кожен час має свій знак і свій колір.</p></div>
-      <div class="tmap-grid" id="tmapGrid"></div>
+      <div class="tmap-head"><h2>Карта часів</h2><p class="muted">Усі часи на одній лінії. Кожен — своя фігура й свій колір.</p></div>
+      <div class="tline glass" id="tline"></div>
+      <div class="tlegend" id="tlegend"></div>
     </section>
     <h2 class="sec-title">Уроки</h2>
     <div id="stage"></div>
   </main>
 
-  <script src="shared/heroes.js?v=18"></script>
-  <script src="shared/timeline.js?v=18"></script>
-  <script src="lessons.js?v=18"></script>
+  <script src="shared/heroes.js?v=21"></script>
+  <script src="shared/timeline.js?v=21"></script>
+  <script src="lessons.js?v=21"></script>
   <script>
     const hs = document.getElementById("heroes");
     hs.setAttribute("stroke", L); hs.setAttribute("stroke-width", "1.6"); hs.setAttribute("stroke-linejoin", "round"); hs.setAttribute("stroke-linecap", "round"); hs.setAttribute("fill", "none");
@@ -237,12 +255,51 @@
       const b = e.target.closest(".tree button"); if (b) { cur = +b.dataset.i; render(); }
     });
     render();
-    // карта часів
-    document.getElementById("tmapGrid").innerHTML = (window.TENSES || []).map((t) => {
-      const inner = `${TL(t.kind, { color: t.color, w: 300, h: 92 })}<b>${esc(t.name)}${t.contrast ? ` <i class="pair-dots"><i style="background:${t.color}"></i><i style="background:${t.contrast}"></i></i>` : ""}</b><span>${esc(t.ua)}</span><em style="--c:${t.color}">${t.slug ? "урок є →" : "скоро"}</em>`;
-      return t.slug ? `<a class="tense" href="lessons/${t.slug}/">${inner}</a>` : `<div class="tense soon">${inner}</div>`;
-    }).join("");
-    document.getElementById("tmapGrid").addEventListener("pointerover", (e) => { const t = e.target.closest(".tense"); if (t && !t.contains(e.relatedTarget)) { const s = t.querySelector(".tl"); s.classList.remove("play"); void s.getBoundingClientRect(); s.classList.add("play"); } });
+    // карта часів: одна лінія, на ній знаки всіх часів
+    (() => {
+      const T = window.TENSES || [], W = 900, Y = 118, L0 = 40, R = 870, NOW = 560;
+      const by = (k) => T.find((t) => t.key === k) || {};
+      const wave = (x1, x2, y, c) => { let p = `M${x1} ${y}`; for (let x = x1; x < x2; x += 14) p += ` q3.5 -10 7 0 t7 0`; return `<path d="${p}" stroke="${c}" stroke-width="3.6" fill="none"/>`; };
+      const lab = (x, y, s, c, anchor = "middle") => `<text x="${x}" y="${y}" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="14" fill="${c}" stroke="none" text-anchor="${anchor}">${s}</text>`;
+      // знак кожного часу — фігура + підпис
+      const MK = {
+        "present-simple": (c) => [80, 200, 320, 440, 680, 800].map((x) => `<circle cx="${x}" cy="${Y}" r="7" fill="${c}" stroke="#fff" stroke-width="2"/>`).join("") + lab(140, Y + 34, "Present Simple", c),
+        "past-simple": (c) => `<rect x="${250 - 10}" y="${Y - 10}" width="20" height="20" rx="4" transform="rotate(45 250 ${Y})" fill="${c}" stroke="#fff" stroke-width="2"/>` + lab(250, Y - 26, "Past Simple", c),
+        "past-continuous": (c) => wave(330, 470, Y - 48, c) + `<path d="M405 ${Y - 48} V${Y - 8}" stroke="${c}" stroke-width="2" stroke-dasharray="3 4"/><circle cx="405" cy="${Y - 48}" r="6" fill="${c}"/>` + lab(400, Y - 70, "Past Continuous", c),
+        "present-perfect": (c) => `<path d="M380 ${Y + 46} H${NOW - 12}" stroke="${c}" stroke-width="4"/><path d="M${NOW - 22} ${Y + 38} L${NOW - 8} ${Y + 46} L${NOW - 22} ${Y + 54}" stroke="${c}" stroke-width="4" fill="none"/><circle cx="380" cy="${Y + 46}" r="6" fill="${c}"/>` + lab(470, Y + 72, "Present Perfect", c),
+        "present-continuous": (c) => wave(NOW - 56, NOW + 56, Y - 34, c) + lab(NOW + 14, Y - 56, "Present Continuous", c, "start"),
+        future: (c) => `<polygon points="${740},${Y - 12} ${754},${Y} ${740},${Y + 12} ${726},${Y}" fill="${c}" stroke="#fff" stroke-width="2"/><path d="M726 ${Y} l-0 0"/>` + `<path d="M${NOW + 8} ${Y - 18} Q650 ${Y - 40} 734 ${Y - 14}" stroke="${c}" stroke-width="2" stroke-dasharray="4 5" fill="none"/>` + lab(740, Y - 26, "Future", c),
+      };
+      const icon = (k, c) => `<svg viewBox="0 0 46 28" aria-hidden="true">${{
+        "present-simple": `<path d="M2 14 H44" stroke="#d9cfe6" stroke-width="3"/>${[8, 20, 32].map((x) => `<circle cx="${x}" cy="14" r="4" fill="${c}"/>`).join("")}`,
+        "past-simple": `<rect x="16" y="7" width="14" height="14" rx="3" transform="rotate(45 23 14)" fill="${c}"/>`,
+        "past-continuous": `<path d="M4 14 q3 -8 6 0 t6 0 t6 0 t6 0 t6 0 t6 0" stroke="${c}" stroke-width="3" fill="none"/><circle cx="25" cy="14" r="4" fill="${c}"/>`,
+        "present-perfect": `<path d="M4 14 H36" stroke="${c}" stroke-width="3.4"/><path d="M30 8 L40 14 L30 20" stroke="${c}" stroke-width="3.4" fill="none"/><path d="M42 4 V24" stroke="#4a3d63" stroke-width="2"/>`,
+        "present-continuous": `<path d="M4 14 q3 -8 6 0 t6 0 t6 0 t6 0 t6 0 t6 0" stroke="${c}" stroke-width="3" fill="none"/><path d="M23 3 V25" stroke="#4a3d63" stroke-width="2"/>`,
+        future: `<polygon points="23,4 33,14 23,24 13,14" fill="${c}"/>`,
+      }[k] || ""}</svg>`;
+      const svg = `<svg class="ill" viewBox="0 0 ${W} 210" stroke="#4a3d63" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none" role="img" aria-label="Одна шкала часу з позначками всіх часів">
+        <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#f2762e" stop-opacity=".35"/><stop offset=".62" stop-color="#8b5cf6" stop-opacity=".35"/><stop offset="1" stop-color="#f5a524" stop-opacity=".35"/></linearGradient></defs>
+        <rect x="${L0}" y="${Y - 5}" width="${R - L0}" height="10" rx="5" fill="url(#tg)" stroke="none"/>
+        <path d="M${R - 6} ${Y - 10} L${R + 8} ${Y} L${R - 6} ${Y + 10}" stroke="#4a3d63" stroke-width="2.4"/>
+        ${lab(L0 + 4, 26, "минуле · past", "#6a5c78", "start")}${lab(R, 26, "майбутнє · future", "#6a5c78", "end")}
+        <path d="M${NOW} ${Y - 80} V${Y + 30}" stroke="#4a3d63" stroke-width="3"/>${lab(NOW, Y - 86, "NOW · зараз", "#4a3d63")}
+        ${T.map((t) => { const g = `<g class="mk ${t.slug ? "" : "soon"}" data-k="${t.key}">${(MK[t.key] || (() => ""))(t.color)}</g>`; return t.slug ? `<a href="lessons/${t.slug}/" aria-label="${esc(t.name)}">${g}</a>` : g; }).join("")}
+      </svg>`;
+      const line = document.getElementById("tline");
+      line.innerHTML = svg;
+      const leg = document.getElementById("tlegend");
+      leg.innerHTML = T.map((t) => {
+        const inner = `${icon(t.key, t.color)}<div><b>${esc(t.name)}</b><span>${esc(t.ua)}</span></div><em style="--c:${t.color}">${t.slug ? "урок →" : "скоро"}</em>`;
+        return t.slug ? `<a class="tl-item" data-k="${t.key}" href="lessons/${t.slug}/">${inner}</a>` : `<div class="tl-item soon" data-k="${t.key}">${inner}</div>`;
+      }).join("");
+      // наведення / дотик до легенди підсвічує знак на лінії
+      const hl = (k) => { line.classList.toggle("hl", !!k); line.querySelectorAll(".mk").forEach((m) => m.classList.toggle("on", m.dataset.k === k)); };
+      leg.addEventListener("pointerover", (e) => hl(e.target.closest(".tl-item")?.dataset.k));
+      leg.addEventListener("pointerleave", () => hl(null));
+      line.addEventListener("pointerover", (e) => hl(e.target.closest(".mk")?.dataset.k));
+      line.addEventListener("pointerleave", () => hl(null));
+    })();
   </script>
 </body>
 </html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b4d0ff">
+  <title>Past Simple — was / were і -ed</title>
+  <meta name="description" content="Минулий час простими словами: was / were, правильні дієслова з -ed, заперечення й питання.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/base.css?v=6">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <nav class="topbar glass">
+    <a class="home-link" href="../../">← Уроки</a>
+    <span class="tb-title">Past Simple</span>
+    <span class="tb-links">
+      <a href="#be">was / were</a><a href="#verbs">-ed</a><a href="#build">Конструктор</a><a href="#mistakes">Помилки</a><a href="#game">Гра</a>
+    </span>
+    <label class="toggle" title="Сховати ключові слова в прикладах">
+      <input type="checkbox" id="quizMode"><span class="track"><span class="thumb"></span></span><span class="toggle-label">Перевір себе</span>
+    </label>
+  </nav>
+
+  <main class="wrap">
+    <header class="l-hero">
+      <span class="eyebrow">Граматика · Часи</span>
+      <h1>Past Simple: що вже було</h1>
+      <p class="big-idea">Past Simple — про те, що <b>сталося і закінчилось</b> у минулому: вчора, минулого тижня, коли я була дитиною.</p>
+      <div class="timeline glass" id="timeline"></div>
+    </header>
+
+    <!-- WAS / WERE -->
+    <section id="be" class="glass l-block">
+      <h2>was / were — «був, була, були»</h2>
+      <p>Це просто <b>am / is / are</b>, тільки в минулому. Запам'ятай пари:</p>
+      <div class="pairs" id="pairs"></div>
+      <div class="who" id="who"></div>
+      <ul class="exs" id="beEx"></ul>
+    </section>
+
+    <!-- -ED -->
+    <section id="verbs" class="glass l-block">
+      <h2>Інші дієслова: додаємо -ed</h2>
+      <p>Щоб сказати «грав», «дзвонила», «залишились», до дієслова додаємо <b class="t1">-ed</b>. Для всіх однаково: I, you, he, she, they…</p>
+      <div class="rules" id="rules"></div>
+      <h3 class="sub-h">Машинка закінчень</h3>
+      <p class="muted">Вибери дієслово — подивись, як воно змінюється.</p>
+      <div class="machine" id="machine">
+        <div class="chips" id="mChips"></div>
+        <div class="m-out" id="mOut" aria-live="polite"></div>
+      </div>
+      <ul class="exs" id="edEx"></ul>
+    </section>
+
+    <!-- КОЛИ -->
+    <section class="glass l-block">
+      <h2>Слова-підказки: «це було в минулому»</h2>
+      <p>Якщо в реченні є одне з цих слів — майже напевно потрібен Past Simple.</p>
+      <div class="time-words" id="timeWords"></div>
+    </section>
+
+    <!-- КОНСТРУКТОР -->
+    <section id="build" class="glass l-block">
+      <h2>Конструктор речень</h2>
+      <p class="muted">Вибирай частини — речення збирається саме. Подивись, що змінюється в запереченні й питанні.</p>
+      <div class="builder" id="builder"></div>
+    </section>
+
+    <!-- ПОМИЛКИ -->
+    <section id="mistakes" class="glass l-block">
+      <h2>Типові помилки початківців</h2>
+      <div class="mist" id="mist"></div>
+    </section>
+
+    <!-- ШПАРГАЛКА -->
+    <section class="glass l-block">
+      <h2>Шпаргалка</h2>
+      <div class="cheat" id="cheat"></div>
+    </section>
+
+    <!-- ГРА -->
+    <section id="game" class="glass l-block">
+      <div class="g-head"><h2>Гра: обери правильне</h2><span class="g-score" id="gScore"></span></div>
+      <div class="game" id="gameBox"></div>
+    </section>
+  </main>
+
+  <script src="../../shared/heroes.js?v=6"></script>
+  <script src="lesson.js?v=6"></script>
+</body>
+</html>

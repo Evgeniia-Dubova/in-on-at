@@ -1,12 +1,14 @@
 // Спільна шкала часу для всіх уроків про часи.
-// TENSES — усі часи з їхнім «знаком» на шкалі. slug — урок, якщо він уже є.
+// TENSES — усі часи з їхнім «знаком» і кольором на шкалі. Колір часу однаковий на всьому сайті:
+// Past Simple — помаранчевий, Present Simple — зелений, Present Continuous — фіолетовий,
+// Past Continuous — рожевий, Present Perfect — бірюзовий, Future — жовтий. slug — урок, якщо він уже є.
 // TL(kind, opts) — повертає SVG шкали з потрібним знаком.
 window.TENSES = [
   { key: "present-simple",     name: "Present Simple",     ua: "завжди, зазвичай",                  kind: "repeat",    color: "#20a873", slug: "present-simple" },
-  { key: "present-continuous", name: "Present Continuous", ua: "саме зараз, у процесі",             kind: "waveNow",   color: "#3b82f6", slug: "present-continuous" },
+  { key: "present-continuous", name: "Present Continuous", ua: "саме зараз, у процесі",             kind: "waveNow",   color: "#8b5cf6", slug: "present-continuous" },
   { key: "past-simple",        name: "Past Simple",        ua: "сталося й закінчилось",             kind: "point",     color: "#f2762e", slug: "past-simple" },
   { key: "past-continuous",    name: "Past Continuous",    ua: "тривало в минулому, коли…",         kind: "interrupt", color: "#e0559b" },
-  { key: "present-perfect",    name: "Present Perfect",    ua: "було раніше, а результат зараз",    kind: "arrowNow",  color: "#8b5cf6" },
+  { key: "present-perfect",    name: "Present Perfect",    ua: "було раніше, а результат зараз",    kind: "arrowNow",  color: "#0ea5b7" },
   { key: "future",             name: "Future (will)",      ua: "буде потім",                        kind: "future",    color: "#f5a524" },
 ];
 

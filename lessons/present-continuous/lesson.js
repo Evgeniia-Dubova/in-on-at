@@ -1,6 +1,6 @@
 // Урок Present Continuous. Пояснення, приклади й ілюстрації власні.
 (() => {
-  const T1 = "#3b82f6", T2 = "#f59e0b", AUX = "#4f6bed";
+  const T1 = "#8b5cf6", T2 = "#c026d3", AUX = "#6d28d9";
   Kit.setColors(T1, T2);
   const { run, esc, heroSvg, jump } = Kit;
   const NOW = { extra: ACC.now };

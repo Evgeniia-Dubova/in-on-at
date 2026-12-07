@@ -1,6 +1,6 @@
 // Урок Present Simple. Пояснення, приклади й ілюстрації власні.
 (() => {
-  const T1 = "#20a873", T2 = "#e0559b", AUX = "#4f6bed";
+  const T1 = "#20a873", T2 = "#65a30d", AUX = "#0f766e";
   Kit.setColors(T1, T2);
   const { run, esc, heroSvg, jump, SVGA } = Kit;
   const DOES = { extra: ACC.bag("-s"), wide: true };

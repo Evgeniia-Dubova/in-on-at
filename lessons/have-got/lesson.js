@@ -40,11 +40,11 @@
 
   run(() => {
     const U = [
-      ["Речі", "що в тебе є", `I${A("'ve got", T2)} a new phone.<br>She ${A("'s got")} a bike.`],
+      ["Речі", "що в тебе є", `I${A("'ve got", T2)} a new phone.<br>She${A("\'s got")} a bike.`],
       ["Родина, друзі", "хто в тебе є", `I${A("'ve got", T2)} a brother.<br>She ${A("hasn't got")} any friends here.`],
-      ["Зовнішність", "очі, волосся", `He${A("'s got")} blue eyes.<br>I ${A("'ve got", T2)} long hair.`],
-      ["Тварини", "домашні улюбленці", `We${A("'ve got", T2)} a dog.<br>It ${A("'s got")} a long tail.`],
-      ["Хвороби", "що болить", `I${A("'ve got", T2)} a cold.<br>She ${A("'s got")} a headache.`],
+      ["Зовнішність", "очі, волосся", `He${A("'s got")} blue eyes.<br>I${A("\'ve got", T2)} long hair.`],
+      ["Тварини", "домашні улюбленці", `We${A("'ve got", T2)} a dog.<br>It${A("\'s got")} a long tail.`],
+      ["Хвороби", "що болить", `I${A("'ve got", T2)} a cold.<br>She${A("\'s got")} a headache.`],
     ];
     document.getElementById("uses").innerHTML = U.map(([h, w, ex]) => `<div class="rule"><span class="when">${w}</span><span class="how">${h}</span><span class="ex">${ex}</span></div>`).join("");
   });

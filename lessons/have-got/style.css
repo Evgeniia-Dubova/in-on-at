@@ -1,5 +1,5 @@
-/* Урок have got / has got. Зелений — he / she / it has; червоний — I / you / we / they have. */
-:root{--t1:#20a873;--t2:#e0457b;--hero:#20a873;--aux:#0f766e;--end:#16865c}
+/* Урок have got / has got. Блакитний — he / she / it has; кораловий — I / you / we / they have. */
+:root{--t1:#2f8be6;--t2:#ff6f61;--hero:#2f8be6;--aux:#1d6fc4;--end:#2f8be6}
 .topbar{margin-inline:16px;flex-wrap:wrap}
 @media (min-width:1112px){.topbar{margin-inline:auto}}
 .tb-title{font-weight:900}

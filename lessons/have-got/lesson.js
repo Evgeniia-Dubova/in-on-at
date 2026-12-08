@@ -1,6 +1,6 @@
 // Урок have got / has got. Пояснення, приклади й ілюстрації власні.
 (() => {
-  const T1 = "#20a873", T2 = "#e0457b";
+  const T1 = "#2f8be6", T2 = "#ff6f61";
   Kit.setColors(T1, T2);
   const { run, esc, heroSvg, jump, SVGA } = Kit;
   const A = (t, c = T1) => `<span style="color:color-mix(in srgb,${c} 85%,#2b1638);font-weight:900">${t}</span>`;
